@@ -1,0 +1,17 @@
+sets.exported={
+    main="Agwu's Claymore",
+    sub="Utu Grip",
+    ammo="Aurgelmir Orb",
+    head="Hjarrandi Helm",
+    body="Hjarrandi Breast.",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Sakpata's Leggings",
+    neck="Warder's Charm +1",
+    waist="Ioskeha Belt",
+    left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+    right_ear="Tuisto Earring",
+    left_ring="Moonlight Ring",
+    right_ring="Niqmaddu Ring",
+    back="Moonbeam Cape",
+}

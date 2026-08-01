@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Gleti's Knife",
+    range="Compensator",
+    head="Rawhide Mask",
+    body="Mekosu. Harness",
+    hands="Meg. Gloves +2",
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet="Meg. Jam. +1",
+    neck="Loricate Torque",
+    waist="Sailfi Belt",
+    left_ear="Eabani Earring",
+    right_ear="Infused Earring",
+    left_ring="Warp Ring",
+    right_ring="Fortified Ring",
+    back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dual Wield"+10',}},
+}

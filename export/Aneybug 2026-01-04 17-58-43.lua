@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Kaja Knife",
+    sub="Gleti's Knife",
+    range="Marsyas",
+    head="Inyanga Tiara +2",
+    body="Inyanga Jubbah +2",
+    hands="Inyan. Dastanas +2",
+    legs="Assid. Pants +1",
+    feet="Fili Cothurnes +2",
+    neck="Loricate Torque",
+    waist="Carrier's Sash",
+    left_ear="Etiolation Earring",
+    right_ear="Infused Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Inyanga Ring",
+    back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
+}

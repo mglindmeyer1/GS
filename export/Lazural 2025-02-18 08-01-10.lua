@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Aettir", augments={'Accuracy+70','Mag. Evasion+50','Weapon skill damage +10%',}},
+    sub="Utu Grip",
+    ammo="Homiliary",
+    head={ name="Rawhide Mask", augments={'HP+50','Accuracy+15','Evasion+20',}},
+    body="Runeist Coat +3",
+    hands="Turms Mittens",
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet={ name="Herculean Boots", augments={'Pet: INT+13','Pet: Mag. Acc.+13','"Refresh"+2',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Flume Belt",
+    left_ear="Ethereal Earring",
+    right_ear="Tuisto Earring",
+    left_ring="Defending Ring",
+    right_ring="Paguroidea Ring",
+    back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+9','Enmity+10','Phys. dmg. taken-10%',}},
+}

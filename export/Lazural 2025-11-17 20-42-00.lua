@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Chango",
+    sub="Utu Grip",
+    ammo="Staunch Tathlum",
+    head="Hjarrandi Helm",
+    body="Hjarrandi Breast.",
+    hands="Sakpata's Gauntlets",
+    legs="Sakpata's Cuisses",
+    feet="Hermes' Sandals",
+    neck="Loricate Torque +1",
+    waist="Flume Belt",
+    left_ear="Tuisto Earring",
+    right_ear="Ethereal Earring",
+    left_ring="Moonlight Ring",
+    right_ring="Gelatinous Ring +1",
+    back="Shadow Mantle",
+}

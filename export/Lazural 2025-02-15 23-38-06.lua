@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Akademos", augments={'INT+15','"Mag.Atk.Bns."+15','Mag. Acc.+15',}},
+    sub="Niobid Strap",
+    ammo="Homiliary",
+    head="Befouled Crown",
+    body="Councilor's Garb",
+    hands={ name="Telchine Gloves", augments={'"Cure" spellcasting time -6%','Enh. Mag. eff. dur. +2',}},
+    legs="Assid. Pants +1",
+    feet="Herald's Gaiters",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Carrier's Sash",
+    left_ear="Etiolation Earring",
+    right_ear="Ethereal Earring",
+    left_ring="Defending Ring",
+    right_ring="Lebeche Ring",
+    back={ name="Bookworm's Cape", augments={'INT+1','MND+2','Helix eff. dur. +13','"Regen" potency+3',}},
+}

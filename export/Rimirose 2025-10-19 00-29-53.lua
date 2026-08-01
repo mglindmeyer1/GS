@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Kaja Sword",
+    sub="Thuellaic Ecu +1",
+    ammo="Psilomene",
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body={ name="Kaykaus Bliaut", augments={'MP+60','"Cure" potency +5%','"Conserve MP"+6',}},
+    hands="Weath. Cuffs +1",
+    legs={ name="Vanya Slops", augments={'HP+50','Mag. Evasion+15','Phys. dmg. taken -3',}},
+    feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+    neck="Stoicheion Medal",
+    waist="Dynamic Belt",
+    left_ear="Sortiarius Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Acumen Ring",
+    right_ring="Ayanmo Ring",
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+5','"Fast Cast"+10',}},
+}

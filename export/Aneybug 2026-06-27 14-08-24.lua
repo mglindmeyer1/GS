@@ -1,0 +1,17 @@
+sets.exported = {
+    main={ name="Solstice", augments={'Mag. Acc.+20','Pet: Damage taken -4%','"Fast Cast"+5',}},
+    sub="Culminus",
+    range="Dunna",
+    head="Azimuth Hood +2",
+    body={ name="Telchine Chas.", augments={'Pet: "Regen"+3','Enh. Mag. eff. dur. +8',}},
+    hands="Geomancy Mitaines",
+    legs="Psycloth Lappas",
+    feet="Bagua Sandals",
+    neck={ name="Bagua Charm +1", augments={'Path: A',}},
+    waist="Isa Belt",
+    left_ear="Handler's Earring +1",
+    right_ear="Hypaspist Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Murky Ring",
+    back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Pet: "Regen"+10','Pet: Damage taken -5%',}},
+}

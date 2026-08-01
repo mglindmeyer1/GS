@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Sakpata's Sword",
+    ammo="Staunch Tathlum",
+    head="Pinga Crown",
+    body="Pinga Tunic",
+    hands={ name="Telchine Gloves", augments={'"Cure" spellcasting time -6%','Enh. Mag. eff. dur. +2',}},
+    legs="Nyame Flanchard",
+    feet={ name="Medium's Sabots", augments={'MP+50','MND+8','"Conserve MP"+6','"Cure" potency +3%',}},
+    neck="Phalaina Locket",
+    waist="Oneiros Belt",
+    left_ear="Odnowa Earring +1",
+    right_ear="Mendi. Earring",
+    left_ring="Eihwaz Ring",
+    right_ring="Gelatinous Ring +1",
+    back="Moonbeam Cape",
+}

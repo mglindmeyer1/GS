@@ -1,0 +1,16 @@
+sets.exported = {
+    main="Karambit",
+    ammo="Staunch Tathlum",
+    head="Nyame Helm",
+    body="Hiza. Haramaki +2",
+    hands="Nyame Gauntlets",
+    legs="Nyame Flanchard",
+    feet="Herald's Gaiters",
+    neck="Loricate Torque +1",
+    waist="Moonbow Belt",
+    left_ear="Etiolation Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Defending Ring",
+    right_ring="Murky Ring",
+    back={ name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','Crit.hit rate+10',}},
+}

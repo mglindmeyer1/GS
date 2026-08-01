@@ -1,0 +1,15 @@
+sets.exported = {
+    main={ name="Solstice", augments={'Mag. Acc.+20','Pet: Damage taken -4%','"Fast Cast"+5',}},
+    sub="Sors Shield",
+    range="Dunna",
+    head="Azimuth Hood +1",
+    body="Jhakri Robe +2",
+    hands="Geomancy Mitaines",
+    legs="Geomancy Pants",
+    feet="Geomancy Sandals",
+    neck="Arciela's Grace +1",
+    waist="Cetl Belt",
+    left_ring="Warp Ring",
+    right_ring="Shneddick Ring",
+    back={ name="Nantosuelta's Cape", augments={'INT+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Pet: Damage taken -5%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Kaja Sword",
+    sub="Thuellaic Ecu +1",
+    ammo="Psilomene",
+    head="Jhakri Coronal +2",
+    body={ name="Vanya Robe", augments={'HP+50','MP+50','"Refresh"+2',}},
+    hands="Jhakri Cuffs +2",
+    legs="Psycloth Lappas",
+    feet="Jhakri Pigaches +2",
+    neck="Dls. Torque +1",
+    waist="Dynamic Belt",
+    left_ear="Sortiarius Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Perception Ring",
+    right_ring="Ayanmo Ring",
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+5','"Fast Cast"+10',}},
+}

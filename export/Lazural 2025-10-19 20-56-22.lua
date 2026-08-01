@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Mpaca's Staff",
+    sub="Oneiros Grip",
+    ammo="Staunch Tathlum",
+    head="Inyanga Tiara +2",
+    body="Inyanga Jubbah +2",
+    hands={ name="Chironic Gloves", augments={'Mag. Acc.+6','DEX+3','"Refresh"+1','Accuracy+1 Attack+1','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    legs="Assid. Pants +1",
+    feet="Fili Cothurnes +2",
+    neck="Loricate Torque +1",
+    waist="Flume Belt",
+    left_ear="Etiolation Earring",
+    right_ear="Ethereal Earring",
+    left_ring="Defending Ring",
+    right_ring="Inyanga Ring",
+    back={ name="Intarabus's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Bunzi's Rod",
+    sub="Thuellaic Ecu +1",
+    ammo="Psilomene",
+    head={ name="Vanya Hood", augments={'MND+10','Spell interruption rate down +15%','"Conserve MP"+6',}},
+    body="Jhakri Robe +2",
+    hands="Aya. Manopolas +2",
+    legs="Carmine Cuisses +1",
+    feet="Aya. Gambieras +2",
+    neck="Subtlety Spec.",
+    waist="Flume Belt",
+    left_ear="Flashward Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Warp Ring",
+    right_ring="Stikini Ring +1",
+    back="Moonbeam Cape",
+}

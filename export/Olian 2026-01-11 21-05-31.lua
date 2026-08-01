@@ -1,0 +1,18 @@
+sets.exported = {
+    main="Kaja Sword",
+    sub="Kaja Knife",
+    range="Compensator",
+    ammo="Bronze Bullet",
+    head={ name="Adhemar Bonnet", augments={'STR+10','DEX+10','Attack+15',}},
+    body={ name="Adhemar Jacket", augments={'STR+10','DEX+10','Attack+15',}},
+    hands="Mummu Wrists +2",
+    legs="Meg. Chausses +2",
+    feet="Meg. Jam. +2",
+    neck="Commodore Charm",
+    waist="Windbuffet Belt",
+    left_ear="Brutal Earring",
+    right_ear="Eabani Earring",
+    left_ring="Meghanada Ring",
+    right_ring="Rajas Ring",
+    back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10',}},
+}

@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Kaja Knife",
+    sub="Gleti's Knife",
+    range={ name="Linos", augments={'Accuracy+14 Attack+14','Weapon skill damage +3%','DEX+8',}},
+    head="Bunzi's Hat",
+    body="Ayanmo Corazza +2",
+    hands="Bunzi's Gloves",
+    legs={ name="Telchine Braconi", augments={'Accuracy+15 Attack+15','"Dbl.Atk."+3','STR+7 DEX+7',}},
+    feet={ name="Telchine Pigaches", augments={'Accuracy+15 Attack+15','"Dbl.Atk."+3','STR+7 DEX+7',}},
+    neck={ name="Bard's Charm", augments={'Path: A',}},
+    waist="Windbuffet Belt",
+    left_ear="Brutal Earring",
+    right_ear="Digni. Earring",
+    left_ring="Chirich Ring",
+    right_ring="Chirich Ring",
+    back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
+}

@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Shining One",
+    sub="Kaja Grip",
+    ammo="Hagneia Stone",
+    head="Kasuga Kabuto +2",
+    body="Kasuga Domaru +2",
+    hands="Flam. Manopolas +2",
+    legs="Kasuga Haidate +2",
+    feet="Flam. Gambieras +2",
+    neck="Sam. Nodowa +1",
+    waist="Ioskeha Belt",
+    left_ear="Mache Earring",
+    right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
+    left_ring="Flamma Ring",
+    right_ring="Rajas Ring",
+    back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
+}

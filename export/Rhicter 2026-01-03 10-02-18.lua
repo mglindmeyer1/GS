@@ -1,0 +1,16 @@
+sets.exported = {
+    main="Dojikiri Yasutsuna",
+    sub="Gracile Grip +1",
+    head="Kasuga Kabuto +2",
+    body="Kasuga Domaru +2",
+    hands="Mpaca's Gloves",
+    legs="Mpaca's Hose",
+    feet="Mpaca's Boots",
+    neck="Dampener's Torque",
+    waist="Eschan Stone",
+    left_ear="Kemas Earring",
+    right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
+    left_ring="Shneddick Ring",
+    right_ring="Warp Ring",
+    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%','Phys. dmg. taken-8%',}},
+}

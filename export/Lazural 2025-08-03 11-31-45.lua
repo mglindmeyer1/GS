@@ -1,0 +1,16 @@
+sets.exported={
+    main="Naegling",
+    ammo="Staunch Tathlum",
+    head={ name="Herculean Helm", augments={'Mag. Acc.+1','Accuracy+6','"Refresh"+2','Mag. Acc.+8 "Mag.Atk.Bns."+8',}},
+    body="Hashishin Mintan +2",
+    hands={ name="Herculean Gloves", augments={'Rng.Acc.+30','Weapon skill damage +3%','"Refresh"+1','Accuracy+16 Attack+16',}},
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet={ name="Herculean Boots", augments={'Pet: INT+13','Pet: Mag. Acc.+13','"Refresh"+2',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Flume Belt",
+    left_ear="Etiolation Earring",
+    right_ear="Ethereal Earring",
+    left_ring="Defending Ring",
+    right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

@@ -1,0 +1,14 @@
+{
+    "Lua.runtime.version": "LuaJIT",
+    "Lua.diagnostics.disable": [
+        "lowercase-global"
+    ],
+    "Lua.diagnostics.globals": [
+        "windower",
+        "include"
+    ],
+    "Lua.workspace.library": [
+        "E:/Program Files (x86)/PlayOnline/Windower/addons/libs",
+        "E:/Program Files (x86)/PlayOnline/Windower/addons/GearSwap/libs"
+    ]
+}

@@ -1,0 +1,16 @@
+sets.exported = {
+    main="Kaja Sword",
+    sub="Blurred Shield +1",
+    head="Flam. Zucchetto +2",
+    body="Sulevia's Plate. +2",
+    hands="Sulev. Gauntlets +2",
+    legs="Sulev. Cuisses +2",
+    feet="Sulev. Leggings +2",
+    neck="Warrior's Beads",
+    waist="Ioskeha Belt",
+    left_ear="Mache Earring",
+    right_ear="Mache Earring",
+    left_ring="Flamma Ring",
+    right_ring="Rajas Ring",
+    back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
+}

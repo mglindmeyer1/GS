@@ -1,0 +1,17 @@
+sets.exported = {
+    main={ name="Solstice", augments={'Mag. Acc.+20','Pet: Damage taken -4%','"Fast Cast"+5',}},
+    sub="Culminus",
+    range="Dunna",
+    head="Befouled Crown",
+    body="Agwu's Robe",
+    hands="Bagua Mitaines +1",
+    legs="Assid. Pants +1",
+    feet="Nyame Sollerets",
+    neck="Loricate Torque +1",
+    waist="Fucho-no-Obi",
+    left_ear="Handler's Earring +1",
+    right_ear="Etiolation Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Shneddick Ring",
+    back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Magic Damage +10','"Mag.Atk.Bns."+10',}},
+}

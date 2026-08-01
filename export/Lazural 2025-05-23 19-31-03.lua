@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub="Sakpata's Sword",
+    ammo="Staunch Tathlum",
+    head={ name="Herculean Helm", augments={'"Mag.Atk.Bns."+19','MND+7','Quadruple Attack +2','Mag. Acc.+17 "Mag.Atk.Bns."+17',}},
+    body="Jhakri Robe +2",
+    hands={ name="Herculean Gloves", augments={'Weapon skill damage +1%','STR+13','"Refresh"+1',}},
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet={ name="Herculean Boots", augments={'Pet: INT+13','Pet: Mag. Acc.+13','"Refresh"+2',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Flume Belt",
+    left_ear="Etiolation Earring",
+    right_ear="Ethereal Earring",
+    left_ring="Defending Ring",
+    right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

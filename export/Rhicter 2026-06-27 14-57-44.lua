@@ -1,0 +1,18 @@
+sets.exported = {
+    main="Naegling",
+    sub="Gleti's Knife",
+    range={ name="Holliday", augments={'"Store TP"+5','Rng.Atk.+24',}},
+    ammo="Bronze Bullet",
+    head="Meghanada Visor +2",
+    body="Meg. Cuirie +2",
+    hands="Meg. Gloves +2",
+    legs="Meg. Chausses +2",
+    feet={ name="Herculean Boots", augments={'Accuracy+21 Attack+21','"Dual Wield"+4','DEX+10','Accuracy+11',}},
+    neck="Loricate Torque +1",
+    waist="Flume Belt",
+    left_ear="Mache Earring",
+    right_ear="Infused Earring",
+    left_ring="Shneddick Ring",
+    right_ring="Meghanada Ring",
+    back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%',}},
+}

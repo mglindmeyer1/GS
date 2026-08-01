@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Thuellaic Ecu +1",
+    ammo="Psilomene",
+    head="Jhakri Coronal +2",
+    body="Ayanmo Corazza +2",
+    hands="Bunzi's Gloves",
+    legs="Jhakri Slops +2",
+    feet="Jhakri Pigaches +2",
+    neck="Asperity Necklace",
+    waist="Potent Belt",
+    left_ear="Steelflash Earring",
+    right_ear="Bladeborn Earring",
+    left_ring="Vehemence Ring",
+    right_ring="Enlivened Ring",
+    back={ name="Sucellos's Cape", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}},
+}
