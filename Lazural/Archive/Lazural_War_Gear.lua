@@ -1,19 +1,19 @@
 function user_job_setup()
 	-- Options: Override default values
-    state.OffenseMode:options('Normal','SomeAcc','Acc','FullAcc','Fodder')
+    state.OffenseMode:options('Normal','Grip','SomeAcc','Acc','FullAcc','Fodder')
     state.WeaponskillMode:options('Match','Normal','SomeAcc','Acc','FullAcc','Fodder')
-    state.HybridMode:options('Normal','Hybrid', 'PDT','Reraise')
-    state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
+    state.HybridMode:options('Normal', 'PDT','Reraise','PDTTP')
+    state.PhysicalDefenseMode:options('PDT', 'PDTReraise', 'PDTTP')
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
 	state.IdleMode:options('Normal', 'PDT','Reraise')
     state.ExtraMeleeMode = M{['description']='Extra Melee Mode','None'}
 	state.Passive = M{['description'] = 'Passive Mode','None','Twilight'}
-	state.Weapons:options('Savage','Chango','Greatsword','DualWeapons','Club','Axe','Polearm','None','ProcDagger','ProcSword','ProcGreatSword','ProcScythe','ProcPolearm','ProcGreatKatana','ProcKatana','ProcClub','ProcStaff')
+	state.Weapons:options('Savage','Chango','Greatsword','DualWeapons','Tanky','None','ProcDagger','ProcSword','ProcGreatSword','ProcScythe','ProcPolearm','ProcGreatKatana','ProcKatana','ProcClub','ProcStaff')
 
-	gear.da_jse_back = {name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}
+	gear.da_jse_back = {name="Cichol's Mantle",augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10'}}
 	gear.crit_jse_back = {name="Cichol's Mantle",augments={'STR+20','Accuracy+20 Attack+20','Crit.hit rate+10'}}
-	gear.wsd_jse_back = {name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}}
+	gear.wsd_jse_back = {name="Cichol's Mantle",augments={'STR+20','Accuracy+20 Attack+20','Weapon Skill Damage +10%'}}
 
 	autows = "Savage Blade"
 	autofood = 'Grape Daifuku'
@@ -38,13 +38,13 @@ function init_gear_sets()
 	--------------------------------------
 	-- Precast Sets
 	
-    sets.Enmity = {head="Souv. Schaller +1",neck="Unmoving Collar +1",body="Souveran Cuirass +1",hands="Souv. Handsch. +1",legs="Souv. Diechlings +1",feet="Souveran schuhs +1"}
+    sets.Enmity = {head="Souveran Schaller",neck="Unmoving Collar +1",body="Souveran Cuirass",hands="Souv. Handschuhs",legs="Souveran Diechlings",feet="Souveran schuhs"}
 	sets.Knockback = {}
 	sets.passive.Twilight = {head="Twilight Helm",body="Twilight Mail"}
 	
 	-- Precast sets to enhance JAs
-	sets.precast.JA['Berserk'] = {back="Cichol's Mantle",body="Pumm. Lorica +4",feet="Agoge Calligae +1"}
-	sets.precast.JA['Warcry'] = {head="Agoge Mask +4"}
+	sets.precast.JA['Berserk'] = {back="Cichol's Mantle",body="Pumm. Lorica +2",feet="Agoge Calligae +1"}
+	sets.precast.JA['Warcry'] = {head="Agoge Mask +2"}
 	sets.precast.JA['Defender'] = set_combine(sets.Enmity,{})
 	sets.precast.JA['Aggressor'] = {body="Agoge Lorica +3"}
 	sets.precast.JA['Mighty Strikes'] = {}
@@ -71,7 +71,7 @@ function init_gear_sets()
 	sets.precast.FC = {ammo="Impatiens",
 		head="Sakpata's Helm",neck="Voltsurge Torque",ear1="Etiolation Earring",ear2="Loquac. Earring",
 		body="Odyss. Chestplate",hands="Leyline Gloves",ring1="Weatherspoon Ring",ring2="Prolix Ring",
-		back="Moonbeam Cape",waist="Flume Belt +1",legs="Eschite Cuisses",feet="Odyssean Greaves"}
+		back="Moonbeam Cape",waist="Flume Belt",legs="Founder's Hose",feet="Odyssean Greaves"}
 	
 	sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, {})
 
@@ -79,21 +79,21 @@ function init_gear_sets()
 	sets.midcast.FastRecast = {ammo="Staunch Tathlum",
 		head="Sakpata's Helm",neck="Voltsurge Torque",ear1="Enchntr. Earring +1",ear2="Loquac. Earring",
 		body="Odyss. Chestplate",hands="Leyline Gloves",ring1="Weatherspoon Ring",ring2="Prolix Ring",
-		back="Moonbeam Cape",waist="Ioskeha Belt +1",legs="Eschite Cuisses",feet="Odyssean Greaves"}
+		back="Moonbeam Cape",waist="Ioskeha Belt",legs="Founder's Hose",feet="Odyssean Greaves"}
 	
 	sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, {back="Mujin Mantle"})
                    
-	sets.midcast.Cure = {neck="Phalaina Locket",body="Souveran Cuirass +1",feet="Odyssean Greaves",back="Solemnity Cape"}
+	sets.midcast.Cure = {neck="Phalaina Locket",body="Souveran Cuirass",feet="Odyssean Greaves",back="Solemnity Cape"}
 	
-	sets.Self_Healing = {Head="Souv. Schaller +1",body="Souveran Cuirass +1",ring2="Kunaji Ring",waist="Gishdubar Sash",legs="Souv. Diechlings +1"}
-	sets.Cure_Received = {Head="Souv. Schaller +1",body="Sakpata's Plate",ring2="Kunaji Ring",waist="Gishdubar Sash",legs="Souv. Diechlings +1",feet="Souveran schuhs +1"}
-	sets.Phalanx_Received = {hands="Souv. Handsch. +1",legs="Sakpata's Cuisses",feet="Souveran schuhs +1"}					                   
+	sets.Self_Healing = {Head="Souveran Schaller",body="Souveran Cuirass",ring2="Kunaji Ring",waist="Gishdubar Sash",legs="Souveran Diechlings"}
+	sets.Cure_Received = {Head="Souveran Schaller",body="Sakpata's Plate",ring2="Kunaji Ring",waist="Gishdubar Sash",legs="Souveran Diechlings"}
+	sets.Phalanx_Received = {hands="Souv. Handschuhs",legs="Sakpata's Cuisses",feet="Souveran Schuhs"}					                   
 	-- Weaponskill sets
 	-- Default set for any weaponskill that isn't any more specifically defined
     sets.precast.WS = {ammo="Knobkierrie",
-		head="Agoge Mask +4",neck="War. Beads +1",ear1="Schere Earring",ear2="Moonshade Earring",
-		body="Sakpata's Breastplate",hands="Boii Mufflers +2",ring1="Sroda Ring",ring2="Niqmaddu Ring",
-		back=gear.wsd_jse_back,waist="Fotia Belt",legs="Boii Cuisses +2",feet="Sakpata's Leggings"}
+		head="Agoge Mask +2",neck="Warrior's Beads",ear1="Brutal Earring",ear2="Moonshade Earring",
+		body="Pumm. Lorica +2",hands="Sakpata's Gauntlets",ring1="Apate Ring",ring2="Niqmaddu Ring",
+		back=gear.da_jse_back,waist="Fotia Belt",legs="Sakpata's Cuisses",feet="Sulev. Leggings +2"}
 
 	sets.precast.WS.SomeAcc = set_combine(sets.precast.WS, {})
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {})
@@ -101,25 +101,13 @@ function init_gear_sets()
 	sets.precast.WS.Fodder = set_combine(sets.precast.WS, {})
 
     -- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.	
-    sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {ear1="Thrud Earring",head="Agoge Mask +4",body="Pumm. Lorica +4",hands="Boii Mufflers +2",ring1="Epaminondas's Ring",waist="Sailfi Belt +1",feet="Sulev. Leggings +2"})
+    sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {ear1="Thrud Earring",feet="Sulev. Leggings +2"})
     sets.precast.WS['Savage Blade'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS.Acc, {})
     sets.precast.WS['Savage Blade'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
     sets.precast.WS['Savage Blade'].Fodder = set_combine(sets.precast.WS.Fodder, {})
 
-	sets.precast.WS['Judgement'] = set_combine(sets.precast.WS, {ear1="Thrud Earring",head="Agoge Mask +4",body="Pumm. Lorica +4",hands="Boii Mufflers +2",ring1="Epaminondas's Ring",waist="Sailfi Belt +1",feet="Sulev. Leggings +2"})
-    sets.precast.WS['Judgement'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
-    sets.precast.WS['Judgement'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Judgement'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
-    sets.precast.WS['Judgement'].Fodder = set_combine(sets.precast.WS.Fodder, {})
-
-	sets.precast.WS['Sanguine Blade'] = set_combine(sets.precast.WS, {head="Nyame Helm", ear1="Thrud Earring",body="Nyame Mail", hands="Nyame Gauntlets", legs="Nyame Flanchard",feet="Nyame Sollerets"})
-    sets.precast.WS['Sanguine Blade'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
-    sets.precast.WS['Sanguine Blade'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Sanguine Blade'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
-    sets.precast.WS['Sanguine Blade'].Fodder = set_combine(sets.precast.WS.Fodder, {})
-
-	sets.precast.WS['Full Break'] = set_combine(sets.precast.WS, {head="Flam. Zucchetto +2",body="Flamma Korazin +2",legs="Flamma Dirs +2",feet="Flam. Gambieras +2"})
+	sets.precast.WS['Full Break'] = set_combine(sets.precast.WS, {head="Flam. Zucchetto +2",body="Flamma Korazin +2",hands="Flam. Manopolas +1",legs="Flamma Dirs +1",feet="Flam. Gambieras +2"})
     sets.precast.WS['Full Break'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Full Break'].Acc = set_combine(sets.precast.WS.Acc, {})
     sets.precast.WS['Full Break'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
@@ -167,17 +155,11 @@ function init_gear_sets()
     sets.precast.WS['Raging Rush'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
     sets.precast.WS['Raging Rush'].Fodder = set_combine(sets.precast.WS.Fodder, {})
 	
-    sets.precast.WS["Ukko's Fury"] = set_combine(sets.precast.WS, {body="Hjarrandi Breast.",ring1="Begrudging Ring"})
+    sets.precast.WS["Ukko's Fury"] = set_combine(sets.precast.WS, {ring1="Begrudging Ring"})
     sets.precast.WS["Ukko's Fury"].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS["Ukko's Fury"].Acc = set_combine(sets.precast.WS.Acc, {})
     sets.precast.WS["Ukko's Fury"].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
     sets.precast.WS["Ukko's Fury"].Fodder = set_combine(sets.precast.WS.Fodder, {})
-
-	sets.precast.WS["Impulse Drive"] = set_combine(sets.precast.WS, {ear1="Thrud Earring",head="Agoge Mask +4",body="Pumm. Lorica +4",hands="Boii Mufflers +2",ring1="Epaminondas's Ring",waist="Sailfi Belt +1",feet="Sulev. Leggings +2"})
-    sets.precast.WS["Impulse Drive"].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
-    sets.precast.WS["Impulse Drive"].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS["Impulse Drive"].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
-    sets.precast.WS["Impulse Drive"].Fodder = set_combine(sets.precast.WS.Fodder, {})
 	
     sets.precast.WS["King's Justice"] = set_combine(sets.precast.WS, {})
     sets.precast.WS["King's Justice"].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
@@ -185,13 +167,8 @@ function init_gear_sets()
     sets.precast.WS["King's Justice"].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
     sets.precast.WS["King's Justice"].Fodder = set_combine(sets.precast.WS.Fodder, {})
 
-	sets.precast.WS["Cloudsplitter"] = set_combine(sets.precast.WS, {ear1="Thrud Earring",head="Agoge Mask +4",neck="Sanctity Necklace",body="Pumm. Lorica +4",hands="Boii Mufflers +2",ring1="Epaminondas's Ring",ring2="Acumen Ring",waist="Skymir Cord",feet="Sulev. Leggings +2"})
-    sets.precast.WS["Cloudsplitter"].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
-    sets.precast.WS["Cloudsplitter"].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS["Cloudsplitter"].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
-    sets.precast.WS["Cloudsplitter"].Fodder = set_combine(sets.precast.WS.Fodder, {})
 	-- Swap to these on Moonshade using WS if at 3000 TP
-	sets.MaxTP = {ear1="Thrud Earring",ear2="Schere Earring",}
+	sets.MaxTP = {ear1="Thrud Earring",ear2="Brutal Earring",}
 	sets.AccMaxTP = {ear1="Mache Earring",ear2="Telos Earring"}
 	sets.AccDayMaxTPWSEars = {ear1="Mache Earring",ear2="Telos Earring"}
 	sets.DayMaxTPWSEars = {ear1="Thrud Earring",ear2="Brutal Earring",}
@@ -215,9 +192,9 @@ function init_gear_sets()
            
 	-- Idle sets
 	sets.idle = {ammo="Staunch Tathlum",
-		head="Hjarrandi Helm",neck="Loricate Torque +1",ear1="Tuisto Earring",ear2="Ethereal Earring",
-		body="Hjarrandi Breast.",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Shneddick Ring",
-		back="Shadow Mantle",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
+		head="Sakpata's Helm",neck="Loricate Torque +1",ear1="Tuisto Earring",ear2="Ethereal Earring",
+		body="Sakpata's Breastplate",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Gelatinous Ring +1",
+		back="Shadow Mantle",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
 	sets.idle.Weak = set_combine(sets.idle, {head="Twilight Helm",body="Twilight Mail"})
 		
@@ -227,7 +204,7 @@ function init_gear_sets()
 	sets.defense.PDT = {ammo="Staunch Tathlum",
 		head="Sakpata's Helm",neck="Loricate Torque +1",ear1="Tuisto Earring",ear2="Ethereal Earring",
 		body="Sakpata's Breastplate",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Gelatinous Ring +1",
-		back="Shadow Mantle",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
+		back="Shadow Mantle",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
 	sets.defense.PDTReraise = set_combine(sets.defense.PDT, {head="Twilight Helm",body="Twilight Mail"})
 
@@ -236,7 +213,7 @@ function init_gear_sets()
 	sets.defense.MDT = {ammo="Staunch Tathlum",
 		head="Nyame Helm",neck="Warder's Charm +1",ear1="Genmei Earring",ear2="Ethereal Earring",
 		body="Tartarus Platemail",hands="Sulev. Gauntlets +2",ring1="Moonlight Ring",ring2="Gelatinous Ring +1",
-		back="Moonbeam Cape",waist="Flume Belt +1",legs="Sulev. Cuisses +2",feet="Amm Greaves"}
+		back="Moonbeam Cape",waist="Flume Belt",legs="Sulev. Cuisses +2",feet="Amm Greaves"}
 		
 	sets.defense.MDTReraise = set_combine(sets.defense.MDT, {head="Twilight Helm",body="Twilight Mail"})
 		
@@ -245,72 +222,56 @@ function init_gear_sets()
 		body="Tartarus Platemail",hands="Sulev. Gauntlets +2",ring1="Moonlight Ring",ring2="Gelatinous Ring +1",
 		back="Moonbeam Cape",waist="Flume Belt +1",legs="Volte Hose",feet="Amm Greaves"}
 
-	sets.Kiting = {ring2="Shneddick Ring"}
+	sets.Kiting = {feet="Hermes' Sandals"}
 	sets.Reraise = {head="Twilight Helm",body="Twilight Mail"}
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {head="Frenzy Sallet"}   
+	sets.buff.Sleep = {head="Frenzy Sallet"}
     
             -- Engaged sets
-	sets.engaged = {ammo="Coiste Bodhar",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Schere Earring",ear2="Boii Earring",
-		body="Agoge Lorica +3",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Pumm. Cuisses +2",feet="Flam. Gambieras +2"}
+	sets.engaged = {ammo="Aurgelmir Orb",
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Brutal Earring",ear2="Cessance Earring",
+		body="Agoge Lorica +3",hands="Sulev. Gauntlets +2",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Pumm. Cuisses +2",feet="Flam. Gambieras +2"}
 	
-	
+	sets.engaged.PDTTP = set_combine(sets.engaged, {head="Arke Zuchetto",body="Arke Corazza",hands="Arke Manopolas",legs="Arke Cosciales",feet="Arke Gambieras"})
     
-	sets.engaged.Hybrid = set_combine(sets.engaged,{head="Hjarrandi Helm",body="Hjarrandi Breast.",ear1="Dedition Earring"})
-
-	sets.engaged.PDT = set_combine(sets.engaged,{head="Hjarrandi Helm",body="Sakpata's Plate",ear1="Dedition Earring",hands="Sakpata's Gauntlets",legs="Sakpata's Cuisses",feet="Sakpata's Leggings" })
+	sets.engaged.PDT = set_combine(sets.engaged,{body="Sakpata's Plate",ear1="Dedition Earring"})
 	
 	sets.engaged.Reraise = set_combine(sets.engaged,{neck="Loricate Torque +1",head="Twilight Helm",body="Twilight Mail",Ring1="Defending Ring",Ring2="Moonlight Ring",ear1="Dedition Earring"}) 
 
 	sets.engaged['Chango'] = {ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Dedition Earring",ear2="Schere Earring",
-		body="Boii Lorica +2",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Pumm. Cuisses +2",feet="Flam. Gambieras +2"}
-	
-    
-	sets.engaged['Chango'].Hybrid = set_combine(sets.engaged,{head="Hjarrandi Helm",body="Hjarrandi Breast.",ear1="Dedition Earring"})
-
-	sets.engaged['Chango'].PDT = set_combine(sets.engaged,{head="Hjarrandi Helm",body="Sakpata's Plate",ear1="Dedition Earring",hands="Sakpata's Gauntlets",legs="Sakpata's Cuisses",feet="Sakpata's Leggings" })
-	
-	sets.engaged['Chango'].Reraise = set_combine(sets.engaged,{neck="Loricate Torque +1",head="Twilight Helm",body="Twilight Mail",Ring1="Defending Ring",Ring2="Moonlight Ring",ear1="Dedition Earring"}) 
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Brutal Earring",ear2="Cessance Earring",
+		body="Agoge Lorica +3",hands="Sulev. Gauntlets +2",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Pumm. Cuisses +2",feet="Flam. Gambieras +2"}
+	sets.engaged['Chango'].PDT = set_combine(sets.engaged['Chango'],{body="Sakpata's Plate",ear1="Dedition Earring"})
 
 
 	sets.engaged['Greatsword'] = {ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Telos Earring",ear2="Cessance Earring",
-		body="Agoge Lorica +3",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Pumm. Cuisses +2",feet="Flam. Gambieras +2"}	
-
-	
-    
-	sets.engaged['Greatsword'].Hybrid = set_combine(sets.engaged,{head="Hjarrandi Helm",body="Hjarrandi Breast.",ear1="Dedition Earring"})
-
-	sets.engaged['Greatsword'].PDT = set_combine(sets.engaged,{head="Hjarrandi Helm",body="Sakpata's Plate",ear1="Dedition Earring",hands="Sakpata's Gauntlets",legs="Sakpata's Cuisses",feet="Sakpata's Leggings" })
-	
-	sets.engaged['Greatsword'].Reraise = set_combine(sets.engaged,{neck="Loricate Torque +1",head="Twilight Helm",body="Twilight Mail",Ring1="Defending Ring",Ring2="Moonlight Ring",ear1="Dedition Earring"}) 
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Telos Earring",ear2="Cessance Earring",
+		body="Agoge Lorica +3",hands="Sulev. Gauntlets +2",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Pumm. Cuisses +2",feet="Flam. Gambieras +2"}	
 	
 	sets.engaged['DualWeapons'] = {ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Eabani earring",ear2="Suppanomimi",
-		body="Boii Lorica +2",hands="Sakpata's Gauntlets",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1", Legs="Pumm. Cuisses +2",feet="Pumm. Calligae +2"}
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Eabani earring",ear2="Suppanomimi",
+		body="Agoge Lorica +3",hands="Sulev. Gauntlets +2",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
+		back=gear.da_jse_back,waist="Ioskeha Belt", Legs="Pumm. Cuisses +2",feet="Pumm. Calligae +2"}
 
 	sets.engaged.SomeAcc = {ammo="Seething Bomblet",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Telos Earring",ear2="Cessance Earring",
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Telos Earring",ear2="Cessance Earring",
 		body="Agoge Lorica +3",hands="Valorous Mitts",ring1="Moonlight Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Pumm. Cuisses +2",feet="Pumm. Calligae +2"}
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Pumm. Cuisses +2",feet="Pumm. Calligae +2"}
 	sets.engaged.Acc = {ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Digni. Earring",ear2="Telos Earring",
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Digni. Earring",ear2="Telos Earring",
 		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Flamma Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
     sets.engaged.FullAcc = {ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Mache Earring +1",ear2="Telos Earring",
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Mache Earring +1",ear2="Telos Earring",
 		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Flamma Ring",ring2="Ramuh Ring +1",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
     sets.engaged.Fodder = {ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",neck="War. Beads +1",ear1="Brutal Earring",ear2="Cessance Earring",
-		body="Agoge Lorica +3",hands="Sakpata's Gauntlets",ring1="Petrov Ring",ring2="Niqmaddu Ring",
-		back=gear.da_jse_back,waist="Ioskeha Belt +1",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
+		head="Flam. Zucchetto +2",neck="Warrior's Beads",ear1="Brutal Earring",ear2="Cessance Earring",
+		body="Agoge Lorica +3",hands="Sulev. Gauntlets +2",ring1="Petrov Ring",ring2="Niqmaddu Ring",
+		back=gear.da_jse_back,waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
 
 
 	
@@ -323,13 +284,10 @@ function init_gear_sets()
 	
 	-- Weapons sets
 	sets.weapons.Chango = {main="Chango",sub="Utu Grip"}
-	sets.weapons.Polearm = {main="Shining One",sub="Utu Grip"}
 	sets.weapons.DualWeapons = {main="Naegling",sub="Reikiko"}
 	sets.weapons.Greatsword = {main="Agwu's Claymore",sub="Utu Grip"}
 	sets.weapons.Savage = {main="Naegling", sub="Blurred Shield +1"}
-	sets.weapons.Club = {main="Loxotic Mace +1", sub="Blurred Shield +1"}
-	sets.weapons.None = {main=empty,sub=empty}
-	sets.weapons.Axe = {main="Kaja Axe",sub="Blurred Shield +1"}
+	sets.weapons.Tanky = {main="Mafic Cudgel", sub="Blurred Shield +1"}
 	sets.weapons.ProcDagger = {main="Mercurial kris",sub=empty}
 	sets.weapons.ProcSword = {main="Bronze Sword",sub=empty}
 	sets.weapons.ProcGreatSword = {main="Rusty Greatsword",sub=empty}
@@ -383,21 +341,21 @@ end
 
 
 
---function status_change(new, old)
-    --check_hp_and_equip()
---end
+function status_change(new, old)
+    check_hp_and_equip()
+end
 
---function precast(spell)
-    --check_hp_and_equip()
---end
+function precast(spell)
+    check_hp_and_equip()
+end
 
---function aftercast(spell)
-    --check_hp_and_equip()
---end
+function aftercast(spell)
+    check_hp_and_equip()
+end
 
---function job_handle_equipping_gear(status, eventArgs)
-    --select_engaged_set()
---end
+function job_handle_equipping_gear(status, eventArgs)
+    select_engaged_set()
+end
 
 --function job_state_change(stateField, newValue, oldValue)
     --if stateField == 'Weapon Mode' then

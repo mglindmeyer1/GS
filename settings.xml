@@ -84,7 +84,23 @@
         <visible>true</visible>
         <warn>true</warn>
     </global>
+    <amenkhor>
+
+    </amenkhor>
     <aneybug>
+        <Display_Box>
+            <pos>
+                <y>1219</y>
+            </pos>
+        </Display_Box>
+    </aneybug>
+    <lazural>
+
+    </lazural>
+    <rhicter>
+
+    </rhicter>
+    <rimirose>
         <Debug_Box>
             <text>
                 <fonts>
@@ -94,8 +110,8 @@
         </Debug_Box>
         <Display_Box>
             <pos>
-                <x>2152</x>
-                <y>1220</y>
+                <x>2145</x>
+                <y>1219</y>
             </pos>
             <text>
                 <fonts>
@@ -103,21 +119,5 @@
                 </fonts>
             </text>
         </Display_Box>
-    </aneybug>
-    <lazural>
-        <Display_Box>
-            <pos>
-                <x>2157</x>
-                <y>1221</y>
-            </pos>
-        </Display_Box>
-    </lazural>
-    <rhicter>
-        <Display_Box>
-            <pos>
-                <x>2147</x>
-                <y>1218</y>
-            </pos>
-        </Display_Box>
-    </rhicter>
+    </rimirose>
 </settings>

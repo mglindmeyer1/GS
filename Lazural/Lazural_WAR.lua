@@ -251,7 +251,7 @@ function get_sets()
 	sets.engaged = {}
 	sets.engaged['Chango'] = {
 		ammo="Aurgelmir Orb",
-		head="Flam. Zucchetto +2",
+		head="Boii Mask +2",
 		neck="War. Beads +1",
 		left_ear="Schere Earring",
 		right_ear="Boii Earring",
@@ -262,7 +262,7 @@ function get_sets()
 		back=gear.da_jse_back,
 		waist="Ioskeha Belt +1",
 		legs="Pumm. Cuisses +3",
-		feet="Flam. Gambieras +2",
+		feet="Pumm. Calligae +3",
 	}
 	sets.engaged['Chango'].PDT = set_combine(sets.OffenseMode, {
 		head="Hjarrandi Helm",

@@ -5,12 +5,12 @@ function user_job_setup()
     state.HybridMode:options('Tank','DDTank','Normal')
     state.WeaponskillMode:options('Match','Normal', 'Acc')
     state.CastingMode:options('Normal','SIRD')
-	state.Passive:options('None','Twilight','AbsorbMP','MP')
-    state.PhysicalDefenseMode:options('PDT_HP','PDT_Absorb','PDT','PDT_Reraise')
+	state.Passive:options('None','Twilight','MP')
+    state.PhysicalDefenseMode:options('PDT_HP','PDT','PDT_Reraise')
     state.MagicalDefenseMode:options('MDT_HP','MDT','MDT_Reraise')
 	state.ResistDefenseMode:options('MEVA_HP','MEVA')
 	state.IdleMode:options('Tank','Kiting','PDT','Block','MDT','Normal')
-	state.Weapons:options('SakpataAegis','SakpataPriwen','SakpataOchain','MagAegis','MagPriwen','NaeglingBlurred','None') --'ClubOchain',
+	state.Weapons:options('SakpataOchain','SakpataPriwen','NaeglingBlurred','ClubOchain','None')
 	
     state.ExtraDefenseMode = M{['description']='Extra Defense Mode','None','MP','Twilight'}
 	
@@ -35,8 +35,6 @@ function user_job_setup()
 	send_command('bind @f8 gs c toggle AutoTankMode')
 	send_command('bind @f10 gs c toggle TankAutoDefense')
 	send_command('bind ^@!` gs c cycle SkillchainMode')
-	send_command('bind @f11 gs c cycle Castingmode')
-
 	
     select_default_macro_book()
     update_defense_mode()
@@ -49,23 +47,23 @@ function init_gear_sets()
 	--------------------------------------
 	
     sets.Enmity = {main="Sakpata's Sword",sub="Ochain",ammo="Paeapua",
-        head="Souv. Schaller +1",neck="Moonbeam Necklace",ear1="Friomisi Earring",ear2="Cryptic Earring",
-        body="Souveran Cuirass +1",hands="Macabre Gaunt. +1",ring1="Apeile Ring +1",ring2="Apeile Ring",
-        back=gear.enmity_jse_back,waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Eschite Greaves"}
+        head="Souveran Schaller",neck="Moonbeam Necklace",ear1="Friomisi Earring",ear2="Cryptic Earring",
+        body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Apeile Ring +1",ring2="Apeile Ring",
+        back=gear.enmity_jse_back,waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 		
     sets.Enmity.SIRD = {main="Sakpata's Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-		head="Souv. Schaller +1",neck="Moonbeam Necklace",ear1="Friomisi Earring",ear2="Cryptic Earring",
-		body="Chev. Cuirass +2",hands="Macabre Gaunt. +1",ring1="Apeile Ring +1",ring2="Moonlight Ring",
+		head="Souveran Schaller",neck="Moonbeam Necklace",ear1="Friomisi Earring",ear2="Cryptic Earring",
+		body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Apeile Ring +1",ring2="Moonlight Ring",
 		back=gear.enmity_jse_back,waist="Rumination Sash",legs="Founder's Hose",feet="Odyssean Greaves"}
 		
     sets.Enmity.DT = {ammo="Staunch Tathlum",
-        head="Souveran Schaller +1",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Souveran Cuirass +1",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Eschite Greaves"}
+        head="Souveran Schalle",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Souveran Cuirass",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 		
     -- Precast sets to enhance JAs
     sets.precast.JA['Invincible'] = set_combine(sets.Enmity,{legs="Cab. Breeches +1"})
-    sets.precast.JA['Holy Circle'] = set_combine(sets.Enmity,{feet="Rev. Leggings +2"})
+    sets.precast.JA['Holy Circle'] = set_combine(sets.Enmity,{feet="Rev. Leggings +3"})
     sets.precast.JA['Sentinel'] = set_combine(sets.Enmity,{feet="Cab. Leggings +1"})
     sets.precast.JA['Rampart'] = set_combine(sets.Enmity,{}) --head="Valor Coronet" (Also Vit?)
     sets.precast.JA['Fealty'] = set_combine(sets.Enmity,{body="Cab. Surcoat +1"})
@@ -73,7 +71,7 @@ function init_gear_sets()
     sets.precast.JA['Cover'] = set_combine(sets.Enmity, {body="Cab. Surcoat +1"}) --head="Rev. Coronet +1",
 	
     sets.precast.JA['Invincible'].DT = set_combine(sets.Enmity.DT,{legs="Cab. Breeches +1"})
-    sets.precast.JA['Holy Circle'].DT = set_combine(sets.Enmity.DT,{feet="Rev. Leggings +2"})
+    sets.precast.JA['Holy Circle'].DT = set_combine(sets.Enmity.DT,{feet="Rev. Leggings +3"})
     sets.precast.JA['Sentinel'].DT = set_combine(sets.Enmity.DT,{feet="Cab. Leggings +1"})
     sets.precast.JA['Rampart'].DT = set_combine(sets.Enmity.DT,{}) --head="Valor Coronet" (Also Vit?)
     sets.precast.JA['Fealty'].DT = set_combine(sets.Enmity.DT,{body="Cab. Surcoat +1"})
@@ -83,13 +81,13 @@ function init_gear_sets()
     -- add mnd for Chivalry
     sets.precast.JA['Chivalry'] = {ammo="Paeapua",
 		head="Nyame Helm",neck="Unmoving Collar +1",ear1="Nourish. Earring",ear2="Nourish. Earring +1",
-		body="Rev. Surcoat +2",hands="Cab. Gauntlets +1",ring1="Stikini Ring",ring2="Rufescent Ring",
-		back=gear.enmity_jse_back,waist="Luminary Sash",legs="Nyame Flanchard",feet="Carmine Greaves"}
+		body="Rev. Surcoat +3",hands="Cab. Gauntlets +1",ring1="Stikini Ring",ring2="Rufescent Ring",
+		back=gear.enmity_jse_back,waist="Luminary Sash",legs="Nyame Flanchard",feet="Carmine Greaves +1"}
 		
     sets.precast.JA['Chivalry'].DT = {ammo="Paeapua",
-		head="Nyame Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-		body="Rev. Surcoat +2",hands="Cab. Gauntlets +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-		back="Moonbeam Cape",waist="Luminary Sash",legs="Nyame Flanchard",feet="Carmine Greaves"}
+		head="Nyame Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+		body="Rev. Surcoat +3",hands="Cab. Gauntlets +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+		back="Moonbeam Cape",waist="Luminary Sash",legs="Nyame Flanchard",feet="Carmine Greaves +1"}
 
 	sets.precast.JA['Shield Bash'] = set_combine(sets.Enmity, {hands="Cab. Gauntlets +1"})		
     sets.precast.JA['Provoke'] = set_combine(sets.Enmity, {})
@@ -111,7 +109,7 @@ function init_gear_sets()
 
     -- Waltz set (chr and vit)
     sets.precast.Waltz = {ammo="Aurgelmir Orb +1",
-		head="Nyame Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+		head="Nyame Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
 		body="Rev. Surcoat +3",hands="Regal Gauntlets",ring1="Asklepian Ring",ring2="Valseur's Ring",
 		back="Moonbeam Cape",waist="Chaac Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}
         
@@ -119,7 +117,7 @@ function init_gear_sets()
     sets.precast.Waltz['Healing Waltz'] = {}
     
     sets.precast.Step = {ammo="Aurgelmir Orb +1",
-        head="Carmine Mask",neck="Combatant's Torque",ear1="Mache Earring",ear2="Telos Earring",
+        head="Carmine Mask +1",neck="Combatant's Torque",ear1="Mache Earring +1",ear2="Telos Earring",
         body="Flamma Korazin +2",hands="Regal Gauntlets",ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
         back="Ground. Mantle +1",waist="Olseni Belt",legs="Carmine Cuisses +1",feet="Flam. Gambieras +2"}
 		
@@ -133,30 +131,30 @@ function init_gear_sets()
     -- Fast cast sets for spells
     
     sets.precast.FC = {main="Sakpata's Sword",sub="Chanter's Shield",ammo="Impatiens",
-		head="Chev. Armet +2",neck="Voltsurge Torque",ear1="Odnowa Earring +1",ear2="Loquac. Earring",
+		head="Sakpata's Helm",neck="Voltsurge Torque",ear1="Odnowa Earring",ear2="Loquac. Earring",
 		body="Rev. Surcoat +2",hands="Leyline Gloves",ring1="Lebeche Ring",ring2="Kishar Ring",
-		back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Odyssean Greaves"}
+		back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Odyssean Greaves"}
 		
     sets.precast.FC.DT = {main="Sakpata's Sword",ammo="Impatiens",
-        head="Souv. Schaller +1",neck="Voltsurge Torque",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Rev. Surcoat +2",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"}
+        head="Souv. Schaller +1",neck="Voltsurge Torque",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Rev. Surcoat +2",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs +1"}
 		
     sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {waist="Siegel Sash"})
 	sets.precast.FC['Enhancing Magic'].DT = set_combine(sets.precast.FC.DT, {waist="Siegel Sash"})
 	
-	sets.precast.FC.Cure = set_combine(sets.precast.FC, {neck="Diemer Gorget",ear1="Nourish. Earring",ear2="Mendicant's Earring",body="Jumalik Mail"})
+	sets.precast.FC.Cure = set_combine(sets.precast.FC, {neck="Diemer Gorget",ear1="Nourish. Earring",ear2="Nourish. Earring +1",body="Jumalik Mail"})
   
     -- Weaponskill sets
     -- Default set for any weaponskill that isn't any more specifically defined
     sets.precast.WS = {ammo="Aurgelmir Orb",
 		head="Flam. Zucchetto +2",neck="Asperity Necklace",ear1="Cessance Earring",ear2="Brutal Earring",
 		body="Sakpata's Plate",hands="Sakpata's Gauntlets",ring1="Apate Ring",ring2="Rufescent Ring",
-		back="Bleating Mantle",waist="Fotia Belt",legs="Sakpata's Cuisses",feet="Sulev. Leggings +2"}
+		back="Bleating Mantle",waist="Fotia Belt",legs="Sulev. Cuisses +2",feet="Sulev. Leggings +2"}
 		
     sets.precast.WS.DT = {ammo="Staunch Tathlum",
-        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Rev. Surcoat +2",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Rev. Surcoat +3",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
         back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"}
 
     sets.precast.WS.Acc = {ammo="Hasty Pinion +1",
@@ -185,9 +183,9 @@ function init_gear_sets()
         back="Toro Cape",waist="Fotia Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
     sets.precast.WS['Atonement'] = {ammo="Aurgelmir Orb",
-        head="Souv. Schaller +1",neck="Moonbeam Necklace",ear1="Friomisi Earring",ear2="Cryptic Earring",
-        body="Souveran Cuirass +1",hands="Macabre Gaunt. +1",ring1="Apeile Ring +1",ring2="Apeile Ring",
-        back=gear.enmity_jse_back,waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Eschite Greaves"}
+        head="Souveran Schaller",neck="Moonbeam Necklace",ear1="Friomisi Earring",ear2="Cryptic Earring",
+        body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Apeile Ring +1",ring2="Apeile Ring",
+        back=gear.enmity_jse_back,waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 
 	-- Swap to these on Moonshade using WS if at 3000 TP
 	sets.MaxTP = {ear1="Cessance Earring",ear2="Brutal Earring",}
@@ -199,14 +197,14 @@ function init_gear_sets()
 	--------------------------------------
 
     sets.midcast.FastRecast = {main="Sakpata's Sword",sub="Chanter's Shield",ammo="Hasty Pinion +1",
-		head="Chev. Armet +2",neck="Voltsurge Torque",ear1="Etiolation Earring",ear2="Loquac. Earring",
-		body="Rev. Surcoat +2",hands="Leyline Gloves",ring1="Gelatinous Ring +1",ring2="Kishar Ring",
+		head="Carmine Mask",neck="Voltsurge Torque",ear1="Enchntr. Earring +1",ear2="Loquac. Earring",
+		body="Rev. Surcoat +3",hands="Leyline Gloves",ring1="Gelatinous Ring +1",ring2="Kishar Ring",
 		back=gear.fastcast_jse_back,waist="Creed Baudrier",legs=gear.odyssean_fc_legs,feet="Odyssean Greaves"}
 		
 	sets.midcast.FastRecast.DT = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
-        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Rev. Surcoat +3",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran schuhs +1"}
+        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Rev. Surcoat +3",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran Schuhs"}
 
     sets.midcast.Flash = set_combine(sets.Enmity, {})
 	sets.midcast.Flash.SIRD = set_combine(sets.Enmity.SIRD, {})
@@ -217,56 +215,56 @@ function init_gear_sets()
 	sets.midcast.Cocoon = set_combine(sets.Enmity.SIRD, {})
 
     sets.midcast.Cure = {main="Sakpata's Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-		head="Souv. Schaller +1",neck="Moonbeam Necklace",ear1="Knightly Earring",ear2="Chev. Earring",
-		body="Jumalik Mail",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-		back="Moonbeam Cape",waist="Audumbla Sash",legs="Founder's Hose",feet="Odyssean Greaves"}
+		head="Souveran Schaller",neck="Incanter's Torque",ear1="Odnowa Earring",ear2="Tuisto Earring",
+		body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+		back="Moonbeam Cape",waist="Sroda Belt",legs="Carmine Cuisses +1",feet="Odyssean Greaves"}
 		
     sets.midcast.Cure.SIRD = {main="Deacon Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-		head="Souv. Schaller +1",neck="Moonbeam Necklace",ear1="Tuisto Earring",ear2="Chev. Earring",
+		head="Souveran Schaller",neck="Loricate Torque +1",ear1="Nourish. Earring",ear2="Nourish. Earring +1",
 		body="Jumalik Mail",hands="Macabre Gaunt. +1",ring1="Defending Ring",ring2="Moonlight Ring",
-		back="Moonbeam Cape",waist="Audumbla Sash",legs="Founder's Hose",feet="Odyssean Greaves"}
+		back=gear.enmity_jse_back,waist="Creed Baudrier",legs="Founder's Hose",feet="Odyssean Greaves"}
 		
     sets.midcast.Cure.DT = {main="Deacon Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Tusito Earring",ear2="Chev. Earring",
-        body="Souveran Cuirass +1",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran schuhs +1"}
+        head="Souveran Schaller",neck="Loricate Torque +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Souveran Cuirass",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 		
     sets.midcast.Reprisal = {main="Sakpata's Sword",sub="Forfend +1",ammo="Staunch Tathlum",
-		head="Souv. Schaller +1",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Souveran Cuirass +1",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Eschite Greaves"}
+		head="Souveran Schaller",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 	
 	sets.midcast.Crusade = {main="Sakpata's Sword",sub="Forfend +1",ammo="Staunch Tathlum",
-		head="Souv. Schaller +1",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Souveran Cuirass +1",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Eschite Greaves"}
+		head="Souveran Schaller",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 
-	sets.Self_Healing = {main="Deacon Sword",sub="Sacro Bulwark",ammo="Impatiens",
-		head="Souv. Schaller +1",neck="Phalaina Locket",ear1="Thureous Earring",ear2="Chev. Earring",
-		body="Souveran Cuirass +1",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-		back="Moonbeam Cape",waist="Audumbla Sash",legs="Souv. Diechlings +1",feet="Odyssean Greaves"}
+	sets.Self_Healing = {main="Deacon Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
+		head="Souveran Schaller",neck="Sacro Gorget",ear1="Odnowa Earring",ear2="Tuisto Earring",
+		body="Souveran Cuirass",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+		back="Moonbeam Cape",waist="Sroda Belt",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 		
 	sets.Self_Healing.SIRD = {main="Deacon Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-		head="Souv. Schaller +1",neck="Moonbeam Necklace",ear1="Nourish. Earring",ear2="Knightly Earring",
-		body="Souveran Cuirass +1",hands="Macabre Gaunt. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-		back="Solemnity Cape",waist="Audumbla Sash",legs="Founder's Hose",feet="Odyssean Greaves"}
+		head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Nourish. Earring",ear2="Nourish. Earring +1",
+		body="Souv. Cuirass +1",hands="Macabre Gaunt. +1",ring1="Defending Ring",ring2="Moonlight Ring",
+		back="Solemnity Cape",waist="Flume Belt",legs="Founder's Hose",feet="Odyssean Greaves"}
 		
 	sets.Self_Healing.DT = {main="Deacon Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Rev. Surcoat +2",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Rev. Surcoat +3",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
         back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran Schuhs +1"}
 
-	sets.Cure_Received = {Body="Souveran Cuirass +1",legs="Souv. Diechlings +1"}
+	sets.Cure_Received = {hands="Souv. Handschuhs",feet="Souveran Schuhs"}
 	sets.Self_Refresh = {waist="Gishdubar Sash"}
 
     sets.midcast['Enhancing Magic'] = {main="Colada",sub="Ochain",ammo="Staunch Tathlum",
-		head="Carmine Mask",neck="Incanter's Torque",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-		body="Sakpata's Plate",hands="Souv. Handsch. +1",ring1="Moonlight Ring",ring2="Kishar Ring",
+		head="Carmine Mask",neck="Incanter's Torque",ear1="Odnowa Earring",ear2="Tuisto Earring",
+		body="Sakpata's Plate",hands="Souv. Handschuhs",ring1="Moonlight Ring",ring2="Kishar Ring",
 		back="Moonbeam Cape",waist="Olympus Sash",legs="Carmine Cuisses +1",feet="Odyssean Greaves"}
 		
     sets.midcast['Enhancing Magic'].SIRD = {main="Colada",sub="Ochain",ammo="Staunch Tathlum",
 		head="Souv. Schaller +1",neck="Incanter's Torque",ear1="Mimir Earring",ear2="Tuisto Earring",
-		body="Shab. Cuirass +1",hands="Souv. Handsch. +1",ring1="Defending Ring",ring2="Moonlight Ring",
+		body="Shab. Cuirass +1",hands="Souv. Handschuhs",ring1="Defending Ring",ring2="Moonlight Ring",
 		back="Merciful Cape",waist="Olympus Sash",legs="Rev. Leggings +3",feet="Odyssean Greaves"}
 
 	sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], {waist="Siegel Sash"})
@@ -274,34 +272,34 @@ function init_gear_sets()
     sets.midcast.Protect = set_combine(sets.midcast['Enhancing Magic'], {ring2="Sheltered Ring"})
     sets.midcast.Shell = set_combine(sets.midcast['Enhancing Magic'], {ring2="Sheltered Ring"})
 	
-	sets.midcast.Phalanx = set_combine(sets.midcast['Enhancing Magic'], {main="Sakpata's Sword",sub="Forfend +1",hands="Souv. Handsch. +1",back="Weard Mantle",legs="Sakpata's Cuisses",feet="Souveran schuhs +1"})
-	sets.midcast.Phalanx.SIRD = set_combine(sets.midcast['Enhancing Magic'].SIRD, {main="Sakpata's Sword",sub="Ochain",hands="Souv. Handsch. +1",back="Weard Mantle",feet="Souveran Schuhs +1"})
+	sets.midcast.Phalanx = set_combine(sets.midcast['Enhancing Magic'], {main="Sakpata's Sword",sub="Forfend +1",hands="Souv. Handschuhs",back="Weard Mantle",legs="Sakpata's Cuisses",feet="Souveran Schuhs"})
+	sets.midcast.Phalanx.SIRD = set_combine(sets.midcast['Enhancing Magic'].SIRD, {main="Sakpata's Sword",sub="Ochain",hands="Souv. Handschuhs",back="Weard Mantle",feet="Souveran Schuhs +1"})
 	sets.midcast.Phalanx.DT = set_combine(sets.midcast.Phalanx.SIRD, {})	
-	sets.Phalanx_Received = {main="Sakpata's Sword",hands="Souv. Handsch. +1",back="Weard Mantle",legs="Sakpata's Cuisses",feet="Souveran schuhs +1"}
+	sets.Phalanx_Received = {main="Sakpata's Sword",hands="Souv. Handschuhs",back="Weard Mantle",legs="Sakpata's Cuisses",feet="Souveran Schuhs"}
 	--------------------------------------
 	-- Idle/resting/defense/etc sets
 	--------------------------------------
 
     sets.resting = {ammo="Homiliary",
 		head="Jumalik Helm",neck="Coatl Gorget +1",ear1="Etiolation Earring",ear2="Ethereal Earring",
-		body="Jumalik Mail",hands="Souv. Handsch. +1",ring1="Defending Ring",ring2="Dark Ring",
-		back="Moonbeam Cape",waist="Fucho-no-obi",legs="Sulev. Cuisses +2",feet="Souveran schuhs +1"}
+		body="Jumalik Mail",hands="Souv. Handschuhs",ring1="Defending Ring",ring2="Dark Ring",
+		back="Moonbeam Cape",waist="Fucho-no-obi",legs="Sulev. Cuisses +2",feet="Souveran Schuhs"}
 
     -- Idle sets
     sets.idle = {main="Malignance Sword",sub="Ochain",ammo="Staunch Tathlum",
 		head="Sakpata's Helm",neck="Coatl Gorget +1",ear1="Etiolation Earring",ear2="Ethereal Earring",
 		body="Sakpata's Plate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-		back="Moonbeam Cape",waist="Flume Belt +1",legs="Carmine Cuisses +1",feet="Hippomenes Socks +1"}
+		back="Moonbeam Cape",waist="Flume Belt",legs="Carmine Cuisses +1",feet="Hippomenes Socks +1"}
 		
     sets.idle.PDT = {main="Sakpata's Sword",sub="Priwen",ammo="Staunch Tathlum",
-		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
 		body="Sakpata's Plate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Warden's Ring",
-		back="Moonbeam Cape",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
+		back="Moonbeam Cape",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
     sets.idle.Block = {main="Deacon Sword",sub="Ochain",ammo="Staunch Tathlum",
-		head="Chev. Armet +2",neck="Diemer Gorget",ear1="Thureous Earring",ear2="Chev. Earring",
-		body="Sakpata's Plate",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-		back="Rudianos's Mantle",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Rev. Leggings +2"}
+		head="Sakpata's Helm",neck="Diemer Gorget",ear1="Creed Earring",ear2="Thureous Earring",
+		body="Sakpata's Plate",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+		back="Rudianos's Mantle",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Souveran Schuhs"}
 		
     sets.idle.MDT = {main="Sakpata's Sword",sub="Aegis",ammo="Staunch Tathlum",
 		head="Nyame Helm",neck="Warder's Charm +1",ear1="Etiolation Earring",ear2="Sanare Earring",
@@ -309,14 +307,14 @@ function init_gear_sets()
 		back=gear.fastcast_jse_back,waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
 	sets.idle.Tank = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
-		head="Sakpata's Helm",neck="Warder's Charm +1",ear1="Thureous Earring",ear2="Chev. Earring",
-		body="Sakpata's Breastplate",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Shadow Ring",
-		back="Shadow Mantle",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Souveran schuhs +1"}
+		head="Sakpata's Helm",neck="Warder's Charm +1",ear1="Creed Earring",ear2="Thureous Earring",
+		body="Sakpata's Breastplate",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Shadow Ring",
+		back="Shadow Mantle",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Souveran Schuhs"}
 		
 	sets.idle.Kiting = {main="Sakpata's Sword",sub="Sacro Bulwark",ammo="Staunch Tathlum",
-		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
 		body="Sakpata's Breastplate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Warden's Ring",
-		back="Moonbeam Cape",waist="Flume Belt +1",legs="Carmine Cuisses +1",feet="Hippomenes Socks +1"}
+		back="Moonbeam Cape",waist="Flume Belt",legs="Carmine Cuisses +1",feet="Hippomenes Socks +1"}
 
 	sets.Kiting = {legs="Carmine Cuisses +1"}
 
@@ -332,8 +330,8 @@ function init_gear_sets()
     
     -- Extra defense sets.  Apply these on top of melee or defense sets.
 	sets.Knockback = {}
-    sets.MP = {head="Chev. Armet +2",neck="Coatl Gorget +1",ear2="Ethereal Earring",waist="Flume Belt +1",feet="Rev. Leggings +2"}
-	sets.passive.AbsorbMP = {head="Chev. Armet +2",ear2="Ethereal Earring",waist="Flume Belt +1",feet="Rev. Leggings +2",back="Rudianos's Mantle"}
+    sets.MP = {head="Chev. Armet +1",neck="Coatl Gorget +1",ear2="Ethereal Earring",waist="Flume Belt",feet="Rev. Leggings +3"}
+	sets.passive.AbsorbMP = {head="Chev. Armet +1",neck="Coatl Gorget +1",ear2="Ethereal Earring",waist="Flume Belt",feet="Rev. Leggings +3"}
     sets.passive.MP = {head="Jumalik Helm",neck="Coatl Gorget +1",body="Jumalik Mail",ammo="Homiliary"}
 	sets.passive.Twilight = {head="Twilight Helm", body="Twilight Mail"}
 	sets.MP_Knockback = {}
@@ -341,42 +339,34 @@ function init_gear_sets()
 	sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 	
 	-- Weapons sets
-	sets.weapons.MagPriwen = {main="Malignance Sword",sub="Priwen"}
-	sets.weapons.MagAegis = {main="Malignance Sword",sub="Aegis"}
+	sets.weapons.SakpataPriwen = {main="Sakpata's Sword",sub="Priwen"}
 	sets.weapons.NaeglingBlurred = {main="Naegling",sub="Blurred Shield +1"}
 	sets.weapons.SakpataOchain = {main="Sakpata's Sword",sub="Ochain"}
-	sets.weapons.SakpataPriwen = {main="Sakpata's Sword",sub="Priwen"}  
-	sets.weapons.SakpataAegis = {main="Sakpata's Sword",sub="Aegis"}          
 	sets.weapons.ClubOchain = {main="Mafic Cudgel",sub="Ochain"}
 	sets.weapons.DualWeapons = {main="Naegling",sub="Demersal Degen +1"}
     
     sets.defense.Block = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
-		head="Chev. Armet +2",neck="Diemer Gorget",ear1="Thureous Earring",ear2="Chev. Earring",
-		body="Sakpata's Breastplate",hands="Souv. Handsch. +1",ring1="Defending Ring",ring2="Warden's Ring",
-		back="Shadow Mantle",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Souveran Schuhs +1"}
+		head="Chev. Armet +1",neck="Diemer Gorget",ear1="Creed Earring",ear2="Thureous Earring",
+		body="Sakpata's Breastplate",hands="Souv. Handschuhs",ring1="Defending Ring",ring2="Warden's Ring",
+		back="Shadow Mantle",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Souveran Schuhs +1"}
 		
 	sets.defense.PDT = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
-		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
 		body="Sakpata's Breastplate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Warden's Ring",
-		back="Shadow Mantle",waist="Flume Belt +1",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
+		back="Shadow Mantle",waist="Flume Belt",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
     sets.defense.PDT_HP = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
-        head="Souv. Schaller +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Souveran Cuirass +1",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souv. Diechlings +1",feet="Souveran schuhs +1"}
-	
-	sets.defense.PDT_Absorb = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
-        head="Chevalier's Armet +2",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Chev. Cuirass +2",hands="Souv. Handsch. +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Creed Baudrier",legs="Chev. Cuisses +2",feet="Chev. Sabatons +2"}
+        head="Souveran Schaller",neck="Loricate Torque +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
+        body="Souveran Cuirass",hands="Souv. Handschuhs",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        back="Moonbeam Cape",waist="Creed Baudrier",legs="Souveran Diechlings",feet="Souveran Schuhs"}
 		
-	sets.defense.MDT = {main="Malignance Sword",sub="Aegis",ammo="Staunch Tathlum",
-		head="Nyame Helm",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Sanare Earring",
+	sets.defense.MDT = {main="Malignance Sword",sub="Aegis",ammo="SStaunch Tathlum",
+		head="Nyame Helm",neck="Warder's Charm +1",ear1="Odnowa Earring",ear2="Sanare Earring",
 		body="Nyame Mail",hands="Nyame Gauntlets",ring1="Archon Ring",ring2="Shadow Ring",
 		back=gear.fastcast_jse_back,waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 		
     sets.defense.MDT_HP = {main="Sakpata's Sword",sub="Aegis",ammo="Staunch Tathlum",
-        head="Sakpata's Helm",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+        head="Sakpata's Helm",neck="Warder's Charm +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
         body="Sakpata's Plate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
         back="Moonbeam Cape",waist="Carrier's Sash",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 
@@ -386,7 +376,7 @@ function init_gear_sets()
 		back=gear.fastcast_jse_back,waist="Asklepian Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 		
     sets.defense.MEVA_HP = {main="Malignance Sword",sub="Aegis",ammo="Staunch Tathlum",
-        head="Sakpata's Helm",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+        head="Sakpata's Helm",neck="Warder's Charm +1",ear1="Odnowa Earring",ear2="Tuisto Earring",
         body="Sakpata's Plate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
         back="Moonbeam Cape",waist="Asklepian Belt",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
@@ -413,23 +403,23 @@ function init_gear_sets()
 
 	sets.engaged.Tank = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
 		head="Sakpata's Helm",neck="Loricate Torque +1",ear1="Creed Earring",ear2="Thureous Earring",
-		body="Sakpata's Plate",hands="Souv. Handsch. +1",ring1="Shadow Ring",ring2="Moonlight Ring",
-		back="Shadow Mantle",waist="Flume Belt +1",legs="Sulev. Cuisses +2",feet="Souveran schuhs +1"}
+		body="Sakpata's Plate",hands="Souv. Handschuhs",ring1="Shadow Ring",ring2="Moonlight Ring",
+		back="Shadow Mantle",waist="Flume Belt",legs="Sulev. Cuisses +2",feet="Souveran Schuhs"}
 		
 	sets.engaged.DDTank = {ammo="Hasty Pinion +1",
-		head="Hjarrandi Helm",neck="Loricate Torque +1",ear1="Brutal Earring",ear2="Cessance Earring",
-		body="Hjarrandi Breast.",hands="Sakpata's Gauntlets",ring1="Petrov Ring",ring2="Moonlight Ring",
+		head="Sakpata's Helm",neck="Loricate Torque +1",ear1="Brutal Earring",ear2="Cessance Earring",
+		body="Sakpata's Plate",hands="Sakpata's Gauntlets",ring1="Petrov Ring",ring2="Moonlight Ring",
 		back="Rudianos's Mantle",waist="Sailfi Belt +1",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
 	sets.engaged.Acc.DDTank = {ammo="Hasty Pinion +1",
-		head="Sakpata's Helm",neck="Loricate Torque +1",ear1="Telos Earring",ear2="Chev. Earring",
+		head="Sakpata's Helm",neck="Loricate Torque +1",ear1="Mache Earring",ear2="Telos Earring",
 		body="Tartarus Platemail",hands="Sakpata's Gauntlets",ring1="Defending Ring",ring2="Moonlight Ring",
 		back="Weard Mantle",waist="Sailfi Belt +1",legs="Sakpata's Cuisses",feet="Sakpata's Leggings"}
 		
 	sets.engaged.NoShellTank = {main="Sakpata's Sword",sub="Ochain",ammo="Staunch Tathlum",
         head="Jumalik Helm",neck="Loricate Torque +1",ear1="Thureous Earring",ear2="Etiolation Earring",
         body="Rev. Surcoat +3",hands="Sakpata's Gauntlets",ring1="Defending Ring",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Flume Belt +1",legs=gear.odyssean_fc_legs,feet="Cab. Leggings +1"}
+        back="Moonbeam Cape",waist="Flume Belt",legs=gear.odyssean_fc_legs,feet="Cab. Leggings +1"}
 		
     sets.engaged.Reraise = set_combine(sets.engaged.Tank, sets.Reraise)
     sets.engaged.Acc.Reraise = set_combine(sets.engaged.Acc.Tank, sets.Reraise)

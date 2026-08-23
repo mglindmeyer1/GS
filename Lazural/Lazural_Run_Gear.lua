@@ -187,7 +187,7 @@ function init_gear_sets()
     sets.precast.WS['Resolution'].HighAcc = set_combine(sets.precast.WS.HighAcc,{})
 	sets.precast.WS['Resolution'].FullAcc = set_combine(sets.precast.WS.FullAcc,{})
 
-    sets.precast.WS['Dimidiation'] = set_combine(sets.precast.WS,{body=gear.herc_body_WSD, ear2="Ishvara Earring"})
+    sets.precast.WS['Dimidiation'] = set_combine(sets.precast.WS,{body=gear.herc_body_WSD, ear2="Ishvara Earring",feet="Nyame Sollerets"})
     sets.precast.WS['Dimidiation'].Acc = set_combine(sets.precast.WS.Acc,{head="Lilitu Headpiece",body=gear.herc_body_WSD})
 	sets.precast.WS['Dimidiation'].HighAcc = set_combine(sets.precast.WS.HighAcc,{legs=gear.herculean_wsd_legs,feet=gear.herculean_wsd_feet})
 	sets.precast.WS['Dimidiation'].FullAcc = set_combine(sets.precast.WS.FullAcc,{})
@@ -245,7 +245,7 @@ function init_gear_sets()
     sets.midcast.Cure = {ammo="Staunch Tathlum",
         head="Turms Cap +1",neck="Moonbeam Necklace",ear1="Mendi. Earring",ear2={name="Tuisto Earring",priority=1},
         body="Runeist Coat +3",hands="Rawhide Gloves",ring1="Defending Ring",ring2="Moonlight Ring",
-        back="Moonbeam Cape",waist="Sroda Belt",legs="Carmine Cuisses +1",feet="Turms Leggings"}
+        back="Moonbeam Cape",waist="Sroda Belt",legs="Carmine Cuisses +1",feet="Turms Leggings +1"}
 	
 	sets.midcast['Wild Carrot'] = set_combine(sets.midcast.Cure, {})
 	sets.midcast['Magic Fruit'] = set_combine(sets.midcast.Cure, {})
@@ -325,11 +325,11 @@ function init_gear_sets()
 	sets.defense.MEVA = {main="Epeolatry",sub="Utu Grip",ammo="Yamarang",
         head="Turms Cap +1",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Eabani Earring",
         body="Runeist Coat +3",hands="Turms Mittens +1",ring1="Eihwaz Ring",ring2="Shadow Ring",
-        back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Futhark Trousers +3",feet="Turms Leggings"}
+        back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Futhark Trousers +3",feet="Turms Leggings +1"}
 	sets.defense.MEVA_HP = {main="Epeolatry",sub="Utu Grip",ammo="Yamarang",
         head="Turms Cap +1",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
         body="Runeist Coat +3",hands="Turms Mittens +1",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
-        back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Futhark Trousers +3",feet="Turms Leggings"}
+        back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Futhark Trousers +3",feet="Turms Leggings +1"}
 	
 	-- Swap to these on Moonshade using WS if at 3000 TP
 	sets.MaxTP = {ear1="Brutal Earring"}
@@ -372,7 +372,7 @@ function init_gear_sets()
     sets.engaged.Tank = {main="Epeolatry",sub="Utu Grip",ammo="Staunch Tathlum",
             head="Turms Cap +1",neck="Warder's Charm +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
             body="Futhark Coat +3",hands="Turms Mittens +1",ring1="Gelatinous Ring +1",ring2="Shadow Ring",
-            back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Eri. Leg Guards +2",feet="Turms Leggings"}
+            back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Eri. Leg Guards +2",feet="Turms Leggings +1"}
 	sets.engaged.Tank_HP = {main="Epeolatry",sub="Utu Grip",ammo="Staunch Tathlum",
 			head="Nyame Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
 			body="Runeist Coat +3",hands="Nyame Gauntlets",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",

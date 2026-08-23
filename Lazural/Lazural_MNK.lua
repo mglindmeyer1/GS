@@ -112,7 +112,7 @@ function get_sets()
 	-- MNK gets 35 Native Subtle Blow
 	-- Cap is 75% - 50% caps either I or II
 	sets.OffenseMode.SB = {ammo="Coiste Bodhar",
-		head="Bhikku Crown +2",neck="Mnk. Nodowa +1",left_ear = "Sherida Earring",right_ear = "Bhikku  Earring +1",
+		head="Bhikku Crown +2",neck="Mnk. Nodowa +1",left_ear = "Sherida Earring",right_ear = "Bhikku Earring +1",
 		body="Ken. Samue +1",hands="Adhemar Wrist. +1",left_ring = "Petrov Ring",right_ring = "Niqmaddu Ring",
 		back=gear.jsecape_TP,waist="Moonbow Belt +1",legs="Bhikku Hose +2",feet="Anch. Gaiters +3"} -- 35 + 16% SB I + %25 SB II = 76 one under
 
@@ -157,7 +157,7 @@ function get_sets()
 		neck="Moonlight Necklace", -- 15
 		body="Emet Harness +1", -- 10
 		hands="Kurys Gloves", -- 9
-		legs="Bhikku Hose +3",
+		legs="Bhikku Hose +2",
 		feet="Ahosi Leggings", -- 7
 		waist="Plat. Mog. Belt",
 	    left_ear="Cryptic Earring", -- 4
@@ -202,7 +202,7 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {ammo="Coiste Bodhar",
-		head="Adhemaer Bonnet +1",neck="Monks Nodowa +1",left_ear = "Sherida Earring",right_ear = "Schere Earring",
+		head="Adhemar Bonnet +1",neck="Monks Nodowa +1",left_ear = "Sherida Earring",right_ear = "Schere Earring",
 		body="Adhemar Jacket +1",hands="Adhemar Wrist. +1",left_ring = "Ifrit Ring +1",right_ring = "Niqmaddu Ring",
 		back=gear.jsecape_WS,waist="Moonbow Belt +1",legs="Mpaca's Hose",feet=gear.herc_feet_TA}
 

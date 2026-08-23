@@ -2,19 +2,16 @@ function user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal','Acc','FullAcc')
     state.WeaponskillMode:options('Match','Normal','Acc','FullAcc')
-    state.HybridMode:options('Normal', 'PDT','SB')
+    state.HybridMode:options('Normal', 'PDT')
     state.PhysicalDefenseMode:options('PDT')
 	state.MagicalDefenseMode:options('MDT')
 	state.ResistDefenseMode:options('MEVA')
-	state.Weapons:options('Karambit','Godhands','Staff','ProcStaff','ProcClub','Barehanded','ProcSword','ProcGreatSword','ProcScythe','ProcPolearm','ProcGreatKatana')
+	state.Weapons:options('Godhands','Staff','ProcStaff','ProcClub','Barehanded','ProcSword','ProcGreatSword','ProcScythe','ProcPolearm','ProcGreatKatana')
 
     state.ExtraMeleeMode = M{['description']='Extra Melee Mode', 'None'}
 
     update_melee_groups()
-
-	gear.jsecape_TP = { name="Segomo's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+5','"Dbl.Atk."+10',}}
-	gear.jsecape_WS = { name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','Crit.hit rate+10',}}
-
+	
 	-- Additional local binds
 	send_command('bind ^` input /ja "Boost" <me>')
 	send_command('bind !` input /ja "Perfect Counter" <me>')
@@ -34,20 +31,20 @@ function init_gear_sets()
 	-- Precast sets to enhance JAs on use
 	sets.precast.JA['Hundred Fists'] = {legs="Hesychast's Hose +1"}
 	sets.precast.JA['Boost'] = {} --hands="Anchorite's Gloves +1"
-	sets.precast.JA['Boost'].OutOfCombat = {waist="Ask Sash"} --hands="Anchorite's Gloves +1", Remove Haste and Add Slow Gear.
-	sets.precast.JA['Dodge'] = {feet="Anch. Gaiters +2"}
+	sets.precast.JA['Boost'].OutOfCombat = {} --hands="Anchorite's Gloves +1", Remove Haste and Add Slow Gear.
+	sets.precast.JA['Dodge'] = {feet="Anchorite's Gaiters +1"}
 	sets.precast.JA['Focus'] = {head="Anchorite's Crown +1"}
 	sets.precast.JA['Counterstance'] = {} --feet="Hesychast's Gaiters +1"
-	sets.precast.JA['Footwork'] = {feet="Anch. Gaiters +2"}
+	sets.precast.JA['Footwork'] = {feet="Shukuyu Sune-Ate"}
 	sets.precast.JA['Formless Strikes'] = {body="Hesychast's Cyclas"}
 	sets.precast.JA['Mantra'] = {feet="Mel. Gaiters +2"} --feet="Hesychast's Gaiters +1"
 
 	sets.precast.JA['Chi Blast'] = {}
 	
 	sets.precast.JA['Chakra'] = {
-		head="Mpaca's Cap",
-		body="Anch. Cyclas +2",hands="Hesychast's Gloves",
-		legs="Bhikku Hose +2",feet="Anch. Gaiters +2"}
+		head="Dampening Tam",
+		body="Malignance Tabard",hands="Hesychast's Gloves +1",
+		legs="Hes. Hose +1",feet="Anch. Gaiters +1"}
 
 	-- Waltz set (chr and vit)
 	sets.precast.Waltz = {}
@@ -78,10 +75,10 @@ function init_gear_sets()
        
 	-- Weaponskill sets
 	-- Default set for any weaponskill that isn't any more specifically defined
-	sets.precast.WS = {ammo="Coiste Bodhar",
-		head="Adhemaer Bonnet +1",neck="Monks Nodowa +1",ear1="Sherida Earring",ear2="Shere Earring",
-		body="Adhemar Jacket +1",hands="Adhemar Wrist. +1",ring1="Sroda Ring",ring2="Niqmaddu Ring",
-		back=gear.jsecape_WS,waist="Moonbow Belt",legs="Mpaca's Hose",feet=gear.herc_feet_TA}
+	sets.precast.WS = {ammo="Voluspa Tathlum",
+		head="Adhemar Bonnet +1",neck="Fotia Gorget",ear1="Brutal Earring",ear2="Sherida Earring",
+		body="Ken. Samue",hands="Adhemar Wrist. +1",ring1="Gere Ring",ring2="Niqmaddu Ring",
+		back="Segomo's Mantle",waist="Fotia Belt",legs="Hiza. Hizayoroi +2",feet=gear.herculean_ta_feet}
 	sets.precast.WSAcc = {ammo="Falcon Eye",head="Dampening Tam",neck="Combatant's Torque",ear1="Cessance Earring",ring2="Ramuh Ring +1",body="Malignance Tabard",waist="Olseni Belt",legs="Hiza. Hizayoroi +2",feet="Malignance Boots"}
 	sets.precast.WSFullAcc = {ammo="Falcon Eye",head="Mummu Bonnet +2",neck="Moonbeam Nodowa",ear1="Mache Earring +1",ear2="Telos Earring",body="Malignance Tabard",hands="Malignance Gloves",ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",waist="Olseni Belt",legs="Hiza. Hizayoroi +2",feet="Malignance Boots"}
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, sets.precast.WSAcc)
@@ -92,11 +89,11 @@ function init_gear_sets()
 	sets.precast.WS['Raging Fists']    = set_combine(sets.precast.WS, {waist="Grunfeld Rope"})
 	sets.precast.WS['Howling Fist']    = set_combine(sets.precast.WS, {head="Lilitu Headpiece",body=gear.herculean_wsd_body})
 	sets.precast.WS['Asuran Fists']    = set_combine(sets.precast.WS, {waist="Grunfeld Rope"})
-	sets.precast.WS["Ascetic's Fury"]  = set_combine(sets.precast.WS, {neck="Caro Necklace",body="Abnoba Kaftan",hands="Ryuo Tekko",ring2="Begrudging Ring",waist="Grunfeld Rope"})
-	sets.precast.WS["Victory Smite"]   = set_combine(sets.precast.WS, {ammo="Coiste Bodhar",ear1="Sherida Earring",ear2="Odr Earring",neck="Light Gorget",body="Ken. Samue +1",hands="Ryuo Tekko"})
-	sets.precast.WS['Shijin Spiral']   = set_combine(sets.precast.WS, {head="Malignance Chapeau",ear2="Mache Earring",ring1="Ramuah Ring +1",back=gear.jsecape_TP})
+	sets.precast.WS["Ascetic's Fury"]  = set_combine(sets.precast.WS, {neck="Caro Necklace",body="Abnoba Kaftan",hands="Ryuo Tekko",ring2="Begrudging Ring",waist="Grunfeld Rope",feet=gear.herculean_wsd_feet})
+	sets.precast.WS["Victory Smite"]   = set_combine(sets.precast.WS, {ear1="Moonshade Earring",body="Abnoba Kaftan",hands="Ryuo Tekko",ring2="Begrudging Ring",legs="Mummu Kecks +2",feet="Mummu Gamash. +2"})
+	sets.precast.WS['Shijin Spiral']   = set_combine(sets.precast.WS, {head="Dampening Tam"})
 	sets.precast.WS['Dragon Kick']     = set_combine(sets.precast.WS, {waist="Grunfeld Rope"})
-	sets.precast.WS['Tornado Kick']    = set_combine(sets.precast.WS, {head="Mpaca's Cap",ear2="Moonshade Earring",feet="Anch. Gaiters +2"})
+	sets.precast.WS['Tornado Kick']    = set_combine(sets.precast.WS, {})
 	sets.precast.WS['Spinning Attack'] = set_combine(sets.precast.WS, {waist="Grunfeld Rope"})
 
 	sets.precast.WS["Raging Fists"].Acc = set_combine(sets.precast.WS["Raging Fists"], sets.precast.WSAcc)
@@ -127,10 +124,10 @@ function init_gear_sets()
 	sets.AccMaxTP = {ear1="Mache Earring +1",ear2="Telos Earring"}
 	
 	-- Midcast Sets
-	sets.midcast.FastRecast = {ammo="Staunch Tathlum ",
+	sets.midcast.FastRecast = {ammo="Staunch Tathlum +1",
 		head=gear.herculean_fc_head,neck="Voltsurge Torque",ear1="Enchntr. Earring +1",ear2="Loquac. Earring",
 		body="Dread Jupon",hands="Leyline Gloves",ring1="Defending Ring",ring2="Prolix Ring",
-		back="Moonbeam Cape",waist="Moonbow Belt",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
+		back="Moonlight Cape",waist="Black Belt",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
 		
 	-- Specific spells
 	sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, {back="Mujin Mantle"})
@@ -142,28 +139,28 @@ function init_gear_sets()
 	
 
 	-- Idle sets
-	sets.idle = {ammo="Staunch Tathlum",
-		head="Nyame Helm",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Alabaster Earring",
-		body="Hiza. Haramaki +2",hands="Nyame Gauntlets",ring1="Shneddick Ring",ring2="Murky Ring",
-		back="Moonbeam Cape",waist="Moonbow Belt",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
+	sets.idle = {ammo="Staunch Tathlum +1",
+		head="Nyame Helm",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Sanare Earring",
+		body="Hiza. Haramaki +2",hands="Nyame Gauntlets",ring1="Defending Ring",ring2="Sheltered Ring",
+		back="Moonlight Cape",waist="Black Belt",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
 
 	-- Defense sets
 	sets.defense.PDT = {ammo="Eluder's Sachet",
 		head="Nyame Helm",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Sanare Earring",
 		body="Nyame Mail",hands="Nyame Gauntlets",ring1="Defending Ring",ring2="Warden's Ring",
-		back="Moonbeam Cape",waist="Moonbow Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}
+		back="Moonlight Cape",waist="Black Belt",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 		
-	sets.defense.MDT = {ammo="Staunch Tathlum ",
+	sets.defense.MDT = {ammo="Staunch Tathlum +1",
 		head="Nyame Helm",neck="Warder's Charm +1",ear1="Etiolation Earring",ear2="Sanare Earring",
 		body="Nyame Mail",hands="Nyame Gauntlets",ring1="Archon Ring",ring2="Shadow Ring",
-		back="Moonbeam Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
+		back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 		
-	sets.defense.MEVA = {ammo="Staunch Tathlum ",
+	sets.defense.MEVA = {ammo="Staunch Tathlum +1",
 		head="Nyame Helm",neck="Warder's Charm +1",ear1="Etiolation Earring",ear2="Sanare Earring",
 		body="Nyame Mail",hands="Nyame Gauntlets",ring1="Archon Ring",ring2="Shadow Ring",
-		back="Moonbeam Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
+		back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
-	sets.Kiting = {ring1="Shneddick Ring"}
+	sets.Kiting = {feet="Herald's Gaiters"}
 
 	-- Engaged sets
 
@@ -173,37 +170,32 @@ function init_gear_sets()
 	-- EG: sets.engaged.Dagger.Accuracy.Evasion
 
 	-- Normal melee sets
-	sets.engaged = {ammo="Coiste Bodhar",
-		head="Adhemar Bonnet +1",neck="Mnk. Nodowa +1",ear1="Sherida Earring",ear2="Schere Earring",
-		body="Ken. Samue +1",hands="Adhemar Wrist. +1",ring1="Petrov Ring",ring2="Niqmaddu Ring",
-		back=gear.jsecape_TP,waist="Moonbow Belt",legs="Bhikku Hose +2",feet="Anch. Gaiters +2"}
-	sets.engaged.Acc = {ammo="Aurgelmir Orb",
-		head="Malignance Chapeau",neck="Mnk. Nodowa +1",ear1="Sherida Earring",ear2="Bhikku Earring +1",
-		body="Ken. Samue +1",hands="Adhemar Wrist. +1",ring1="Chirich Ring +1",ring2="Niqmaddu Ring",
-		back=gear.jsecape_TP,waist="Moonbow Belt",legs="Bhikku Hose +2",feet="Anch. Gaiters +2"}
+	sets.engaged = {ammo="Aurgelmir Orb +1",
+		head="Dampening Tam",neck="Moonbeam Nodowa",ear1="Brutal Earring",ear2="Sherida Earring",
+		body="Ken. Samue",hands="Adhemar Wrist. +1",ring1="Gere Ring",ring2="Niqmaddu Ring",
+		back="Segomo's Mantle",waist="Windbuffet Belt +1",legs="Samnuha Tights",feet=gear.herculean_ta_feet}
+	sets.engaged.Acc = {ammo="Aurgelmir Orb +1",
+		head="Dampening Tam",neck="Moonbeam Nodowa",ear1="Cessance Earring",ear2="Sherida Earring",
+		body="Ken. Samue",hands="Adhemar Wrist. +1",ring1="Gere Ring",ring2="Niqmaddu Ring",
+		back="Segomo's Mantle",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.engaged.FullAcc = {ammo="Falcon Eye",
 		head="Malignance Chapeau",neck="Moonbeam Nodowa",ear1="Mache Earring +1",ear2="Telos Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
-		back=gear.jsecape_TP,waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
+		back="Segomo's Mantle",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
 
 	-- Defensive melee hybrid sets
-	sets.engaged.PDT = {ammo="Aurgelmir Orb",
-		head="Malignance Chapeau",neck="Mnk. Nodowa +1",ear1="Sherida Earring",ear2="Schere Earring",
-		body="Mpaca's Doublet",hands="Adhemar Wrist. +1",ring1="Murky Ring",ring2="Niqmaddu Ring",
-		back=gear.jsecape_TP,waist="Moonbow Belt",legs="Bhikku Hose +2",feet="Mpaca's Boots"}
+	sets.engaged.PDT = {ammo="Aurgelmir Orb +1",
+		head="Malignance Chapeau",neck="Loricate Torque +1",ear1="Brutal Earring",ear2="Sherida Earring",
+		body="Malignance Tabard",hands="Malignance Gloves",ring1="Defending Ring",ring2="Niqmaddu Ring",
+		back="Moonlight Cape",waist="Windbuffet Belt +1",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.engaged.Acc.PDT = {ammo="Falcon Eye",
 		head="Malignance Chapeau",neck="Loricate Torque +1",ear1="Cessance Earring",ear2="Sherida Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",ring1="Defending Ring",ring2="Niqmaddu Ring",
-		back="Moonbeam Cape",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
+		back="Moonlight Cape",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.engaged.FullAcc.PDT = {ammo="Falcon Eye",
 		head="Malignance Chapeau",neck="Loricate Torque +1",ear1="Mache Earring +1",ear2="Odr Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",ring1="Defending Ring",ring2="Ramuh Ring +1",
-		back="Moonbeam Cape",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
-
-	sets.engaged.SB = {ammo="Coiste Bodhar",
-		head="Bhikku Crown +2",neck="Mnk. Nodowa +1",ear1="Sherida Earring",ear2="Bhikku  Earring +1",
-		body="Ken. Samue +1",hands="Adhemar Wrist. +1",ring1="Petrov Ring",ring2="Niqmaddu Ring",
-		back=gear.jsecape_TP,waist="Moonbow Belt",legs="Bhikku Hose +2",feet="Anch. Gaiters +2"}	
+		back="Moonlight Cape",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
 
 	-- Hundred Fists/Impetus melee set mods
 	
@@ -213,11 +205,11 @@ function init_gear_sets()
 
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
 	sets.buff.Sleep = {head="Frenzy Sallet"}
-	sets.buff.Impetus = {body="Bhikku Cyclas +2"}
-	sets.buff.Footwork = {feet="Anch. Gaiters +2"}
+	sets.buff.Impetus = {body="Bhikku Cyclas +1"}
+	sets.buff.Footwork = {feet="Shukuyu Sune-Ate"}
 	sets.buff.Boost = {} --waist="Ask Sash"
 	
-	sets.FootworkWS = {feet="Anch. Gaiters +2"}
+	sets.FootworkWS = {feet="Shukuyu Sune-Ate"}
 	sets.DayIdle = {}
 	sets.NightIdle = {}
     sets.Knockback = {}
@@ -225,12 +217,11 @@ function init_gear_sets()
 	sets.Skillchain = {legs="Ryuo Hakama"}
 	
 	-- Weapons sets
-	sets.weapons.Godhands = {main="Sakpata's Fists"}
-	sets.weapons.Karambit = {main="Karambit"}
+	sets.weapons.Godhands = {main="Godhands"}
 	sets.weapons.Barehanded = {main=empty}
 	sets.weapons.Staff = {main="Malignance Pole",sub="Bloodrain Strap"}
-	sets.weapons.ProcStaff = {main="Cobra Staff"}
-	sets.weapons.ProcClub = {main="Kitty Rod"}
+	sets.weapons.ProcStaff = {main="Terra's Staff"}
+	sets.weapons.ProcClub = {main="Mafic Cudgel"}
 	sets.weapons.ProcSword = {main="Ark Sword",sub=empty}
 	sets.weapons.ProcGreatSword = {main="Lament",sub=empty}
 	sets.weapons.ProcScythe = {main="Ark Scythe",sub=empty}
@@ -242,14 +233,14 @@ end
 function select_default_macro_book()
 	-- Default macro set/book
 	if player.sub_job == 'DNC' then
-		set_macro_page(2, 4)
+		set_macro_page(5, 20)
 	elseif player.sub_job == 'NIN' then
-		set_macro_page(2, 4)
+		set_macro_page(4, 20)
 	elseif player.sub_job == 'THF' then
-		set_macro_page(2, 4)
+		set_macro_page(6, 20)
 	elseif player.sub_job == 'RUN' then
-		set_macro_page(2, 4)
+		set_macro_page(7, 20)
 	else
-		set_macro_page(2, 4)
+		set_macro_page(6, 20)
 	end
 end
