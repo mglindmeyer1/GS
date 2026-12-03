@@ -1,7 +1,8 @@
 -- Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -30,12 +31,21 @@ Random_Lockstyle = false
 Lockstyle_List = {1,2,6,12}
 
 --Set default mode (TP,ACC,DT,PDL)
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA','CRIT')
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA','CRIT')
 state.OffenseMode:set('TP')
 
 --Weapons options
 state.WeaponMode:options('Evisceration','Savage','Aeneas','Aeolian','ProcWeapons','Throwing','SwordThrowing','Bow')
 state.WeaponMode:set('Evisceration')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Ambush Mode state
 state.AmbushMode = M(false, 'Ambush Mode')
@@ -72,14 +82,13 @@ function get_sets()
         head="Gleti's Mask",neck="Loricate Torque +1",left_ear="Odnowa Earring +1",right_ear="Tuisto Earring",
         body="Gleti's Cuirass",hands="Gleti's Gauntlets",left_ring="Defending Ring",right_ring="Gelatinous Ring +1",
         back="Moonbeam Cape",waist="Flume Belt +1",legs="Gleti's Breeches",feet="Jute Boots +1"}
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = {ammo="Staunch Tathlum",
         head="Nyame Helm",neck="Loricate Torque +1",left_ear="Odnowa Earring +1",right_ear="Tuisto Earring",
         body="Nyame Mail",hands="Nyame Gauntlets",left_ring="Moonlight Ring",right_ring="Gelatinous Ring +1",
         back="Shadow Mantle",waist="Flume Belt +1",legs="Nyame Flanchard",feet="Jute Boots +1"}
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.CRIT = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = {ammo="Staunch Tathlum",
@@ -117,7 +126,6 @@ function get_sets()
         body="Pillager's Vest +3",hands="Floral Gauntlets",left_ring="Ilabrat Ring",right_ring="Regal Ring",
         back=gear.da_jse_back,waist="Olseni Belt",legs="Pill. Culottes +3",feet="Malignance Boots"}
 
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode.TP, {})
 	sets.OffenseMode.SB = set_combine(sets.OffenseMode.TP, {})
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT, {})
 	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode.TP, {})
@@ -235,7 +243,7 @@ function get_sets()
 	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
 	sets.WS.ACC = {neck="Combatant's Torque",left_ear="Mache Earring +1",right_ear="Odr Earring",body="Meg. Cuirie +2",waist="Olseni Belt",legs="Meg. Chausses +2",feet="Malignance Boots"}
 
-	sets.WS.MAB = {ammo="Seeth. Bomblet",
+	sets.WS.MAB = {ammo="Seething Bomblet",
         head=gear.herculean_nuke_head,neck="Baetyl Pendant",left_ear="Friomisi Earring",right_ear="Crematio Earring",
         body="Nyame Mail",hands="Nyame Gauntlets",left_ring="Metamor. Ring +1",right_ring="Shiva Ring +1",
         back=gear.wsd_jse_back,waist="Chaac Belt",legs="Nyame Flanchard",feet=gear.herculean_nuke_feet}
@@ -439,17 +447,7 @@ function self_command_custom(command)
 	end
 end
 
-function check_buff_JA()
-	buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 -- This function is called when the job file is unloaded
 function user_file_unload()

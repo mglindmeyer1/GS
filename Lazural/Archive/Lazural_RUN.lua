@@ -20,27 +20,11 @@ state.OffenseMode:options('TP','ACC','DT','PDT','MEVA') -- ACC effects WS and TP
 -- Function used to change pallets based off sub job and modes
 function Macro_Sub_Job()
 	local macro = 1
-	if player.sub_job == 'DNC' then
+	if player.sub_job == "BLU" then
+		state.OffenseMode:set('DT')
+		--Set you macro pallet for when you are /BLU
 		macro = 1
-	elseif player.sub_job == 'RDM' then
-		macro = 1
-	elseif player.sub_job == 'SCH' then
-		macro = 1
-	elseif player.sub_job == 'BLU' then
-		macro = 1
-	elseif player.sub_job == 'WAR' then
-		macro = 1
-	elseif player.sub_job == 'SAM' then
-		macro = 1
-	elseif player.sub_job == 'DRK' then
-		macro = 1
-	elseif player.sub_job == 'NIN' then
-		macro = 1
-	else
-		macro = 1
-	end
-	return macro
-end_command('wait 2;aset set tanking')
+		send_command('wait 2;aset set tanking')
 	else
 		state.OffenseMode:set('TP')
 		--Set you macro pallet for when you are NOT /BLU
@@ -49,16 +33,17 @@ end_command('wait 2;aset set tanking')
 	return macro
 end
 
+
 Buff_Delay = 5 -- Used this to slow down auto buffing
 Tank_Delay = 5 -- delays between tanking actions (only used when auto-buffing enabled and target locked on)
 
 --Set to ingame lockstyle and Macro Book/Set
-LockStylePallet = "12"
+LockStylePallet = "20"
 MacroBook = "7"
 MacroSet = Macro_Sub_Job()
 
 --Modes for specific to Paladin.  These are defined below in "Weapons".
-state.WeaponMode:options('Epeolatry','Naegling','Club','Great Axe','Axe')
+state.WeaponMode:options('Epeolatry','Lionheart','Naegling','Club','Great Axe','Axe')
 state.WeaponMode:set('Epeolatry')
 
 --Enable JobMode for UI.
@@ -95,6 +80,11 @@ function get_sets()
 		sub="Utu Grip",
 	}
 
+	sets.Weapons['Lionheart'] = {
+		main="Lionheart",
+		sub="Utu Grip",
+	}
+
 	sets.Weapons['Naegling'] = {
 		main="Naegling",
 		sub="Dolichenus",
@@ -118,7 +108,7 @@ function get_sets()
 	sets.Weapons.Sleep = {}
 
 	-- Standard Idle set
-	sets.Idle = {main="Aettir",sub="Utu Grip",ammo="Homiliary",
+	sets.Idle = {ammo="Homiliary",
 		head="Rawhide Mask",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Tuisto Earring",
 		body="Runeist Coat +3",hands="Turms Mittens",left_ring="Moonlight Ring",right_ring="Paguroidea Ring",
 		back=gear.enmity_jse_back,waist="Flume Belt",legs="Carmine Cuisses +1",feet=gear.herc_feet_Ref}
@@ -131,7 +121,7 @@ function get_sets()
 	})
 
 	sets.Idle.MEVA = set_combine( sets.Idle, {
-		ammo="Staunch Tathlum +1",
+		ammo="Staunch Tathlum",
 		neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		head="Erilaz Galea +2",
 		body="Runeist Coat +3",
@@ -140,10 +130,10 @@ function get_sets()
 		right_ear="Sanare Earring",
 	})
 
-	sets.Idle.DT = {main="Aettir",sub="Utu Grip",ammo="Staunch Tathlum",
-        head="Turms Cap +1",neck="Loricate Torque +1",left_ear="Odnowa Earring",right_ear="Tuisto Earring",
-        body="Futhark Coat +3",hands=gear.herc_hands_DT,left_ring="Gelatinous Ring +1",right_ring="Moonlight Ring",
-        back=gear.enmity_jse_back,waist="Flume Belt",legs="Eri. Leg Guards +2",feet="Erilaz Greaves +2"}
+	sets.Idle.DT = {ammo="Staunch Tathlum",
+        head="Turms Cap +1",neck="Loricate Torque +1",left_ear="Odnowa Earring +1",right_ear="Alabaster Earring",
+        body="Runeist Coat +3",hands="Turms Mittens +1",left_ring="Murky Ring",right_ring="Moonlight Ring",
+        back=gear.enmity_jse_back,waist="Flume Belt +1",legs="Eri. Leg Guards +2",feet="Erilaz Greaves +2"}
 	-- Set is used for midcast during MEVA OffenseMode
 	sets.MEVA = {
 		ammo="Staunch Tathlum",
@@ -178,12 +168,23 @@ function get_sets()
 		waist="Gishdubar Sash",
 	}
 
-	sets.Embolden = "Evasionist's Cape",
+	sets.Embolden = {back="Evasionist's Cape"}
 
-	sets.OffenseMode = {main="Lionheart",sub="Utu Grip",ammo="Aurgelmir Orb",
-            head="Dampening Tam",neck="Anu Torque",left_ear="Telos Earring",right_ear="Cessance Earring",
-            body="Adhemar Jacket +1",hands="Adhemar Wristbands +1",left_ring="Niqmaddu Ring",right_ring="Petrov Ring",
-            back=gear.stp_jse_back,waist="Kentarch Belt",legs="Samnuha Tights",feet=gear.herc_feet_TA}
+	sets.OffenseMode = {
+		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+		head="Erilaz Galea +2",
+		body="Turms Harness",
+		hands="Erilaz Gauntlets +2",
+		legs="Eri. Leg Guards +2",
+		feet="Erilaz Greaves +2",
+		neck={ name="Futhark Torque +2", augments={'Path: A',}, priority=1},
+		waist="Windbuffet Belt +1",
+		left_ear="Sherida Earring",
+		right_ear="Telos Earring",
+		left_ring="Niqmaddu Ring",
+		right_ring="Epona's Ring",
+		back={ name="Ogma's Cape", augments={'STR+20','Accuracy+20 Attack+20','"Double Attack"+10',}},
+	}
 	--DPS set for tanking
 	sets.OffenseMode.TP = {
 		head="Adhemar Bonnet +1",
@@ -192,10 +193,11 @@ function get_sets()
 	} -- No fucks given
 
 	-- Gear to swap in for ACC when TP
-	sets.OffenseMode.ACC = {main="Lionheart",sub="Utu Grip",ammo="C. Palug Stone",
-            head="Carmine Mask +1",neck="Combatant's Torque",left_ear="Telos Earring",right_ear="Mache Earring +1",
-            body="Ayanmo Corazza +2",hands="Meg. Gloves +2",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
-            back=gear.stp_jse_back,waist="Olseni Belt",legs="Carmine Cuisses +1",feet=gear.herculean_acc_feet}
+	sets.OffenseMode.ACC = {
+		ammo="C. Palug Stone",
+        head="Carmine Mask +1",neck="Combatant's Torque",left_ear="Telos Earring",right_ear="Mache Earring +1",
+        body="Ayanmo Corazza +2",hands="Meg. Gloves +2",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
+        back=gear.stp_jse_back,waist="Olseni Belt",legs="Carmine Cuisses +1",feet=gear.herculean_acc_feet}
 	--Physical Damage Taken set for tanking
 	sets.OffenseMode.PDT = set_combine(sets.OffenseMode, {
 		head={ name="Nyame Helm", augments={'Path: B',}},
@@ -212,19 +214,19 @@ function get_sets()
 	}) -- Focus on Magic Evasion with some DPS mixed in
 
 	-- Standard Tanking TP set
-	sets.OffenseMode.DT = {main="Aettir",sub="Utu Grip",ammo="Staunch Tathlum",
+	sets.OffenseMode.DT = {ammo="Staunch Tathlum",
             head="Turms Cap +1",neck="Warder's Charm +1",left_ear="Odnowa Earring",right_ear="Tuisto Earring",
-            body="Futhark Coat +3",hands="Turms Mittens",left_ring="Gelatinous Ring +1",right_ring="Shadow Ring",
-            back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Erilaz Leg Gaurds +1",feet="Turms Leggings"}
+            body="Futhark Coat +3",hands="Turms Mittens +1",left_ring={name="Moonlight Ring", bag="wardrobe1", priority=1},right_ring={name="Moonlight Ring", bag="wardrobe2", priority=2},
+            back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Erilaz Leg Gaurds +2",feet="Turms Leggings +1"}
 	-- Set used for hate generation on Job abilities
-	sets.Enmity = {main="Aettir",sub="Utu Grip",ammo="Staunch Tathlum",
+	sets.Enmity = {ammo="Staunch Tathlum",
 	     head="Halitus Helm",neck="Moonbeam Necklace",left_ear="Friomisi Earring",right_ear="Cryptic Earring",
 	     body="Emet Harness +1",hands="Kurys Gloves",left_ring="Provocare Ring",right_ring="Eihwaz Ring",
 		 back=gear.enmity_jse_back,waist="Kasiri Belt",legs="Eri. Leg Guards +1",feet="Ahosi Leggings"}
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
 	sets.SIRD = set_combine(sets.Idle.DT, {
-		ammo="Staunch Tathlum +1", -- 11
-		head="Erilaz Galea +3", -- 20
+		ammo="Staunch Tathlum", -- 11
+		head="Erilaz Galea +2", -- 20
 		hands="Regal Gauntlets", -- 10
 		legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}}, -- 20
 		neck="Moonlight Necklace", -- 15
@@ -237,7 +239,7 @@ function get_sets()
 
 	sets.Precast.FastCast = {main="Malignance Sword",sub="Chanter's Shield",ammo="Sapience Orb",
             head="Rune. Bandeau +2",neck="Voltsurge Torque",left_ear="Etiolation Earring",right_ear="Tuisto Earring",
-            body="Samnuha Coat",hands="Leyline Gloves",left_ring="Moonlight Ring",right_ring="Weatherspoon Ring",
+            body="Samnuha Coat",hands="Leyline Gloves",left_ring="Moonlight Ring",right_ring="Moonlight Ring",
             back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Aya. Cosciales +2",feet="Carmine Greaves"}
 
 	sets.Precast.Enhancing = set_combine(sets.Precast.FastCast, {
@@ -250,12 +252,12 @@ function get_sets()
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = {main="Malignance Sword",sub="Chanter's Shield",ammo="Sapience Orb",
 		head="Rune. Bandeau +2",neck="Voltsurge Torque",left_ear="Etiolation Earring",right_ear="Tuisto Earring",
-		body="Samnuha Coat",hands="Leyline Gloves",left_ring="Moonlight Ring",right_ring="Weatherspoon Ring",
+		body="Samnuha Coat",hands="Leyline Gloves",left_ring="Moonlight Ring",right_ring="Moonlight Ring",
 		back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Aya. Cosciales +2",feet="Carmine Greaves"}
 	-- Enhancing Skill
 	sets.Midcast.Enhancing = {
-		ammo="Staunch Tathlum +1",
-	    head="Erilaz Galea +3",
+		ammo="Staunch Tathlum",
+	    head="Erilaz Galea +2",
 		body="Runeist Coat +3",
 		hands={ name="Regal Gauntlets", priority=2},
 		legs={ name="Futhark Trousers +3", augments={'Enhances "Inspire" effect',}},
@@ -288,7 +290,7 @@ function get_sets()
 
 	sets.Midcast.Cure = {ammo="Staunch Tathlum",
         head="Turms Cap +1",neck="Moonbeam Necklace",left_ear="Mendi. Earring",right_ear={name="Tuisto Earring",priority=1},
-        body="Runeist Coat +3",hands="Rawhide Gloves",left_ring="Defending Ring",right_ring="Moonlight Ring",
+        body="Runeist Coat +3",hands="Rawhide Gloves",left_ring="Moonlight Ring",right_ring="Moonlight Ring",
         back="Moonbeam Cape",waist="Sroda Belt",legs="Carmine Cuisses +1",feet="Turms Leggings"}
 	-- Blue Magic
 	sets.Midcast.BlueMagic = {}
@@ -325,7 +327,7 @@ function get_sets()
 		neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		waist="Carrier's Sash",
 		left_ear="Tuisto Earring",
-		hands="Erilaz Gauntlets +3",
+		hands="Erilaz Gauntlets +2",
 		body="Runeist Coat +3",
 		right_ear={ name="Etiolation Earring", priority=1},
 		left_ring={name="Moonlight Ring", bag="wardrobe1", priority=4},
@@ -336,7 +338,7 @@ function get_sets()
 		neck={ name="Warder's Charm +1", augments={'Path: A',}},
 		waist="Carrier's Sash",
 		left_ear="Tuisto Earring",
-		hands="Erilaz Gauntlets +3",
+		hands="Erilaz Gauntlets +2",
 		body="Runeist Coat +3",
 		right_ear={ name="Etiolation Earring", priority=1},
 		left_ring={name="Moonlight Ring", bag="wardrobe1", priority=4},
@@ -362,7 +364,7 @@ function get_sets()
     })
     sets.JA["Pflug"] = set_combine(sets.Enmity, { feet="Runeist Bottes +3" })
     sets.JA["Battuta"] = set_combine(sets.Enmity, { head="Futhark Bandeau +3" })
-    sets.JA["Vivacious Pulse"] = set_combine(sets.Precast.Divine, { head="Erilaz Galea +3" })
+    sets.JA["Vivacious Pulse"] = set_combine(sets.Precast.Divine, { head="Erilaz Galea +2" })
     sets.JA["Embolden"] = set_combine(sets.Enmity, sets.Embolden)
     sets.JA["Swordplay"] = set_combine(sets.Enmity, { hands="Futhark Mitons +3" })
 	sets.JA["Provoke"] = sets.Enmity
@@ -372,7 +374,8 @@ function get_sets()
 	sets.WS = {ammo="Knobkierrie",
             head="Lilitu Headpiece",neck="Caro Necklace",left_ear="Moonshade Earring",right_ear="Mache Earring",
             body="Adhemar Jacket",hands="Meg. Gloves +2",left_ring="Niqmaddu Ring",right_ring="Apate Ring",
-            back=gear.da_jse_back,waist="Fotia Belt",legs="Meg. Chausses +2",feet=gear.herc_feet_TA}	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
+            back=gear.da_jse_back,waist="Fotia Belt",legs="Meg. Chausses +2",feet=gear.herc_feet_TA}	
+			--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
 	sets.WS.ACC = {ammo="C. Palug Stone",
             head="Carmine Mask +1",neck="Combatant's Torque",left_ear="Telos Earring",right_ear="Mache Earring +1",
             body="Meg. Cuirie +2",hands="Meg. Gloves +2",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",

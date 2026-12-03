@@ -3,7 +3,8 @@
 --Yavanna
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -24,7 +25,7 @@ Lockstyle_List = {1,2,6,12}
 Food = "Tropical Crepe"
 
 --Set default mode (TP,ACC,DT)
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','CRIT','Enspell')
+state.OffenseMode:options('TP','ACC','DT','SB','CRIT','Enspell')
 state.OffenseMode:set('DT')
 
 --Command to Lock Style and Set the correct macros
@@ -33,6 +34,15 @@ jobsetup (LockStylePallet,MacroBook,MacroSet)
 --Modes for TP
 state.WeaponMode:options('Seraph Blade', 'Sanguine Blade', 'Chant du Cygne','Savage Blade', 'Evisceration', 'Aeolian Edge', 'Black Halo', 'Ullr', 'Unlocked')
 state.WeaponMode:set('Sanguine Blade')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Goal 2100 hp and 1300 MP
 send_command('bind ^` gs c cycle ElementalMode')
@@ -137,21 +147,20 @@ function get_sets()
 	sets.Idle.DT = {main="Terra's Staff",sub="Umbra Strap",range=empty,ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",left_ring="Defending Ring",right_ring="Dark Ring",
-		back="Moonlight Cape",waist="Flume Belt +1",legs="Malignance Tights",feet="Malignance Boots"}sets.Idle
-	sets.Idle.PDL = sets.Idle
+		back="Moonlight Cape",waist="Flume Belt +1",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.Idle.SB = sets.Idle
 	sets.Idle.MEVA = {main="Daybreak",sub="Sacro Bulwark",range=empty,ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",neck="Warder's Charm +1",left_ear="Etiolation Earring",right_ear="Sanare Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",left_ring="Defending Ring",right_ring="Shadow Ring",
-		back="Moonlight Cape",waist="Carrier's Sash",legs="Malignance Tights",feet="Malignance Boots"}sets.Idle
+		back="Moonlight Cape",waist="Carrier's Sash",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.Idle.CRIT = sets.Idle
 	sets.Idle.Enspell = sets.Idle
 	sets.Idle.Resting = sets.Idle
 
 	-- Set is only applied when sublimation is charging
-	sets.Idle.Sublimation = set_combine(sets.Idle, {
+	sets.Idle.Sublimation = {
 	    waist="Embla Sash", -- +3 Submlimation when active
-	})
+	}
 
 	-- Gear to swap out for Movement
 	sets.Movement = {
@@ -291,8 +300,6 @@ function get_sets()
 		ammo=Ammo.ACC,
     })
 
-	-- Ranged Attack Gear (Physical Damage Limit)
-    sets.Midcast.RA.PDL = set_combine(sets.Midcast.RA, {})
 
 	-- Ranged Attack Gear (Critical Build)
     sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {})
@@ -304,7 +311,7 @@ function get_sets()
 	sets.Midcast.Cure = {main="Daybreak",sub="Sors Shield",range=empty,ammo="Hasty Pinion +1",
         head="Gende. Caubeen +1",neck="Incanter's Torque",left_ear="Meili Earring",right_ear="Mendi. Earring",
         body="Viti. Tabard +3",hands="Kaykaus Cuffs",left_ring="Janniston Ring",right_ring="Menelaus's Ring",
-        back="Tempered Cape +1",waist="Luminary Sash",legs="Carmine Cuisses +1",feet="Kaykaus Boots"} 16% Cure II
+        back="Tempered Cape +1",waist="Luminary Sash",legs="Carmine Cuisses +1",feet="Kaykaus Boots"} -- 16% Cure II
 
 	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {})
 
@@ -332,14 +339,14 @@ function get_sets()
 	} -- 150% Duration
 
 	-- Enhancing Duration on OTHERS
-	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {
+	sets.Midcast.Enhancing.Others = {
 		head="Leth. Chappel +3",
 		body="Lethargy Sayon +3",
 		legs="Leth. Fuseau +3",
-	})
+	}
 
 	-- Spells that require SKILL - RDM only needs 500 or more except Temper II
-	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, {
+	sets.Midcast.Enhancing.Skill = {
 		sub="Ammurapi Shield",
 		head="Befouled Crown",
 		body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}},
@@ -350,18 +357,18 @@ function get_sets()
 		waist="Olympus Sash",
 		left_ear="Andoaa Earring",
 		right_ear="Mimir Earring",
-	})
+	}
 
 	-- used to boost Gain Spells
-	sets.Midcast.Enhancing.Gain = set_combine(sets.Midcast.Enhancing, {
+	sets.Midcast.Enhancing.Gain = {
 		hands={ name="Viti. Gloves +3", augments={'Enhancing Magic duration',}},
-	})
+	}
 
 	-- Elemental
-	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.Enhancing.Elemental = {}
 
 	-- Status
-	sets.Midcast.Enhancing.Status = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.Enhancing.Status = {}
 
 	-- Blue Magic
 	sets.Midcast.BlueMagic = {}
@@ -389,26 +396,26 @@ function get_sets()
 	}
 
 	-- Skill Based ('Dispel','Aspir','Aspir II','Aspir III','Drain','Drain II','Drain III','Frazzle','Frazzle II','Stun','Poison','Poison II','Poisonga')
-	sets.Midcast.Enfeebling.MACC = set_combine(sets.Midcast.Enfeebling, {})
+	sets.Midcast.Enfeebling.MACC = {}
 
 	 -- Potency Basted ('Paralyze','Paralyze II','Slow','Slow II','Addle','Addle II','Distract','Distract II','Distract III','Frazzle III','Blind','Blind II')
-	sets.Midcast.Enfeebling.Potency = set_combine(sets.Midcast.Enfeebling, {
+	sets.Midcast.Enfeebling.Potency = {
 		ammo="Regal Gem", -- 10%
 		body="Lethargy Sayon +3", -- 14%
 		back={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Phys. dmg. taken-10%',}}, -- 10%
 		feet={ name="Vitiation Boots +3", augments={'Immunobreak Chance',}}, -- 10%
 		neck={ name="Dls. Torque +2", augments={'Path: A',}}, -- 10%
-	})
+	}
 
 	-- Duration Based ('Sleep','Sleep II','Sleepga','Sleepga II','Diaga','Dia','Dia II','Dia III','Bio','Bio II','Bio III','Silence','Gravity','Gravity II','Inundation','Break','Breakaga', 'Bind', 'Bind II')
-	sets.Midcast.Enfeebling.Duration = set_combine(sets.Midcast.Enfeebling, {
+	sets.Midcast.Enfeebling.Duration = {
 		head={ name="Viti. Chapeau +4", augments={'Enfeebling Magic duration','Magic Accuracy',}}, -- 15s (3 seconds x 5 merits)
 		hands="Regal Cuffs", --20% swaps out with Saboteur active
 		right_ear="Snotra Earring", -- 10%
 		left_ring="Kishar Ring", -- 10%
 		waist={ name="Obstin. Sash", augments={'Path: A',}}, -- 5%
 		neck={ name="Dls. Torque +2", augments={'Path: A',}}, -- 25%
-	})
+	}
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
@@ -509,13 +516,12 @@ function get_sets()
 		body="Ayanmo Corazza +2",hands="Aya. Manopolas +2",left_ring="Petrov Ring",right_ring="Ilabrat Ring",
 		back=gear.wsd_jse_back,waist="Windbuffet Belt +1",legs="Carmine Cuisses +1",feet="Carmine Greaves +1"}
 
-	sets.WS.ACC = set_combine(sets.WS, {})
+	sets.WS.ACC = {}
 
-	sets.WS.PDL = set_combine(sets.WS, 
-	{
+	sets.WS.HighBuff = {
 		ammo="Crepuscular Pebble",
 		right_ring="Sroda Ring",
-	})
+	}
 
 	sets.WS.WSD = set_combine(sets.WS, 
 	{
@@ -532,14 +538,14 @@ function get_sets()
 	    right_ear="Regal Earring",
 	})
 
-	sets.WS.CRIT = set_combine(sets.WS,{
+	sets.WS.CRIT = {
 		ammo="Yetshila +1",
 		head={ name="Blistering Sallet +1", augments={'Path: A',}},
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
 		right_ring="Hetairoi Ring",
 		back={ name="Sucellos's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Crit.hit rate+10','Damage taken-5%',}},
-	})
+	}
 
 	sets.WS.RA = set_combine(sets.WS,{})
 
@@ -655,19 +661,7 @@ function user_file_unload()
 
 end
 
---Function used to automate Job Ability use
-function check_buff_JA()
-	local buff = 'None'
 
-	return buff
-end
-
---Function used to automate Spell use
-function check_buff_SP()
-	local buff = 'None'
-
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	local equipSet = {}

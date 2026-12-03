@@ -3,7 +3,8 @@
 --Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -24,12 +25,21 @@ Random_Lockstyle = false
 Lockstyle_List = {1,2,6,12}
 
 --Set default mode (TP,ACC,DT)
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA') -- ACC effects WS and TP modes
 state.OffenseMode:set('DT')
 
 --Modes for specific to Ninja
 state.WeaponMode:options('Kannagi','Savage Blade','Karambit','Aeolian Edge','Abyssea','Ninjitsu')
 state.WeaponMode:set('Kannagi')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 elemental_ws = S{'Aeolian Edge', 'Blade: Teki', 'Blade: To','Blade: Chi','Blade: Ei','Blade: Yu'}
 
@@ -89,7 +99,6 @@ function get_sets()
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {
 		neck="Warder's Charm +1",
@@ -146,13 +155,6 @@ function get_sets()
         head="Malignance Chapeau",neck="Moonbeam Nodowa",left_ear="Mache Earring +1",right_ear="Telos Earring",
         body="Malignance Tabard",hands="Malignance Gloves",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
         back=gear.da_jse_back,waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
-	sets.OffenseMode.PDL = set_combine (sets.OffenseMode.TP, {
-	    head="Malignance Chapeau",
-		body="Malignance Tabard",
-		hands="Malignance Gloves",
-		legs="Malignance Tights",
-		feet="Malignance Boots",
-	})
 
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT,{
 		neck={ name="Warder's Charm +1", augments={'Path: A',}},
@@ -177,7 +179,7 @@ function get_sets()
 
 	}
 
-	sets.Enmity = {ammo="Paeapua",
+	sets.Enmity = {
         head="Dampening Tam",neck="Unmoving Collar +1",left_ear="Friomisi Earring",right_ear="Trux Earring",
         body="Emet Harness +1",hands="Kurys Gloves",left_ring="Petrov Ring",right_ring="Vengeful Ring",
         back="Moonlight Cape",waist="Goading Belt",legs="Nyame Flanchard",feet="Amm Greaves"}
@@ -397,26 +399,7 @@ function user_file_unload()
 
 end
 
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
-	if player.sub_job == 'WAR' then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 Cycle_Time = 1
 function Cycle_Timer()

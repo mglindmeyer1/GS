@@ -1,54 +1,62 @@
 -- Turin
-
--- Turin
+-- Rhicter SAM (Rahvin GearSwap 2.2 layout, converted from the 2.1-style file)
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
---Set to ingame lockstyle and Macro Book/Set
+-- The in-game equip set used for lockstyle, and the macro book and set to switch to on load.
 LockStylePallet = "1"
 MacroBook = "1"
 MacroSet = "1"
 
---Upon Job change will use a random lockstyleset
+-- Pick a random lockstyle from Lockstyle_List each time this file loads.
 Random_Lockstyle = false
 
---Lockstyle sets to randomly equip
+-- The equip sets the random lockstyle picks from.
 Lockstyle_List = {1,2,6,12}
 
--- Use "gs c food" to use the specified food item 
+-- The food item "gs c food" uses.
 Food = "Grape Daifuku +1"
 
---Uses Items Automatically
+-- Use a Remedy on paralysis or silence, and a Holy Water on doom, automatically.
 AutoItem = false
 
--- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','SB','PDL') -- ACC effects WS and TP modes
+-- The offense modes this file offers. Every mode needs a sets.OffenseMode.<Mode> and a sets.Idle.<Mode>.
+state.OffenseMode:options('TP','ACC','DT','SB') -- ACC mode changes both the engaged and the weaponskill sets
 
---Set default mode (TP,ACC,DT,PDL) etc
+-- The offense mode to start in.
 state.OffenseMode:set('DT')
 
---Weapons specific to Samurai
+-- The weapon modes, each naming a sets.Weapons entry below, and the one to start in.
 state.WeaponMode:options('Dojikiri', 'Shining One') --'Masamune','Yoichinoyumi', 'Soboro'
 state.WeaponMode:set('Dojikiri')
 
+-- The weapon lock (F10), and the one to start in.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
+
+-- Apply the macro book, macro set and lockstyle, bind the mode keys, and print the key list.
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
+-- Ability hotkeys carried over from the old file (plain game commands). The old Mirdain-only binds
+-- (skillchain mode, stance, proc weapons, bow) were removed: RahvinGS has no such commands.
 send_command('bind ^` input /ja "Hasso" <me>')
 send_command('bind !` input /ja "Seigan" <me>')
 send_command('bind !backspace input /ja "Third Eye" <me>')
-send_command('bind @` gs c cycle SkillchainMode')
-send_command('bind !@^` gs c cycle Stance')
-send_command('bind !r gs c set skipprocweapons false;gs c weapons ProcWeapon;gs c set WeaponskillMode Proc;gs c update')
-send_command('bind ^r gs c set skipprocweapons true;gs c weapons Default;gs c set WeaponskillMode Normal;gs c update')
-send_command('bind ^q gs c weapons Bow;gs c update')
 
 function get_sets()
 
-	-- Weapon setup
+	-- ===================================================================================================================
+	--		sets.Weapons
+	-- ===================================================================================================================
 
 	sets.Weapons['Dojikiri'] = {
-		main={ name="Dojikiri Yasutsuna", augments={'Path: A',}},
+		main= gear.dojikiriYasutsuna,
 		sub="Kaja Grip",
 	}
 
@@ -56,7 +64,7 @@ function get_sets()
 		main={ name="Masamune", augments={'Path: A',}},
 		sub="Utu Grip",
 	}
-	
+
 	sets.Weapons['Yoichinoyumi'] = {
 		main={ name="Dojikiri Yasutsuna", augments={'Path: A',}},
 		sub="Utu Grip",
@@ -74,56 +82,71 @@ function get_sets()
 		sub="Kaja Grip",
 	}
 
+	-- Worn in the offhand, idle or engaged, whenever the main is one-handed and no dual-wield trait
+	-- is active.
 	sets.Weapons.Shield = {}
 
-	--Default arrow to use
+	-- The arrow the ranged sets below name.
 	Ammo.RA = "Yoichi's Arrow"
 
+	-- ===================================================================================================================
+	--		sets.Idle
+	-- ===================================================================================================================
+
 	-- Standard Idle set with -DT, Refresh and Regen gear
-		sets.Idle = {
-        head="Kasuga Kabuto +2",
-        body="Kasuga Domaru +2",
-        hands="Mpaca's Gloves",
-        legs="Kasuga Haidate +2",
-        feet="Mpaca's Boots",
-        neck="Loricate Torque +1",
-        waist="Flume Belt",
-        left_ear="Mache Earring",
-        right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
-        left_ring="Warp Ring",
-        right_ring="Shneddick Ring",
-        back="Moonbeam Cape"
+	sets.Idle = {
+		ammo="Staunch Tathlum",
+		head="Kasuga Kabuto +2",
+		body="Kasuga Domaru +2",
+		hands="Mpaca's Gloves",
+		legs="Kasuga Haidate +2",
+		feet="Mpaca's Boots",
+		neck="Loricate Torque +1",
+		waist="Flume Belt",
+		left_ear="Alabaster Earring", -- DT-5, HP+100 (was Mache Earring)
+		right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
+		left_ring="Murky Ring", -- DT-10, SIRD 3 (was Warp Ring)
+		right_ring="Moonbeam Ring", -- HP, DT-4 (was Shneddick Ring; sets.Movement still wears Shneddick while moving)
+		back="Moonbeam Cape"
 	}
-	-- 'TP','PDL','ACC','DT','PDT','MEVA'
+
+	-- Idle sets per offense mode, merged over sets.Idle in the matching mode.
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
-	sets.Idle.PDT = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
-	sets.Idle.MEVA = set_combine(sets.Idle, {
-		neck="Warder's Charm +1",
-		waist="Carrier's Sash",
-	})
+	sets.Idle.Resting = {}
 
+	-- Idle sets for PDT and MEVA, which this file does not offer. The engine reads one only once
+	-- its mode is added to state.OffenseMode:options above with a sets.OffenseMode set of the same
+	-- name. Then uncomment its lines.
+	-- sets.Idle.PDT = set_combine(sets.Idle, {})
+	-- sets.Idle.MEVA = set_combine(sets.Idle, {
+	-- 	neck="Warder's Charm +1",
+	-- 	waist="Carrier's Sash",
+	-- })
+
+	-- Merged over the idle set while you are moving and not engaged.
 	sets.Movement = {
 		right_ring= "Shneddick Ring",
-    }
+	}
 
-	-- Set to be used if you get 
+	-- Worn when another character on this machine, also running this engine, casts on you.
+	-- sets.Cursna_Received is also the doom set.
+	sets.Cure_Received = {}
 	sets.Cursna_Received = {
-	    neck="Nicander's Necklace",
-	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
+		neck="Nicander's Necklace",
+		left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
 		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
 		waist="Gishdubar Sash",
 	}
 
-	-- 10 + 19 for Auspice
+	-- Subtle Blow gear. The engine does not automatically merge this set into any others. It is
+	-- built into the SB engaged set and worn as the SB weaponskill set below. 10 + 19 for Auspice
 	sets.Subtle_Blow = {
 		body="Dagon Breast.", -- SB II 10
 		legs={ name="Mpaca's Hose", augments={'Path: A',}}, -- SB II 5
-		left_ring="Niqmaddu Ring", -- SB II 5
+		right_ring="Niqmaddu Ring", -- SB II 5
 		head="Ken. Jinpachi +1",  -- 8
 		hands="Ken. Tekko +1", -- 8
 		feet="Ken. Sune-Ate +1", -- 8
@@ -133,42 +156,83 @@ function get_sets()
 		--neck="Bathy Choker +1", -- 11 Not needed if using Pukatrice Eggs
 	}
 
-		sets.OffenseMode = {
-        ammo="Hagneia Stone",
-        head="Kasuga Kabuto +2",
-        body="Kasuga Domaru +2",
-        hands="Flam. Manopolas +2",
-        legs="Kasuga Haidate +2",
-        feet="Flam. Gambieras +2",
-        neck="Sam. Nodowa +1",
-        waist="Ioskeha Belt",
-        left_ear="Mache Earring",
-        right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
-        left_ring="Petrov Ring",
-        right_ring="Rajas Ring",
-        back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
+	-- ===================================================================================================================
+	--		sets.OffenseMode
+	-- ===================================================================================================================
+
+	-- The engaged base, worn in every offense mode. The set named for the current mode is merged over it.
+	sets.OffenseMode = {
+		ammo="Coiste Bodhar",
+		head="Kasuga Kabuto +2",
+		body="Kasuga Domaru +2",
+		hands="Flam. Manopolas +2",
+		legs="Kasuga Haidate +2",
+		feet="Flam. Gambieras +2",
+		neck="Sam. Nodowa +1",
+		waist="Ioskeha Belt",
+		left_ear="Schere Earring",
+		right_ear= gear.telos,
+		left_ring="Chirich Ring",
+		right_ring="Flamma Ring",
+		back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
 	}
-	--Base TP set to build off
+
+	-- TP mode: the base with these slots changed.
 	sets.OffenseMode.TP = set_combine(sets.OffenseMode, {
 
 	})
 
-	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
+	-- DT mode: the base with these slots changed.
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, {
+		ammo="Staunch Tathlum",
 		head="Kasuga Kabuto +2",
 		hands="Mpaca's Gloves",
+		left_ear="Alabaster Earring", -- DT-5, HP+100 (was Schere Earring)
+		left_ring="Murky Ring", -- DT-10, SIRD 3 (was Chirich Ring)
+		right_ring="Moonbeam Ring", -- HP, DT-4 (was Flamma Ring)
 	})
 
-	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
-	sets.OffenseMode.ACC = {ammo="Aurgelmir Orb +1",
-        head="Wakido Kabuto +3",neck="Moonbeam Nodowa",left_ear="Mache Earring +1",right_ear="Telos Earring",
-        body="Ken. Samue",hands="Wakido Kote +3",left_ring="Ramuh Ring +1",right_ring="Regal Ring",
-        back="",waist="Olseni Belt",legs="Wakido Haidate +3",feet="Wakido Sune. +3"}
-	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
+	-- ACC mode. (The old empty back="" line was removed, so the base cape stays on.)
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {
+		ammo="Aurgelmir Orb +1",
+		head="Wakido Kabuto +3",neck="Moonbeam Nodowa",left_ear="Mache Earring +1",right_ear="Telos Earring",
+		body="Ken. Samue",hands="Wakido Kote +3",left_ring="Ramuh Ring +1",right_ring="Regal Ring",
+		waist="Olseni Belt",legs="Wakido Haidate +3",feet="Wakido Sune. +3",
+	})
+
+	-- SB mode: the base with the Subtle Blow set over it.
 	-- 75 total cap - Max 50 in each category
 	sets.OffenseMode.SB = set_combine(sets.OffenseMode, sets.Subtle_Blow, {
 
 	})
+
+	-- Worn over the engaged set in every offense mode while Seigan is up (replaces the old
+	-- choose_Seigan hook). Kasuga Kabuto adds Counter under Seigan while Third Eye is down.
+	sets.OffenseMode.Seigan = {
+		head="Kasuga Kabuto +2",
+		body="Kasuga Domaru +3",
+	}
+	-- Worn while engaged with both Seigan and Third Eye up, merged after the Seigan set. Sakonji
+	-- Haidate add Counter under Third Eye. Uncomment it to use it.
+	-- sets.OffenseMode.Seigan['Third Eye'] = {
+	--	legs={ name="Sakonji Haidate +3", augments={'Enhances "Shikikoyo" effect',}},
+	-- }
+
+	-- Aftermath sets, merged over the engaged set while the matching Aftermath is up. Masamune's
+	-- Aftermath acts on melee attacks, so its sets are here.
+	sets.OffenseMode.AM1 = {}
+	sets.OffenseMode.AM2 = {}
+	sets.OffenseMode.AM3 = {}
+	sets.OffenseMode.AM1['Masamune'] = {}
+	sets.OffenseMode.AM2['Masamune'] = {}
+	sets.OffenseMode.AM3['Masamune'] = {}
+
+	-- Used to Tag TH on a mob (TH4 is max in gear non-THF)
+	sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
+
+	-- ===================================================================================================================
+	--		sets.Precast
+	-- ===================================================================================================================
 
 	sets.Precast = {}
 
@@ -186,7 +250,7 @@ function get_sets()
 	-- Flurry is 15% Snapshot
 	-- Flurry II 30% Snapshot
 
-	-- Snapshot / Rapidshot
+	-- Ranged attack precast, where snapshot gear goes.
 	sets.Precast.RA = set_combine(sets.Precast, { -- 5 Snapshot on Perun +1 Augment if used
 		ammo=Ammo.RA,
 		head={ name="Acro Helm", augments={'"Rapid Shot"+5','"Snapshot"+5',}},
@@ -201,43 +265,53 @@ function get_sets()
 		left_ring="Crepuscular Ring",
 		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
 		back={ name="Smertrios's Mantle", augments={'HP+60','Rng.Acc.+20 Rng.Atk.+20','"Snapshot"+10','Damage taken-5%',}},
-    })	
+	})
 
-	-- Only the bullet needs to be set for ACC sets (so that it will match the sets.Midcast.RA.ACC)
-    sets.Precast.RA.ACC = set_combine(sets.Precast.RA, {
-		ammo=Ammo.ACC,
-    })
-
-	-- Flurry - 55 Snapshot Needed
+	-- Merged over the ranged precast while Flurry is up. It needs 55 Snapshot.
 	sets.Precast.RA.Flurry = set_combine(sets.Precast.RA, {
 
-	}) 
+	})
 
-	-- Flurry II - 40 Snapshot Needed
-	sets.Precast.RA.Flurry_II = set_combine( sets.Precast.RA.Flurry, { 
+	-- Merged over the ranged precast while Flurry II or Embrava is up. It needs 40 Snapshot.
+	sets.Precast.RA.Flurry_II = set_combine( sets.Precast.RA.Flurry, {
 
-    })
+	})
 
-	-- Used for Magic Spells (Fast Cast)
+	-- Worn at the start of every spell. Fast cast gear goes here.
 	sets.Precast.FastCast = {neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",hands="Leyline Gloves",body="Sacro Breastplate",left_ring="Lebeche Ring",right_ring="Prolix Ring"}
 
-	sets.Precast.Enmity = set_combine (sets.Idle.DT, {
-	    ammo="Sapience Orb", -- 2
-		neck="Warder's Charm +1", -- 1-8 
-	    left_ear="Cryptic Earring", -- 4
+	-- Merged over the fast cast set when you cast Utsusemi.
+	sets.Precast.Utsusemi = {}
+
+	-- Enmity gear for Provoke (was sets.Precast.Enmity). The engine does not merge this set into any others.
+	sets.Enmity = set_combine (sets.Idle.DT, {
+		ammo="Sapience Orb", -- 2
+		neck="Warder's Charm +1", -- 1-8
+		left_ear="Cryptic Earring", -- 4
 		right_ear="Friomisi Earring", --2
 		waist="Kasiri Belt", -- 3
 		left_ring="Petrov Ring", -- 4
 		right_ring="Eihwaz Ring", -- 5
 	})
 
-	--Base set for midcast - if not defined will notify and use your idle set for surviability
+	-- ===================================================================================================================
+	--		sets.Midcast
+	-- ===================================================================================================================
+
+	-- Base set for midcast
 	sets.Midcast = {
-        head="Loess Barbuta +1",neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",
-        body="Tartarus Platemail",hands="Leyline Gloves",left_ring="Defending Ring",right_ring="Prolix Ring",
-        back="Moonlight Cape",waist="Tempus Fugit",legs="Wakido Haidate +3",feet="Amm Greaves"}
+		head="Loess Barbuta +1",neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",
+		body="Tartarus Platemail",hands="Leyline Gloves",left_ring="Defending Ring",right_ring="Prolix Ring",
+		back="Moonlight Cape",waist="Tempus Fugit",legs="Wakido Haidate +3",feet="Amm Greaves"}
+
+	-- Spell interruption rate down. Used under every midcast except ranged attacks.
+	sets.Midcast.SIRD = {}
+
+	-- Merged over the spell interruption set when you cast Utsusemi from your ninja subjob.
+	sets.Midcast.Utsusemi = {}
+
 	-- Ranged Attack Gear (Normal Midshot)
-    sets.Midcast.RA = set_combine(sets.Midcast, {
+	sets.Midcast.RA = set_combine(sets.Midcast, {
 		ammo=Ammo.RA,
 		head={ name="Sakonji Kabuto +3", augments={'Enhances "Ikishoten" effect',}},
 		body="Kasuga Domaru +3",
@@ -251,35 +325,40 @@ function get_sets()
 		right_ring="Ilabrat Ring",
 		left_ring="Crepuscular Ring",
 		back={ name="Smertrios's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10','Damage taken-5%',}},
-    })
+	})
 
-	-- Ranged Attack Gear (High Accuracy Midshot)
-    sets.Midcast.RA.ACC = set_combine(sets.Midcast.RA, {
-		ammo=Ammo.ACC,
-    })
+	-- ACC mode, for high accuracy. (Ammo.ACC is not defined by this file, so the arrow stays.)
+	sets.Midcast.RA.ACC = {
 
-	-- Ranged Attack Gear (Physical Damage Limit)
-    sets.Midcast.RA.PDL = set_combine(sets.Midcast.RA, {
+	}
 
-    })
+	-- CRIT mode is not offered above, so the engine never reads this set. To use it, add 'CRIT' to
+	-- the offense modes with its engaged and idle sets, then uncomment it.
+	-- sets.Midcast.RA.CRIT = {}
 
-	-- Ranged Attack Gear (Critical Build)
-    sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
+	-- Ranged Aftermath sets, merged over the ranged midcast while the matching Aftermath is up.
+	sets.Midcast.RA.AM1 = {}
+	sets.Midcast.RA.AM2 = {}
+	sets.Midcast.RA.AM3 = {}
+	sets.Midcast.RA.AM1['Yoichinoyumi'] = {}
+	sets.Midcast.RA.AM2['Yoichinoyumi'] = {}
+	sets.Midcast.RA.AM3['Yoichinoyumi'] = {}
 
-    })
-	
-	--Job Abilities
+	-- ===================================================================================================================
+	--		sets.JA
+	-- ===================================================================================================================
+
 	sets.JA = {}
 	sets.JA["Meikyo Shisui"] = {}
 	sets.JA["Berserk"] = {}
 	sets.JA["Warcry"] = {}
 	sets.JA["Defender"] = {}
 	sets.JA["Aggressor"] = {}
-	sets.JA["Provoke"] = sets.Precast.Enmity
+	sets.JA["Provoke"] = sets.Enmity
 	sets.JA["Third Eye"] = {}
 	sets.JA["Meditate"] = {
-	    head="Wakido Kabuto +3",
-	    back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%','Phys. dmg. taken-8%',}},
+		head="Wakido Kabuto +3",
+		back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%','Phys. dmg. taken-8%',}},
 	}
 	sets.JA["Warding Circle"] = {
 		head="Wakido Kabuto +3",
@@ -293,44 +372,87 @@ function get_sets()
 	sets.JA["Konzen-ittai"] = {}
 	sets.JA["Yaegasumi"] = {}
 
-	--Default Weapon Skill set base
-		sets.WS = {
-        head="Mpaca's Cap",
-        body="Sakonji Domaru +3",
-        hands="Kasuga Kote +2",
-        legs="Hiza. Hizayoroi +2",
-        feet="Kas. Sune-Ate +2",
-        neck="Sam. Nodowa +1",
-        waist="Ioskeha Belt",
-        left_ear="Mache Earring",
-        right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
-        left_ring="Epaminondas's Ring",
-        right_ring="Sroda Ring",
-        back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%','Phys. dmg. taken-8%',}},
+	-- Merged over sets.Idle when you use a Waltz. Waltzes do not use sets.JA.
+	sets.Waltz = {}
+
+	-- ===================================================================================================================
+	--		sets.WS
+	-- ===================================================================================================================
+
+	-- Default Weapon Skill set base
+	sets.WS = {
+		ammo="Coiste Bodhar",
+		head="Mpaca's Cap",
+		body="Sakonji Domaru +3",
+		hands="Kasuga Kote +2",
+		legs="Hiza. Hizayoroi +2",
+		feet="Kas. Sune-Ate +2",
+		neck="Sam. Nodowa +1",
+		waist="Sailfi Belt +1",
+		left_ear="Schere Earring",
+		right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
+		left_ring="Epaminondas's Ring",
+		right_ring="Sroda Ring",
+		back={ name="Smertrios's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%','Phys. dmg. taken-8%',}},
 	}
-	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
-	sets.WS.ACC = set_combine(sets.WS, {head="Wakido Kabuto +3",neck="Moonbeam Nodowa",left_ear="Mache Earring +1",right_ear="Telos Earring",body="Sakonji Domaru +3",hands="Wakido Kote +3",left_ring="Ramuh Ring +1",feet="Wakido Sune. +3"})
+
+	-- Merged over sets.WS on every ranged weaponskill so the weaponskill fires the arrow.
+	sets.WS.RA = { ammo = Ammo.RA }
+
+	-- Worn on weaponskills in ACC mode, merged after the set named for the weaponskill.
+	sets.WS.ACC = {head="Wakido Kabuto +3",neck="Moonbeam Nodowa",left_ear="Mache Earring +1",right_ear="Telos Earring",body="Sakonji Domaru +3",hands="Wakido Kote +3",left_ring="Ramuh Ring +1",feet="Wakido Sune. +3"}
 
 	sets.WS.SB = sets.Subtle_Blow
 
-	sets.WS.MAB = set_combine(sets.WS, {		
-		waist="Orpheus's Sash",
-		left_ear="Friomisi Earring",
-		neck="Fotia Gorget",
-		waist="Orpheus's Sash",
-		left_ear="Friomisi Earring",
-		-- back={ name="Smertrios's Mantle", augments={'STR+20','Mag. Acc+20 Mag. Dmg.+20','Mag. Acc.+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
-	})
+	-- CRIT mode is not offered above, so the engine never reads this set.
+	-- sets.WS.CRIT = {
+	--	right_ear={ name="Schere Earring", augments={'Path: A',}},
+	--	ammo="Coiste Bodhar",
+	-- }
 
-	sets.WS.CRIT = set_combine(sets.WS,{
-		right_ear={ name="Schere Earring", augments={'Path: A',}},
-	    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-	})
+	-- Merged over every weaponskill while Buff Level (Alt+F12) is HighBuff, for physical damage
+	-- limit gear. A ranged weaponskill uses sets.WS.RA.HighBuff instead.
+	sets.WS.HighBuff = {}
+	sets.WS.ACC.HighBuff = {}
+	sets.WS.RA.HighBuff = {}
 
-	--WS Sets
+	-- Aftermath sets for weaponskills. Dojikiri Yasutsuna's Aftermath raises the damage of the
+	-- skillchains your weaponskills make, so the Dojikiri mode's sets are here.
+	sets.WS.AM1 = {}
+	sets.WS.AM2 = {}
+	sets.WS.AM3 = {}
+	sets.WS.AM1['Dojikiri'] = {}
+	sets.WS.AM2['Dojikiri'] = {}
+	sets.WS.AM3['Dojikiri'] = {}
+
+	-- Sets named for one weaponskill, merged over sets.WS.
 	sets.WS["Tachi: Enpi"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Hobaku"] = set_combine (sets.WS, {})
-	sets.WS["Tachi: Jinpu"] = set_combine (sets.WS.MAB, {})
+	-- Jinpu is a hybrid (2 hits, wind, STR 30%), so it wears the full Nyame build instead of the
+	-- generic MAB template. MidBuff set is the table below; HighBuff changes follow it.
+	-- Not in the 2026-10-17 gear export (verify, then uncomment the guide pick):
+	--   Moonshade Earring, Niqmaddu Ring, Knobkierrie, Sam. Nodowa +2.
+	sets.WS["Tachi: Jinpu"] = set_combine (sets.WS, {
+		-- ammo="Knobkierrie", -- guide pick, uncomment once owned (Coiste Bodhar stays until then)
+		head="Nyame Helm",
+		body="Nyame Mail",
+		hands="Nyame Gauntlets",
+		legs="Nyame Flanchard",
+		feet="Nyame Sollerets",
+		neck={ name="Sam. Nodowa +1", augments={'Path: A',}}, -- guide pick: Fotia Gorget (not owned)
+		waist={ name="Sailfi Belt +1", augments={'Path: A',}}, -- guide pick: Orpheus's Sash (not owned)
+		left_ear="Schere Earring",
+		right_ear="Ishvara Earring", -- guide pick: Moonshade Earring
+		left_ring="Epaminondas's Ring",
+		right_ring="Sroda Ring", -- guide pick: Niqmaddu Ring
+	})
+
+	-- High buff: Sam. Nodowa +2 over Nodowa +1, Sroda Ring. The engine reads a weaponskill's own
+	-- HighBuff child over the generic sets.WS.HighBuff.
+	sets.WS["Tachi: Jinpu"].HighBuff = {
+		neck={ name="Sam. Nodowa +2", augments={'Path: A',}},
+		right_ring="Sroda Ring",
+	}
 	sets.WS["Tachi: Goten"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Kagero"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Koki"] = set_combine (sets.WS, {})
@@ -340,154 +462,107 @@ function get_sets()
 	sets.WS["Tachi: Rana"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Ageha"] = set_combine (sets.WS, {})
 	sets.WS["Tachi: Fudo"] = set_combine (sets.WS, {})
-	sets.WS["Tachi: Shoha"] = set_combine (sets.WS, 
+	sets.WS["Tachi: Shoha"] = set_combine (sets.WS,
 	{
 		left_ring="Sroda Ring",
 		legs={ name="Mpaca's Hose", augments={'Path: A',}},
 		feet="Kas. Sune-Ate +2",
 	})
 
-	sets.Seigan = {
-	    head="Kasuga Kabuto +2",
-		body="Kasuga Domaru +3",
-	}
-	sets.ThirdEye = {
-		--legs={ name="Sakonji Haidate +3", augments={'Enhances "Shikikoyo" effect',}},
-	}
+	-- The Shining One mode's weaponskill.
+	sets.WS["Impulse Drive"] = {}
 
-	-- Used to Tag TH on a mob (TH4 is max in gear non-THF)
-	sets.TreasureHunter = set_combine(sets.TreasureHunter, {})end
+	-- The Yoichinoyumi mode's weaponskill, merged over sets.WS.RA.
+	sets.WS["Namas Arrow"] = {}
+
+	-- Buff sets for weaponskills. Uncomment one to use it.
+	-- sets.WS['Meikyo Shisui'] = {}
+	-- sets.WS.Sekkanoki = {}
+	-- sets.WS.Sengikori = {}
+end
 
 -------------------------------------------------------------------------------------------------------------------
 -- DO NOT EDIT BELOW THIS LINE UNLESS YOU NEED TO MAKE JOB SPECIFIC RULES
 -------------------------------------------------------------------------------------------------------------------
 
--- Called when the player's subjob changes.
+-- Called when the subjob changes.
 function sub_job_change_custom(new, old)
-	-- Typically used for Macro pallet changing
+	-- A common use is switching the macro book or set.
 end
 
---Adjust custom precast actions
+-- Called before each action, after the engine's own checks. Call cancel_spell() here to stop the action.
 function pretarget_custom(spell,action)
 
 end
 
--- Augment basic equipment sets
+-- Called as each action starts. The table it returns is merged over the engine's precast set.
 function precast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 
--- Augment basic equipment sets
+-- Called while each action is in progress.
 function midcast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 
--- Augment basic equipment sets
+-- Called when each action ends.
 function aftercast_custom(spell)
-	equipSet = {}
-	equipSet = choose_Seigan()
+	local equipSet = {}
+
 	return equipSet
 end
 
---Function is called when the player gains or loses a buff
+-- Called when a buff is gained or lost. (Seigan and Third Eye gear is now handled by sets.OffenseMode.Seigan.)
 function buff_change_custom(name,gain)
-	equipSet = {}
-	equipSet = choose_Seigan()
+	local equipSet = {}
+
 	return equipSet
 end
 
---This function is called when a update request the correct equipment set
+-- Called whenever the engine rebuilds the idle or engaged set.
 function choose_set_custom()
-	equipSet = {}
-	equipSet = choose_Seigan()
+	local equipSet = {}
+
 	return equipSet
 end
 
---Function is called when the player changes states
+-- Called when the player's status changes.
 function status_change_custom(new,old)
-	equipSet = {}
-	equipSet = choose_Seigan()
+	local equipSet = {}
+
 	return equipSet
 end
 
---Function is called when a self command is issued
+-- Called with any "gs c" command the engine does not handle itself, in lowercase.
 function self_command_custom(command)
 
 end
 
---Custom Function
-function choose_Seigan()
-	equipSet = {}
-		if player.status == "Engaged" then
-			if buffactive.Seigan then
-				--Equip the Seigan custom set when active
-				equipSet = sets.Seigan
-				if buffactive["Third Eye"] then
-					--Equip the Third Eye custom set when active
-					equipSet = set_combine(equipSet, sets.ThirdEye)
-				end
-			end
-		end
-	return equipSet
-end
-
---Function used to automate Job Ability use
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
-	if not buffactive['Hasso'] and not buffactive['Seigan'] and ja_recasts[138] == 0 then
-		buff = "Hasso"
-	end
-	if player.sub_job == 'WAR' and player.sub_job_level == 49 then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-	return buff
-end
-
---Function used to automate Spell use
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
-
--- This function is called when the job file is unloaded
+-- Called when the job file unloads, after the engine releases its keybinds and slot holds.
 function user_file_unload()
 	send_command('unbind ^`')
 	send_command('unbind !`')
 	send_command('unbind !backspace')
-	send_command('unbind @`')
-	send_command('unbind !@^`')
-	send_command('unbind !r')
-	send_command('unbind ^r')
-	send_command('unbind ^q')
-
 end
 
 function pet_change_custom(pet,gain)
-	equipSet = {}
-	
+	local equipSet = {}
+
 	return equipSet
 end
 
 function pet_aftercast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end
 
 function pet_midcast_custom(spell)
-	equipSet = {}
+	local equipSet = {}
 
 	return equipSet
 end

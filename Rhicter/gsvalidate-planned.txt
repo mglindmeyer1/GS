@@ -1,0 +1,9 @@
+# Items Rhicter is still making/buying. gsvalidate shows these as warnings, not errors.
+Priwen
+Aegis
+Sakpata's Sword
+Souv. Schaller +1
+Souveran Cuirass +1
+Souv. Handsch. +1
+Souv. Diechlings +1
+Souveran Schuhs +1

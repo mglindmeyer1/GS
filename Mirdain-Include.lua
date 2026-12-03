@@ -1712,6 +1712,7 @@ do
 			if choose_set_custom then
 				built_set = set_combine(built_set, choose_set_custom())
 			else info('choose_set_custom() not found!') end
+			built_set = apply_weapon_mode(built_set, spell)
 			return built_set
 		end
 	end
@@ -1768,6 +1769,7 @@ do
 		-- Check the gear
 		built_set = set_combine(built_set, check_equipment_spells(spell))
 		-- Here is where gear is actually equipped
+		built_set = validate_main_sub(built_set)
 		equip(built_set)
 	end
 
@@ -1785,6 +1787,7 @@ do
 		-- Check the gear
 		built_set = set_combine(built_set, check_equipment_spells(spell))
 		-- Here is where gear is actually equipped
+		built_set = validate_main_sub(built_set)
 		equip(built_set)
 	end
 
@@ -1799,6 +1802,7 @@ do
 			built_set = set_combine(built_set, aftercast_custom(spell))
 		else warn('aftercast_custom() not found!') end
 		-- here is where gear is actually equipped
+		built_set = validate_main_sub(built_set)
 		equip(built_set)
 		-- Begin Reset Process - Spells have a hard delay where the JA's have a small delay
 		if RecastTimers:contains(spell.type) then
@@ -1825,6 +1829,7 @@ do
 			if buff_change_custom then
 				built_set = set_combine(built_set, buff_change_custom(name,gain))
 			else warn('buff_change_custom(name,gain) not found!') end
+			built_set = apply_weapon_mode(built_set)
 			-- Here is where gear is actually equipped
 			equip(built_set)
 		end
@@ -1843,6 +1848,7 @@ do
 		if status_change_custom then
 			built_set = set_combine(built_set, status_change_custom(new,old))
 		else warn('status_change_custom(name,gain) not found!') end
+		built_set = apply_weapon_mode(built_set)
 		-- Here is where gear is actually equipped
 		equip(built_set)
 	end
@@ -1860,6 +1866,7 @@ do
 		if pet_change_custom then
 			built_set = set_combine(built_set, pet_change_custom(pet,gain))
 		else warn('pet_change_custom() not found!') end
+		built_set = apply_weapon_mode(built_set)
 		-- Here is where gear is actually equipped
 		equip(built_set)
 	end
@@ -1897,7 +1904,8 @@ do
 				end
 				log('Midcast set equiping Offense Mode Gear')
 			end
-			equip(built_set)
+			built_set = validate_main_sub(built_set)
+		equip(built_set)
 		else warn('sets.Pet_Midcast not found!') end
 	end
 
@@ -1910,6 +1918,8 @@ do
 		if pet_aftercast_custom then
 			built_set = set_combine(built_set, pet_aftercast_custom(spell))
 		end
+		built_set = apply_weapon_mode(built_set, spell)
+		built_set = validate_main_sub(built_set)
 		equip(built_set)
 	end
 
@@ -1973,7 +1983,87 @@ do
 
 			log('Bullet Count ['..available_bullets..']')
 
+			-- Auto Pouch / Weapon Dispenser logic (Fomalhaut -> Chrono Bullet, Death Penalty -> Living Bullet, Armageddon -> Devastating Bullet)
+			local pouch_map = {
+				['Chrono Bullet'] = {pouches = {'Chrono Pouch'}, weapon = 'Fomalhaut'},
+				['Living Bullet'] = {pouches = {'Living Pouch'}, weapon = 'Death Penalty'},
+				['Devastating Bullet'] = {pouches = {'Dev. Pouch', 'Devastating Pouch'}, weapon = 'Armageddon'},
+				['Orichalcum Bullet'] = {pouches = {'Orichalc. Pouch', 'Orichalcum Pouch'}},
+				['Oberon\'s Bullet'] = {pouches = {'Oberon\'s Pouch'}},
+				['Bronze Bullet'] = {pouches = {'Bronze Bullet Pouch'}},
+				['Steel Bullet'] = {pouches = {'Steel Bullet Pouch'}},
+				['Iron Bullet'] = {pouches = {'Iron Bullet Pouch'}},
+				['Silver Bullet'] = {pouches = {'Silver Bullet Pouch'}},
+				['Spartan Bullet'] = {pouches = {'Spartan Pouch'}},
+				['Corsair Bullet'] = {pouches = {'Corsair Bullet Pouch'}},
+				['Quicksilver Bullet'] = {pouches = {'Quicksilver Pouch'}},
+				['Trump Card'] = {pouches = {'Trump Card Case'}},
+			}
+
+			-- Per-character overrides: define Ammo_Pouches = { ['Bullet Name'] = {pouches = {'Pouch Name'}} } in the job lua
+			if Ammo_Pouches then
+				for k, v in pairs(Ammo_Pouches) do pouch_map[k] = v end
+			end
+
+			local default_pouch1 = bullet_name:gsub("Bullet", "Pouch")
+			local default_pouch2 = bullet_name:gsub("Bullet", "Bullet Pouch")
+			local entry = pouch_map[bullet_name] or {pouches = {default_pouch1, default_pouch2}}
+			local pouches = entry.pouches or {default_pouch1, default_pouch2}
+			local weapon_dispenser = entry.weapon
+
+			local inv_pouch = nil
+			-- 1. Check if item pouch is available in Main Inventory
+			for _, p in ipairs(pouches) do
+				if player.inventory and player.inventory[p] then
+					inv_pouch = p
+					break
+				end
+			end
+
+			-- 2. If no pouch in main inventory, check Satchel / Sack / Case
+			-- Pouches are only opened/retrieved at or below this many bullets (override with Ammo_Pouch_Threshold in the job lua)
+			local pouch_threshold = Ammo_Pouch_Threshold or 15
+			local pulled_pouch = nil
+			if not inv_pouch and available_bullets <= pouch_threshold then
+				for _, p in ipairs(pouches) do
+					if player.satchel and player.satchel[p] then
+						add_to_chat(122, '[Auto-Pouch] Pulling '..p..' from Satchel...')
+						windower.send_command('get "'..p..'" satchel')
+						pulled_pouch = p
+						break
+					elseif player.sack and player.sack[p] then
+						add_to_chat(122, '[Auto-Pouch] Pulling '..p..' from Sack...')
+						windower.send_command('get "'..p..'" sack')
+						pulled_pouch = p
+						break
+					elseif player.case and player.case[p] then
+						add_to_chat(122, '[Auto-Pouch] Pulling '..p..' from Case...')
+						windower.send_command('get "'..p..'" case')
+						pulled_pouch = p
+						break
+					end
+				end
+			end
+
+			-- 3. If no pouch item is found, check if equipped REMA weapon can dispense bullets directly
+			if not inv_pouch and not pulled_pouch and weapon_dispenser then
+				if player.equipment and player.equipment.range == weapon_dispenser then
+					inv_pouch = weapon_dispenser
+				end
+			end
+
 			if available_bullets == 0 then
+				if inv_pouch then
+					add_to_chat(122, '[Auto-Pouch] Out of '..bullet_name..'! Dispensing from '..inv_pouch..'...')
+					cancel_spell()
+					windower.send_command('input /item "'..inv_pouch..'" <me>')
+					return
+				elseif pulled_pouch then
+					add_to_chat(122, '[Auto-Pouch] Out of '..bullet_name..'! Dispensing from '..pulled_pouch..' once retrieved...')
+					cancel_spell()
+					windower.send_command('@wait 1.5; input /item "'..pulled_pouch..'" <me>')
+					return
+				end
 				-- If no ammo is available, give appropriate warning and end.
 				if spell.type == 'CorsairShot' and player.equipment.ammo ~= 'empty' then
 					add_to_chat(104, 'No Quick Draw ammo left.  Using what\'s currently equipped ('..player.equipment.ammo..').')
@@ -1990,22 +2080,46 @@ do
 
 			-- Don't allow shooting or weaponskilling with ammo reserved for quick draw.
 			if spell.type ~= 'CorsairShot' and available_bullets <= bullet_min_count then
+				if inv_pouch then
+					add_to_chat(122, '[Auto-Pouch] Low ammo! Dispensing from '..inv_pouch..'...')
+					cancel_spell()
+					windower.send_command('input /item "'..inv_pouch..'" <me>')
+					return
+				elseif pulled_pouch then
+					add_to_chat(122, '[Auto-Pouch] Low ammo! Dispensing from '..pulled_pouch..' once retrieved...')
+					cancel_spell()
+					windower.send_command('@wait 1.5; input /item "'..pulled_pouch..'" <me>')
+					return
+				end
 				add_to_chat(104, 'Not enough ammo.  Cancelling.')
 				cancel_spell()
 				return
 			end
 
+			-- Low ammo threshold per bullet type
+			local warning_limit = (bullet_name == 'Chrono Bullet' or bullet_name == 'Living Bullet') and 299 or 99
+
 			-- Low ammo warning.
-			if spell.type ~= 'CorsairShot' and state.warned.value == false and available_bullets > 1 and available_bullets <= Ammo_Warning_Limit then
-				local msg = '*****  LOW AMMO WARNING: '..tostring(available_bullets)..'x '..bullet_name..' *****'
-				local border = ""
-				for i = 2, #msg do border = border .. "*" end
-				windower.send_command('send @others input /echo '..msg..'')
-				add_to_chat(167, border)
-				add_to_chat(167, msg)
-				add_to_chat(167, border)
-				state.warned:set()
-			elseif available_bullets > Ammo_Warning_Limit and state.warned then
+			if spell.type ~= 'CorsairShot' and available_bullets > 1 and available_bullets <= warning_limit then
+				if state.warned.value == false then
+					local msg = '*****  LOW AMMO WARNING: '..tostring(available_bullets)..'x '..bullet_name..' *****'
+					local border = ""
+					for i = 2, #msg do border = border .. "*" end
+					windower.send_command('send @others input /echo '..msg..'')
+					add_to_chat(167, border)
+					add_to_chat(167, msg)
+					add_to_chat(167, border)
+					state.warned:set()
+				end
+
+				if inv_pouch and available_bullets <= pouch_threshold then
+					add_to_chat(122, '[Auto-Pouch] Low ammo ('..available_bullets..' left). Dispensing from '..inv_pouch..'...')
+					windower.send_command('@wait 1; input /item "'..inv_pouch..'" <me>')
+				elseif pulled_pouch and available_bullets <= pouch_threshold then
+					add_to_chat(122, '[Auto-Pouch] Low ammo ('..available_bullets..' left). Dispensing from '..pulled_pouch..' once retrieved...')
+					windower.send_command('@wait 1.5; input /item "'..pulled_pouch..'" <me>')
+				end
+			elseif available_bullets > warning_limit and state.warned then
 				state.warned:reset()
 			end
 		end
@@ -2092,6 +2206,7 @@ do
 			if choose_set_custom then
 				built_set = set_combine(built_set, choose_set_custom())
 			else warn('choose_set_custom() not found!') end
+			built_set = apply_weapon_mode(built_set)
 			-- Order the gear and then equip
 			equip(built_set)
 			return
@@ -2233,6 +2348,7 @@ do
 						display_box_update()
 						if self_command_custom then self_command_custom(command) end
 						two_hand_check()
+						handle_weapon_lock()
 						equip_set_command()
 						return
 					end
@@ -2245,6 +2361,7 @@ do
 				display_box_update()
 				if self_command_custom then self_command_custom(command) end
 				two_hand_check()
+				handle_weapon_lock()
 				equip_set_command()
 				return
 			end
@@ -2542,6 +2659,7 @@ do
 				if choose_set_custom then
 					built_set = set_combine(built_set, choose_set_custom())
 				else warn('choose_set_custom() not found!') end
+				built_set = apply_weapon_mode(built_set)
 				equip(built_set)
 			end
 		end
@@ -3111,7 +3229,103 @@ do
 	-- This function is called to determine correct sets and not a built in gearswap call
 	-------------------------------------------------------------------------------------------------------------------
 
-	function choose_set()
+		function apply_weapon_mode(built_set, spell)
+		if not built_set then return built_set end
+		if state.WeaponMode and state.WeaponMode.value ~= "Unlocked" then
+			if spell and (spell.type == 'CorsairRoll' or spell.name == 'Double-Up') then
+				return built_set
+			end
+			if state.WeaponMode.value == "Locked" then
+				built_set = set_combine(built_set, { main = player.equipment.main, sub = player.equipment.sub, range = player.equipment.range })
+			else
+				if sets.Weapons and sets.Weapons[state.WeaponMode.value] then
+					built_set = set_combine(built_set, sets.Weapons[state.WeaponMode.value])
+					if not TwoHand and not DualWield then
+						if sets.Weapons.Shield then
+							built_set = set_combine(built_set, sets.Weapons.Shield)
+						end
+					end
+				end
+			end
+		end
+		return built_set
+	end
+
+	function handle_weapon_lock(spell)
+		if not state or not state.WeaponMode or not state.WeaponMode.value then return end
+
+		-- Check if spell requires special equipment override (like Dispelga or Honor March)
+		if spell and check_equipment_spells then
+			local spec_gear = check_equipment_spells(spell)
+			if spec_gear and (spec_gear.main or spec_gear.sub or spec_gear.range) then
+				enable('main','sub','range')
+				return
+			end
+		end
+
+		if state.WeaponMode.value == "Unlocked" then
+			enable('main','sub','range')
+		else
+			local weapon_set = {}
+			if state.WeaponMode.value == "Locked" then
+				weapon_set = { main = player.equipment.main, sub = player.equipment.sub, range = player.equipment.range }
+			elseif sets.Weapons and sets.Weapons[state.WeaponMode.value] then
+				weapon_set = set_combine(weapon_set, sets.Weapons[state.WeaponMode.value])
+				if not TwoHand and not DualWield and sets.Weapons.Shield then
+					weapon_set = set_combine(weapon_set, sets.Weapons.Shield)
+				end
+			end
+
+			enable('main','sub','range')
+			if next(weapon_set) ~= nil then
+				equip(weapon_set)
+			end
+			disable('main','sub','range')
+		end
+	end
+
+	function check_2h_sub_safety(built_set)
+		if not built_set or not built_set.main then return built_set end
+		local main_name = type(built_set.main) == 'table' and built_set.main.name or built_set.main
+		if main_name then
+			local item = res.items:with('en', main_name)
+			if item and (item.skill == 4 or item.skill == 6 or item.skill == 7 or item.skill == 8 or item.skill == 10 or item.skill == 12) then
+				if built_set.sub then
+					local sub_item = res.items:with('en', type(built_set.sub) == 'table' and built_set.sub.name or built_set.sub)
+					if sub_item and sub_item.category == 'Armor' and sub_item.slots:contains(1) then -- Shield
+						built_set.sub = nil
+					end
+				end
+			end
+		end
+		return built_set
+	end
+
+	function validate_main_sub(built_set)
+		if not built_set then return built_set end
+		local main_name = built_set.main and (type(built_set.main) == 'table' and built_set.main.name or built_set.main) or nil
+		local sub_name = built_set.sub and (type(built_set.sub) == 'table' and built_set.sub.name or built_set.sub) or nil
+		
+		if main_name and sub_name then
+			local main_item = res.items:with('en', main_name)
+			local sub_item = res.items:with('en', sub_name)
+			if main_item and sub_item then
+				local is_2h = (main_item.skill == 4 or main_item.skill == 6 or main_item.skill == 7 or main_item.skill == 8 or main_item.skill == 10 or main_item.skill == 12)
+				local sub_str = tostring(sub_name)
+				local is_grip = sub_str:endswith('Strap') or sub_str:endswith('Grip') or sub_str == "Khonsu"
+				local is_shield = not is_grip and sub_item.category == 'Armor'
+
+				if is_2h and is_shield then
+					built_set.sub = nil
+				elseif not is_2h and is_grip then
+					built_set.sub = nil
+				end
+			end
+		end
+		return built_set
+	end
+
+function choose_set()
 		if buffactive['Sleep'] then return end
 		local built_set = {}
 		-- Combat Checks
@@ -3216,7 +3430,13 @@ do
 				--Pet specific checks
 				if pet.isvalid then
 					if sets.Idle.Pet then
-						built_set = set_combine(built_set, sets.Idle.Pet)
+						local pet_idle_set = set_combine(sets.Idle.Pet, {})
+						if state.WeaponMode.value ~= "Unlocked" then
+							pet_idle_set.main = nil
+							pet_idle_set.sub = nil
+							pet_idle_set.range = nil
+						end
+						built_set = set_combine(built_set, pet_idle_set)
 					else warn('sets.Idle.Pet not found!') end
 				end
 				-- Equip Sublimation gear

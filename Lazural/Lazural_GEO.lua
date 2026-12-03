@@ -3,7 +3,8 @@
 -- Morwen
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -24,7 +25,7 @@ Random_Lockstyle = false
 Lockstyle_List = {1,2,6,12}
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA') -- ACC effects WS and TP modes
 
 --Set default mode (TP,ACC,DT)
 state.OffenseMode:set('DT')
@@ -35,6 +36,15 @@ Organizer = false
 --Weapons options
 state.WeaponMode:options('Idris','Black Halo','Unlocked')
 state.WeaponMode:set('Unlocked')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -92,20 +102,19 @@ function get_sets()
 		head="Nyame Helm",neck="Loricate Torque +1",left_ear="Genmei Earring",right_ear="Ethereal Earring",
 		body="Jhakri Robe +2",hands="Nyame Gauntlets",left_ring="Defending Ring",right_ring="Shadow Ring",
 		back="Shadow Mantle",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Mallquis Clogs +2"}
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	-- Sets for Idle when player has a pet
-	sets.Idle.Pet = set_combine( sets.Idle, { --2278/1482
+	sets.Idle.Pet = { --2278/1482
 		head="Azimuth Hood +3", -- 11/11
 		neck={ name="Bagua Charm +2", augments={'Path: A',}},
 		body="Adamantite Armor",
 		feet={ name="Bagua Sandals +4", augments={'Enhances "Radial Arcana" effect',}},
 		left_ring="Defending Ring",
 		hands="Geo. Mitaines +4",
-    }) -- 54 PDT / 45 MDT (with shield)
+    } -- 54 PDT / 45 MDT (with shield)
 
 	--Used to swap into movement gear when the player is moving and not engaged
 	sets.Movement = {
@@ -125,7 +134,7 @@ function get_sets()
 
 	sets.OffenseMode = {ammo="Hasty Pinion +1",
 		head="Befouled Crown",neck="Asperity Necklace",left_ear="Cessance Earring",right_ear="Brutal Earring",
-		body="Jhakri Robe +2",hands="Gazu Bracelet +1",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
+		body="Jhakri Robe +2",hands="Gazu Bracelets +1",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
 		back="Moonlight Cape",waist="Witful Belt",legs="Assid. Pants +1",feet="Battlecast Gaiters"}
 
 	sets.OffenseMode.TP = set_combine(sets.OffenseMode,{})
@@ -448,17 +457,7 @@ function user_file_unload()
 
 end
 
-function check_buff_JA()
-	local buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
-function check_buff_SP()
-	local buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 function Luopan() --  This maintains the extra 600hp during midcast of spells when Luopan is deployed
 	local equipSet = {}

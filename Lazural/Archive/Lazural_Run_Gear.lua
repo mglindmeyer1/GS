@@ -273,13 +273,13 @@ function init_gear_sets()
 			
 	sets.idle.Tank = {main="Epeolatry",sub="Utu Grip",ammo="Staunch Tathlum",
         head="Turms Cap +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Futhark Coat +3",hands="Erilaz Gauntlets +2",ring1="Gelatinous Ring +1",ring2="Moonlight Ring",
+        body="Futhark Coat +3",hands="Erilaz Gauntlets +2",ring1="Moonlight Ring",ring2="Moonlight Ring",
         back=gear.enmity_jse_back,waist="Flume Belt +1",legs="Eri. Leg Guards +2",feet="Erilaz Greaves +2"}
 
 	sets.idle.KiteTank = {main="Epeolatry",sub="Utu Grip",ammo="Staunch Tathlum",
-        head="Turms Cap +1",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
-        body="Futhark Coat +3",hands="Erilaz Gauntlets +2",ring1="Defending Ring",ring2="Moonlight Ring",
-        back=gear.enmity_jse_back,waist="Flume Belt +1",legs="Carmine Cuisses +1",feet=gear.herc_feet_Ref}
+        head="Erilaz Galea +2",neck="Loricate Torque +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
+        body="Futhark Coat +3",hands="Erilaz Gauntlets +2",ring1="Moonlight Ring",ring2="Moonlight Ring",
+        back=gear.enmity_jse_back,waist="Flume Belt +1",legs="Carmine Cuisses +1",feet="Erilaz Greaves +2"}
 
 	sets.Kiting = {legs="Carmine Cuisses +1"}
 	
@@ -456,8 +456,8 @@ end
 
 function user_job_lockstyle()
 	if state.Weapons.value == 'Lionheart' then
-		windower.chat.input('/lockstyleset 024')
+		windower.chat.input('/lockstyleset 020')
 	else
-		windower.chat.input('/lockstyleset 024')
+		windower.chat.input('/lockstyleset 020')
 	end
 end

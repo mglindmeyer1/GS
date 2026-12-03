@@ -2,7 +2,8 @@
 --Luthien
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -20,7 +21,7 @@ AutoItem = false
 Random_Lockstyle = false
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA') -- ACC effects WS and TP modes
 
 --Lockstyle sets to randomly equip
 Lockstyle_List = {1,2,6,12}
@@ -53,6 +54,15 @@ BluePhysical = S{
 state.WeaponMode:options('Naegska','Naegbron','MeleeClubs','MagicClubs','HybridWeapons') --,'Naegmace'
 state.WeaponMode:set('Naegska')
 
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
+
 --Enable JobMode for UI
 UI_Name = 'Mode'
 
@@ -74,8 +84,8 @@ function get_sets()
 		sets.Weapons = {}
 	sets.Weapons['Naegska'] = {main="Naegling",sub="Sakpata's Sword"}
 	sets.Weapons['Tizbron'] = {main="Tizona",sub="Thibron"}
-	sets.Weapons['MagicClubs'] = {main="Bunzi's Rod",sub="Kaja Rod"}
-	sets.Weapons['MeleeClubs'] = {main="Kaja Rod",sub="Thibron"}
+	sets.Weapons['MagicClubs'] = {main="Bunzi's Rod",sub="Maxentius"}
+	sets.Weapons['MeleeClubs'] = {main="Maxentius",sub="Thibron"}
 	sets.Weapons['Almace'] = {main="Almace",sub="Sequence"}
 	sets.Weapons['Naegbron'] = {main="Naegling",sub="Thibron"}
 	sets.Weapons['Naegmace'] = {main="Naegling",sub="Nibiru Cudgel"}
@@ -101,7 +111,6 @@ function get_sets()
 				head=gear.herc_head_Ref,neck="Loricate Torque +1",left_ear = "Alabaster Earring", right_ear = "Odnowa Earring +1",
 		        body="Hashishin Mintan +2",hands="Nyame Gauntlets",left_ring = "Murky Ring",right_ring = "Shneddick Ring",
 				back="Moonbeam Cape",waist="Flume Belt +1",legs="Nyame Flanchard",feet=gear.herc_feet_Ref}
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.Resting = {main="Bolelabunga",sub="Genmei Shield",ammo="Falcon Eye",
 			      head=gear.herc_head_Ref,neck="Loricate Torque +1",left_ear = "Etiolation Earring", right_ear = "Ethereal Earring",
@@ -142,10 +151,6 @@ function get_sets()
 				body="Malignance Tabard",hands="Adhemar Wristbands",left_ring = "Chirich Ring +1",right_ring = "Chirich Ring +1",
 				back=gear.stp_jse_back,waist="Windbuffet Belt",legs="Carmine Cuisses +1",feet=gear.herc_feet_TA}
 
-	sets.OffenseMode.PDL = {main="Tizona",sub="Almace",ammo="Coiste Bodhar",
-			    head="Dampening Tam",neck="Mirage Stole +1",left_ear = "Dedition Earring",right_ear = "Telos Earring",
-			    body="Adhemar Jacket +1",hands="Adhemar Wristbands +1",left_ring = "Chirich Ring +1",right_ring = "Chirich Ring +1",
-			    back=gear.stp_jse_back,waist="Sailfi Belt +1",legs="Samnuha Tights",feet=gear.herc_feet_TA}
 
 	sets.OffenseMode.MEVA = {main="Tizona",sub="Almace",ammo="Aurgelmir Orb",
 			    head="Dampening Tam",neck="Loricate Torque +1",left_ear = "Dedition Earring",right_ear = "Suppanomimi",
@@ -303,7 +308,7 @@ function get_sets()
 
 	sets.Midcast['Entomb'] = {main="Bunzi's Rod",sub="Maxentius",ammo="Ghastly Tathlum +1",
 		 head="Hashishin Kavuk +2",neck="Baetyl Pendant",left_ear = "Crematio Earring",right_ear = "Friomisi Earring",
-		 body="Hashishin Mintan +2",hands="Hashi Bazu. +2",left_ring = "Metamporh Ring +1",right_ring = "Shiva Ring +1",
+		 body="Hashishin Mintan +2",hands="Hashi. Bazu. +2",left_ring = "Metamor. Ring +1",right_ring = "Shiva Ring +1",
 		 back=gear.nuke_jse_back,waist="Skrymir Cord",legs="Luhlaza Shalwar +3",feet="Hashi. Basmak +2"}
 
 	sets.WS = {ammo="Aurgelmir Orb",
@@ -431,24 +436,7 @@ function user_file_unload()
 
 end
 
-function check_buff_JA()
-	buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	local sp_recasts = windower.ffxi.get_spell_recasts()
-	if not buffactive['Phalanx'] and sp_recasts[517] == 0 and player.mp >= 19 then
-		buff = "Metallic Body"
-	elseif not buffactive['Aquaveil'] and sp_recasts[55] == 0 and player.mp > 12 then
-		buff = "Aquaveil"
-	elseif not buffactive['Defense Boost'] and sp_recasts[547] == 0 and player.mp > 10 then
-		buff = "Cocoon"
-	end
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	equipSet = {}

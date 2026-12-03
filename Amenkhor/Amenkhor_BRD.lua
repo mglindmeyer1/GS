@@ -3,7 +3,8 @@
 --Luthien
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -18,11 +19,20 @@ Food = "Tropical Crepe"
 state.WeaponMode:options('Mordant Rime','Savage Blade','Evisceration','Rudra\'s Storm') --'Aeolian Edge','Shining Strike','Shining Blade','Staff'
 state.WeaponMode:set('Mordant Rime')
 
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
+
 --Default to DT Mode
 state.OffenseMode:set('TP')
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA','CRIT') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA','CRIT') -- ACC effects WS and TP modes
 
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -41,18 +51,18 @@ function get_sets()
 	}
 
 	sets.Weapons['Aeolian Edge'] = {
-		main="Malevolence",
-		sub="Malevolence",
+		main="Tauret",
+		sub="Gleti's Knife",
 	}
 
 	sets.Weapons['Shining Strike'] = {
-		main="Daybreak",
+		main="Naegling",
 		sub="Crepuscular Knife",
 	}
 
 	sets.Weapons['Shining Blade'] = {
 		main="Naegling",
-		sub="Daybreak",
+		sub="Naegling",
 	}
 
 	sets.Weapons['Savage Blade'] = {
@@ -61,8 +71,8 @@ function get_sets()
 	}
 
 	sets.Weapons['Staff'] = {
-		main="Xoanon",
-		sub="Alber Strap",
+		main="Mpaca's Staff",
+		sub="Niobid Strap",
 	}
 
 	sets.Weapons['Evisceration'] = {
@@ -82,7 +92,7 @@ function get_sets()
 
 	sets.Weapons.Shield = { sub="Genmei Shield",}
 
-	sets.Weapons.Sleep = { range="Loughnashade",}
+	sets.Weapons.Sleep = { range="Gjallarhorn",}
 
 	sets.Weapons.Songs.Precast = {}
 	sets.Weapons.Songs.Midcast = {}
@@ -110,41 +120,40 @@ function get_sets()
 	-- HP: 2200 MP: 550 
 
 	-- Standard Idle set
-	sets.Idle = {main="Mpaca's Staff",sub="Oneiros Grip",ammo="Staunch Tathlum",
+	sets.Idle = {main="Mpaca's Staff",sub="Niobid Strap",ammo="Pemphredo Tathlum",
 		head="Bunzi's Hat",neck="Loricate Torque +1",left_ear="Domin. Earring +1",right_ear="Fili Earring",
 		body="Bunzi's Robe",hands="Bunzi's Gloves",left_ring="Warp Ring",right_ring="Murky Ring",
 		back="Solemnity Cape",waist="Plat. Mog. Belt",legs="Bunzi's Pants",feet="Fili Cothurnes +2"} 
 
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	-- These are used based off your OffenseMode
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
-	sets.Idle.DT = {main="Mpaca's Staff",sub="Oneiros Grip",ammo="Staunch Tathlum",
+	sets.Idle.DT = {main="Mpaca's Staff",sub="Niobid Strap",ammo="Pemphredo Tathlum",
 		head="Bunzi's Hat",neck="Loricate Torque +1",left_ear="Domin. Earring +1",right_ear="Fili Earring",
 		body="Bunzi's Robe",hands="Bunzi's Gloves",left_ring="Warp Ring",right_ring="Murky Ring",
 		back="Solemnity Cape",waist="Plat. Mog. Belt",legs="Bunzi's Pants",feet="Fili Cothurnes +2"} 
 	sets.Idle.SB = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {})
 	sets.Idle.CRIT = set_combine(sets.Idle, {})
 
 	--Used to swap into movement gear when the player is detected movement when not engaged
-	sets.Movement = { feet="Fili Cothurnes +3"}
+	sets.Movement = { feet="Fili Cothurnes +2"}
 
 	-- Set to be used if you get cursna casted on you
 	sets.Cursna_Received = {
-	    neck="Nicander's Necklace",
-	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
-		waist="Gishdubar Sash",
+	    neck="Loricate Torque +1",
+	    left_ring="Murky Ring",
+		right_ring="Petrov Ring",
+		waist="Witful Belt",
 	}
 
 	--The following sets augment the base TP set 
 	--Only 9 is needed with haste samba and /DNC.  /NIN needs 11 without samba and none with samba
 	sets.DualWield = {
 		waist="Reiki Yotai",
-		--left_ear="Eabani Earring",
+		--left_ear="Steelflash Earring",
 	}
 
 	sets.OffenseMode = {ranged="Linos",
@@ -178,41 +187,37 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged (Augments the TP base set)
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode.TP, {
-		legs="Fili Rhingrave +3",
-		right_ring={ name="Moonlight Ring", bag="wardrobe2", priority=1},
+		legs="Fili Rhingrave +2",
+		right_ring="Murky Ring",
 	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
-	sets.OffenseMode.ACC = {main="Aeneas",sub="Genmei Shield",ammo="Ginsen",
-		head="Aya. Zucchetto +2",neck="Combatant's Torque",left_ear="Digni. Earring",right_ear="Telos Earring",
-		body="Ayanmo Corazza +2",hands="Aya. Manopolas +2",left_ring="Ramuh Ring +1",right_ring="Ilabrat Ring",
-		back="Letalis Mantle",waist="Olseni Belt",legs="Aya. Cosciales +2",feet="Aya. Gambieras +1"}
-	--This set is used when OffenseMode is PDL and Enaged
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode.TP, {
-		left_ring="Sroda Ring",
-	})
+	sets.OffenseMode.ACC = {main="Tauret",sub="Genmei Shield",ammo="Ginsen",
+		head="Bunzi's Hat",neck="Loricate Torque +1",left_ear="Telos Earring",right_ear="Cessance Earring",
+		body="Ayanmo Corazza +2",hands="Bunzi's Gloves",left_ring="Ilabrat Ring",right_ring="Petrov Ring",
+		back="Intarabus's Cape",waist="Sailfi Belt +1",legs="Bunzi's Pants",feet="Bunzi's Sabots"}
 
 	--This set is used when OffenseMode is PDL and Enaged
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT, {
-		waist="Carrier's Sash",
+		waist="Witful Belt",
 	})
 
 	--This set is used when OffenseMode is SB and Enaged (Augments the TP base set)
 	sets.OffenseMode.SB = set_combine(sets.OffenseMode, {
-		left_ring={ name="Chirich Ring +1", bag="wardrobe1", priority=1},
-		right_ring={ name="Chirich Ring +1", bag="wardrobe2", priority=2},
+		left_ring="Petrov Ring",
+		right_ring="Ilabrat Ring",
 	})
 
 	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {
-		body="Adamantite Armor",
-		right_ring="Moonlight Ring",
+		body="Ayanmo Corazza +2",
+		right_ring="Murky Ring",
 	})
 
 	sets.Precast = {}
 
 	-- Used for Magic Spells
-	sets.Precast.FastCast = {main="Kali",ammo="Kali",
-		head="Bunzi's Hat",neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquacious Earring",
+	sets.Precast.FastCast = {main="Kali",ammo=empty,
+		head="Bunzi's Hat",neck="Loricate Torque +1",left_ear="Enchntr. Earring",right_ear="Loquacious Earring",
 		body="Inyanga Jubbah +2",hands="Leyline Gloves",left_ring="Naji's Loop",right_ring="Lebeche Ring",
 		back="Intarabus's Cape",waist="Witful Belt",legs="Lengo Pants",feet="Fili Cothurnes +2"}
 	-- Used for Songs (now easy to max Fast Cast so not needed)
@@ -235,29 +240,29 @@ function get_sets()
 	sets.Midcast.DummySongs = set_combine(sets.Idle, {})
 
 	-- Cure Set
-	sets.Midcast.Cure = {main="Serenity",sub="Curatio Grip",ammo="Pemphredo Tathlum",
-        head="Gende. Caubeen +1",neck="Incanter's Torque",left_ear="Gifted Earring",right_ear="Mendi. Earring",
-        body="Bunzi's Robe",hands="Telchine Gloves",left_ring="Lebeche Ring",right_ring="Sirona's Ring",
-        back="Solemnity Cape",waist="Luminary Sash",legs="Vanya Slops",feet="Kaykaus Boots"}
+	sets.Midcast.Cure = {main="Kali",sub="Niobid Strap",ammo="Pemphredo Tathlum",
+        head="Inyanga Tiara +2",neck="Loricate Torque +1",left_ear="Calamitous Earring",right_ear="Mendi. Earring",
+        body="Bunzi's Robe",hands="Telchine Gloves",left_ring="Lebeche Ring",right_ring="Sangoma Ring",
+        back="Solemnity Cape",waist="Shinjutsu-no-Obi +1",legs="Vanya Slops",feet="Brioso Slippers +4"}
 
 	sets.Midcast.Regen = {}
 	sets.Midcast.Refresh = {}
 
 	-- Base set for duration
 	sets.Midcast.Enhancing = {
-		sub="Ammurapi Shield",
+		sub="Genmei Shield",
 		range=Instrument.FastCast,
 		head={ name="Telchine Cap", augments={'Enh. Mag. eff. dur. +10',}},
 		body={ name="Telchine Chas.", augments={'Enh. Mag. eff. dur. +10',}},
 		hands={ name="Telchine Gloves", augments={'Enh. Mag. eff. dur. +10',}},
 		legs={ name="Telchine Braconi", augments={'Enh. Mag. eff. dur. +10',}},
 		feet={ name="Telchine Pigaches", augments={'Enh. Mag. eff. dur. +10',}},
-		neck="Incanter's Torque",
-		waist="Embla Sash",
-		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
-		right_ear="Etiolation Earring",
-		left_ring={ name="Stikini Ring +1",  bag="wardrobe1"},
-		right_ring={ name="Stikini Ring +1",  bag="wardrobe2"},
+		neck="Loricate Torque +1",
+		waist="Witful Belt",
+		left_ear="Thureous Earring",
+		right_ear="Calamitous Earring",
+		left_ring="Inyanga Ring",
+		right_ring="Sangoma Ring",
 		back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Phys. dmg. taken-10%',}},
 	}
 
@@ -273,10 +278,10 @@ function get_sets()
 	-- Cursna Set
 	sets.Midcast.Cursna = set_combine (sets.Midcast.Cure, {
 	    hands="Inyan. Dastanas +2",
-	    left_ring="Menelaus's Ring",
-		right_ring="Haoma's Ring",
-		feet={ name="Vanya Clogs", augments={'Healing magic skill +20','"Cure" spellcasting time -7%','Magic dmg. taken -3',}},
-		waist="Bishop's Sash",
+	    left_ring="Murky Ring",
+		right_ring="Lebeche Ring",
+		feet="Brioso Slippers +4",
+		waist="Shinjutsu-no-Obi +1",
 	})
 
 	sets.Midcast.Divine = {}
@@ -284,7 +289,7 @@ function get_sets()
 
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {
-		sub="Ammurapi Shield",
+		sub="Genmei Shield",
 		range=Instrument.Potency,
 		head="Brioso Roundlet +3",
 		body="Brioso Justau. +3",
@@ -292,11 +297,11 @@ function get_sets()
 		legs="Brioso Cannions +3",
 		feet="Brioso Slippers +4",
 		neck="Mnbw. Whistle +1",
-		waist={ name="Obstin. Sash", augments={'Path: A',}},
-		left_ear="Regal Earring",
-		right_ear="Crep. Earring",
-		left_ring={ name="Stikini Ring +1",  bag="wardrobe1"},
-		right_ring={ name="Stikini Ring +1",  bag="wardrobe2"},
+		waist="Witful Belt",
+		left_ear="Lifestorm Earring",
+		right_ear="Psystorm Earring",
+		left_ring="Sangoma Ring",
+		right_ring="Cacoethic Ring +1",
 		back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Phys. dmg. taken-10%',}},
 	}
 
@@ -317,31 +322,31 @@ function get_sets()
 	sets.Midcast.Requiem = {}
 	sets.Midcast.Elegy = {}
 	sets.Midcast.Prelude = {}
-	sets.Midcast.Madrigal = {head="Fili Calot +3"}
+	sets.Midcast.Madrigal = {head="Fili Calot +2"}
     sets.Midcast.Minuet = {body="Fili Hongreline +3"}
     sets.Midcast.March = {hands="Fili Manchettes +3"}
-    sets.Midcast.Ballad = {legs="Fili Rhingrave +3"}
-    sets.Midcast.Scherzo = {feet="Fili Cothurnes +3"}
+    sets.Midcast.Ballad = {legs="Fili Rhingrave +2"}
+    sets.Midcast.Scherzo = {feet="Fili Cothurnes +2"}
     sets.Midcast.Mazurka = {}
     sets.Midcast.Paeon = {head="Brioso Roundlet +3"}
-    sets.Midcast.Threnody = {body="Mou. Manteel +1"}
-    sets.Midcast.Minne = {legs="Mou. Seraweels +1"}
+    sets.Midcast.Threnody = {body="Fili Hongreline +3"}
+    sets.Midcast.Minne = {legs="Fili Rhingrave +2"}
     sets.Midcast.Mambo = {}
-    sets.Midcast.Carol = {hands="Mousai Gages +1"}
-    sets.Midcast.Etude = {head="Mousai Turban +1"}
+    sets.Midcast.Carol = {hands="Fili Manchettes +3"}
+    sets.Midcast.Etude = {head="Fili Calot +2"}
 	sets.Midcast.Dirge = {}
 	sets.Midcast.Sirvente = {}
 	sets.Midcast.Aria = {}
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = {
-		waist="Siegel Sash",
+		waist="Witful Belt",
 	}
 
 	-- Job Abilities
 	sets.JA = {}
 	sets.JA["Nightingale"] = {feet={ name="Bihu Slippers", augments={'Enhances "Nightingale" effect',}}}
-	sets.JA["Troubadour"] = {body={ name="Bihu Justau. +3", augments={'Enhances "Troubadour" effect',}},}
+	sets.JA["Troubadour"] = {body={ name="Bihu Jstcorps. +3", augments={'Enhances "Troubadour" effect',}},}
 	sets.JA["Soul Voice"] = {legs={ name="Bihu Cannions", augments={'Enhances "Soul Voice" effect',}}}
 	sets.JA["Tenuto"] = {}
 	sets.JA["Marcato"] = {}
@@ -370,48 +375,48 @@ function get_sets()
     right_ring="Cornelia's Ring",
     back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%','Damage taken-5%',}},}
 	-- Equipment to augment the Melee WS for Physical Damage Limit (Capped Attack)
-	sets.WS.PDL = set_combine(sets.WS, {
-		right_ring="Sroda Ring",
-	})
+	sets.WS.HighBuff = {
+		right_ring="Petrov Ring",
+	}
 
 	--The following sets augment the WS base set
 	sets.WS.WSD = set_combine(sets.WS, {
-		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		right_ear="Cessance Earring",
 		back={ name="Intarabus's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
 	})
 
 	sets.WS.MAB = set_combine(sets.WS, {
 		range=Instrument.MAB,
-		neck="Sanctity Necklace",
+		neck="Sibyl Scarf",
 		waist="Eschan Stone",
-		body={ name="Nyame Mail", augments={'Path: B',}},
-		left_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
+		body="Bunzi's Robe",
+		left_ear="Cessance Earring",
 		back={ name="Intarabus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','Weapon skill damage +10%','Damage taken-5%',}},
 	})
 
-	sets.WS.ACC = set_combine(sets.WS, {})
+	sets.WS.ACC = {}
 
-	sets.WS.MEVA = set_combine(sets.WS, {
-	    neck="Warder's Charm +1",
-		waist="Carrier's Sash",
-	})
+	sets.WS.MEVA = {
+	    neck="Loricate Torque +1",
+		waist="Witful Belt",
+	}
 
-	sets.WS.CRIT = set_combine(sets.WS, {
-		neck="Fotia Gorget",
-		waist="Fotia Belt",
-		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
-		left_ring="Hetairoi Ring",
+	sets.WS.CRIT = {
+		neck="Clotharius Torque",
+		waist="Sailfi Belt +1",
+		right_ear="Cessance Earring",
+		left_ring="Petrov Ring",
 		right_ring="Ilabrat Ring",
 		back={ name="Intarabus's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
-	})
+	}
 
 	sets.WS.SB = {
-		left_ring={ name="Chirich Ring +1", bag="wardrobe1", priority=1},
-		right_ring={ name="Chirich Ring +1", bag="wardrobe2", priority=2},
+		left_ring="Petrov Ring",
+		right_ring="Ilabrat Ring",
 	}
 
 	sets.WS["Savage Blade"] =  set_combine(sets.WS.WSD, {
-		right_ring="Sroda Ring",
+		right_ring="Petrov Ring",
 	})
 
 	sets.WS["Mordant Rime"] = set_combine(sets.WS, {
@@ -425,20 +430,20 @@ function get_sets()
 
 	sets.WS["Burning Blade"] = sets.WS.MAB
 	sets.WS["Shining Blade"] = set_combine( sets.WS.MAB, {
-		right_ring="Weather. Ring",
+		right_ring="Sangoma Ring",
 	})
 	sets.WS["Shining Strike"] = set_combine( sets.WS.MAB, {
-		right_ring="Weather. Ring",
+		right_ring="Sangoma Ring",
 	})
 
 	sets.WS["Shell Crusher"] = set_combine( sets.WS.WSD, {
-		right_ring="Sroda Ring",
+		right_ring="Petrov Ring",
 	})
 
 	sets.TreasureHunter = {
-		body="Volte Jupon",
-		legs="Volte Hose",
-		waist="Chaac Belt",
+-- body="Volte Jupon", (not owned)
+-- legs="Volte Hose", (not owned)
+-- waist="Chaac Belt", (not owned)
 	}	
 end
 
@@ -496,17 +501,7 @@ function self_command_custom(command)
 
 end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
-function check_buff_JA()
-	buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
 -- Function is called when the job lua is unloaded
 function user_file_unload()

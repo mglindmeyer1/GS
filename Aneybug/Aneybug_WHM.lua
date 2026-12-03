@@ -2,7 +2,8 @@
 --Yavanna
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "1"
@@ -31,6 +32,15 @@ Organizer = false
 --Weapons options
 state.WeaponMode:options('None','Dual','Melee')
 state.WeaponMode:set('None')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -69,17 +79,17 @@ function get_sets()
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {main="Queller Rod",sub="Archduke's Shield",ammo="Homiliary",
 		head="Befouled Crown",neck="Loricate Torque +1",left_ear = "Etiolation Earring",right_ear = "Infused Earring",
-		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Schneddic Ring",
+		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Shneddick Ring",
 		back="Umbra Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet="Hippomenes Socks"}
 
 	-- 'TP','PDL','ACC','DT','PDT','MEVA'
 	sets.Idle.TP = {main="Queller Rod",sub="Archduke's Shield",ammo="Homiliary",
 		head="Befouled Crown",neck="Loricate Torque +1",left_ear = "Etiolation Earring",right_ear = "Infused Earring",
-		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Schneddic Ring",
+		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Shneddick Ring",
 		back="Umbra Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet="Hippomenes Socks"}
 	sets.Idle.ACC = {main="Queller Rod",sub="Archduke's Shield",ammo="Homiliary",
 		head="Befouled Crown",neck="Loricate Torque +1",left_ear = "Etiolation Earring",right_ear = "Infused Earring",
-		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Schneddic Ring",
+		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Shneddick Ring",
 		back="Umbra Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet="Hippomenes Socks"}
 	sets.Idle.DT = {main="Mpaca's Staff",sub="Mensch Strap",ammo="Homiliary",
 		head="Bunzi's Hat",neck="Loricate Torque +1",left_ear = "Etiolation Earring",right_ear = "Ethereal Earring",
@@ -94,18 +104,18 @@ function get_sets()
 		body="Nyame Mail",hands="Nyame Gauntlets",left_ring = "Purity Ring",right_ring = "Vengeful Ring",
 		back="Aurist's Cape +1",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 	-- Set is only applied when sublimation is charging
-	sets.Idle.Sublimation = set_combine(sets.Idle, {
+	sets.Idle.Sublimation = {
 	    waist="Embla Sash", -- +3 Submlimation when active
-	})
+	}
 	-- Set to swap out when MP is low
 	sets.Idle.Refresh = {main="Queller Rod",sub="Archduke's Shield",ammo="Homiliary",
 		head="Befouled Crown",neck="Loricate Torque +1",left_ear = "Etiolation Earring",right_ear = "Infused Earring",
-		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Schneddic Ring",
+		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Stikini Ring +1",right_ring = "Shneddick Ring",
 		back="Umbra Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet="Hippomenes Socks"}
 	sets.Idle.Resting = {main="Chatoyant Staff",sub="Oneiros Grip",ammo="Homiliary",
 		head="Befouled Crown",neck="Chrys. Torque",left_ear = "Etiolation Earring",right_ear = "Ethereal Earring",
 		body="Ebers Bliaut +3",hands="Chironic Gloves",left_ring = "Defending Ring",right_ring = "Dark Ring",
-		back="Umbra Cape",waist="Fucho-no-obi",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
+		back="Umbra Cape",waist="Fucho-no-Obi",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
 
 	-- Movement Gear
 	sets.Movement = {right_ring = "Shneddick Ring"}
@@ -148,7 +158,7 @@ function get_sets()
 	-- Used for Magic Spells (Cap 80%)
 	sets.Precast.FastCast = {main="Grioavolr",sub="Clerisy Strap",ammo="Incantor Stone",
 		head="Vanya Hood",neck="Voltsurge Torque",left_ear = "Etiolation Earring",right_ear = "Loquacious Earring",
-		body="Inyanga Jubbah +2",hands="Gendewitha Gloves",left_ring = "Prolix Ring",right_ring = "Lebeche Ring",
+		body="Inyanga Jubbah +2",hands="Gendewitha Gages",left_ring = "Prolix Ring",right_ring = "Lebeche Ring",
 		back="Swith Cape",waist="Witful Belt",legs="Kaykaus Tights",feet="Regal Pumps +1"} -- 78% FC 26% 2800 HP
 
 	-- Used for Cure cast
@@ -167,7 +177,7 @@ function get_sets()
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = {main="Grioavolr",sub="Clerisy Strap",ammo="Incantor Stone",
 		head="Vanya Hood",neck="Voltsurge Torque",left_ear = "Etiolation Earring",right_ear = "Loquacious Earring",
-		body="Inyanga Jubbah +2",hands="Gendewitha Gloves",left_ring = "Prolix Ring",right_ring = "Lebeche Ring",
+		body="Inyanga Jubbah +2",hands="Gendewitha Gages",left_ring = "Prolix Ring",right_ring = "Lebeche Ring",
 		back="Swith Cape",waist="Witful Belt",legs="Kaykaus Tights",feet="Regal Pumps"}
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
@@ -198,7 +208,7 @@ function get_sets()
 		head="Telchine Cap",neck="Incanter's Torque",left_ear = "Andoaa Earring",right_ear = "Gifted Earring",
 		body="Telchine Chas.",hands="Telchine Gloves",left_ring = "Stikini Ring +1",right_ring = "Stikini Ring +1",
 		back="Perimede Cape",waist="Embla Sash",legs="Telchine Braconi",feet="Theo. Duckbills +3"}
-	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {});
+	sets.Midcast.Enhancing.Others = {};
 
 	-- Caps at 500 for bar spells
 	--'Barsleepra','Barpoisonra','Barparalyzra','Barblindra','Barvira','Barpetra','Baramnesra','Barsilencera','Barsleep','Barpoison','Barparalyze','Barblind','Barvirus','Barpetrify','Baramnesia','Barsilence'
@@ -253,7 +263,7 @@ function get_sets()
 	sets.Midcast.Dark.Absorb = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Pixie Hairpin +1",neck="Erra Pendant",left_ear = "Regal Earring",right_ear = "Digni. Earring",
         body="Inyanga Jubbah +2",hands=gear.chironic_enfeeble_hands,left_ring = "Evanescence Ring",right_ring = "Archon Ring",
-        back="Aurist's Cape +1",waist="Fucho-no-obi",legs="Chironic Hose",feet=gear.chironic_nuke_feet}
+        back="Aurist's Cape +1",waist="Fucho-no-Obi",legs="Chironic Hose",feet=gear.chironic_nuke_feet}
 
 	sets.Midcast["Cursna"] = {main="Grioavolr",sub="Clemency Grip",ammo="Incantor Stone",
 		head="Orison Cap +2",neck="Debilis Medallion",left_ear = "Meili Earring",right_ear = "Malignance Earring",
@@ -434,17 +444,7 @@ function user_file_unload()
 
 end
 
---Function used to automate Job Ability use - Checked first
-function check_buff_JA()
-	local buff = 'None'
-	return buff
-end
 
---Function used to automate Spell use
-function check_buff_SP()
-	local buff = 'None'
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	local equipSet = {}

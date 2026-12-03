@@ -3,7 +3,8 @@
 --Morwen
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -32,6 +33,15 @@ Organizer = true
 --Weapons options
 state.WeaponMode:options('Nirvana','Unlocked')
 state.WeaponMode:set('Nirvana')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -86,15 +96,14 @@ function get_sets()
         body="Shomonjijoe +1",hands=gear.merlinic_refresh_hands,left_ring="Defending Ring",right_ring="Dark Ring",
         back="Moonlight Cape",waist="Regal Belt",legs="Assid. Pants +1",feet="Baayami Sabots"}
 	sets.Idle.SB = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.PDT = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	-- Perpetuation and Refresh Set
-	sets.Idle.Pet = set_combine(sets.Idle, {
+	sets.Idle.Pet = {
 		waist="Lucidity Sash",
 		feet={ name="Apogee Pumps +1", augments={'MP+80','Pet: Attack+35','Blood Pact Dmg.+8',}},
-	})
+	}
 
 	sets.Movement = {
 		feet="Herald's Gaiters",
@@ -110,7 +119,7 @@ function get_sets()
 
 	sets.OffenseMode = {main="Gridarvor",sub="Bloodrain Strap",ammo="Epitaph",
         head="Beckoner's Horn +1",neck="Shulmanu Collar",left_ear="Digni. Earring",right_ear="Telos Earring",
-        body="Con. Doublet +3",hands="Gazu Bracelet +1",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
+        body="Con. Doublet +3",hands="Gazu Bracelets +1",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
         back=gear.phys_jse_back,waist="Olseni Belt",legs="Assid. Pants +1",feet="Convo. Pigaches +3"}
 	sets.OffenseMode.TP = {}
 	sets.OffenseMode.ACC = {}
@@ -515,14 +524,4 @@ function user_file_unload()
 
 end
 
-function check_buff_JA()
-	buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end

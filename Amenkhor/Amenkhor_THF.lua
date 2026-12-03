@@ -3,7 +3,8 @@
 --Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Amenkhor-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -29,6 +30,15 @@ state.OffenseMode:set('DT')
 --Weapons options
 state.WeaponMode:options('Aeneas','Naegling','Evisceration')
 state.WeaponMode:set('Aeneas')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -86,11 +96,10 @@ function get_sets()
     left_ring="Warp Ring",
     right_ring="Petrov Ring",
     back={ name="Canny Cape", augments={'DEX+1','AGI+1','"Dual Wield"+4',}},}
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {
 		neck="Warder's Charm +1",
@@ -344,17 +353,7 @@ function self_command_custom(command)
 
 end
 
-function check_buff_JA()
-	buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 -- This function is called when the job file is unloaded
 function user_file_unload()

@@ -180,17 +180,20 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.RA,
 	    legs="Chas. Culottes +3",
 		right_ear={ name="Odnowa Earring +1", augments={'Path: A',}, priority=2},
 	})
 
 	--This set is used when OffenseMode is PDL and Enaged
 	sets.OffenseMode.PDL = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.PDL,
 		legs="Malignance Tights",
 	})
 
 	--This set is used when OffenseMode is CRIT and Enaged
 	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.CRIT,
 	    head="Null Masque",
 		body={ name="Ikenga's Vest", augments={'Path: A',}},
 		hands="Chasseur's Gants +3",
@@ -210,6 +213,7 @@ function get_sets()
 
 	-- Subtle Blow Set
 	sets.OffenseMode.SB = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.SB,
 		body="Adamantite Armor",
 		legs="Chas. Culottes +3",
 		neck="Null Loop",
@@ -309,11 +313,13 @@ function get_sets()
 
 	-- Ranged PDL
 	sets.Midcast.RA.PDL = set_combine(sets.Midcast.RA, {
+		ammo = Ammo.Bullet.PDL,
 		left_ring="Sroda Ring",
     })
 
 	-- Ranged Attack Gear (Critical Build)
     sets.Midcast.RA.SB = set_combine(sets.Midcast.RA, {
+		ammo = Ammo.Bullet.SB,
 		-- 10 II from gleti's Knife
 		head={ name="Ikenga's Hat", augments={'Path: A',}}, -- 5 II
 		hands={ name="Ikenga's Gloves", augments={'Path: A',}}, -- 15
@@ -323,6 +329,7 @@ function get_sets()
 
 	-- Ranged CRIT
 	sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
+		ammo = Ammo.Bullet.CRIT,
 		head={ name="Ikenga's Hat", augments={'Path: A',}},
 		feet="Osh. Leggings +1",
 		legs="Ikenga's Trousers",
@@ -497,13 +504,14 @@ function get_sets()
 	}
 
 	-- Critical Hit set used in OffenseMode.CRIT
-	sets.WS.CRIT = set_combine(sets.WS, { })
+	sets.WS.CRIT = set_combine(sets.WS, { ammo = Ammo.Bullet.CRIT, })
 
 	-- Accuracy sets used in OffenseMode.ACC
-	sets.WS.ACC = set_combine(sets.WS, {})
+	sets.WS.ACC = set_combine(sets.WS, { ammo = Ammo.Bullet.WS,})
 
 	-- Equipment to augment WS for Physical Damage Limit (Capped Attack)
 	sets.WS.PDL = set_combine(sets.WS, {
+		ammo = Ammo.Bullet.PDL,
 		left_ring="Sroda Ring",
 	})
 
@@ -525,6 +533,8 @@ function get_sets()
 
 	-- Ranged Base Set (Augments the sets.WS)
 	sets.WS.RA = {
+		ammo = Ammo.Bullet.RA,
+
 		head={ name="Lanun Tricorne +4", augments={'Enhances "Winning Streak" effect',}},
 		body={ name="Ikenga's Vest", augments={'Path: A',}},
 		hands="Chasseur's Gants +3",
@@ -542,13 +552,15 @@ function get_sets()
 	sets.WS.RA.ACC = set_combine(sets.WS.RA, {})
 
 	sets.WS.RA.PDL = set_combine(sets.WS.RA, {
+		ammo = Ammo.Bullet.PDL,
 		left_ring="Sroda Ring",
 		head="Ikenga's Hat",
 		legs="Ikenga's Trousers",
 		feet="Ikenga's Clogs",
 	})
 
-	sets.WS.RA.CRIT = set_combine(sets.WS.RA, { })
+	sets.WS.RA.CRIT = set_combine(sets.WS.RA, {
+		ammo = Ammo.Bullet.CRIT, })
 
 	--These set are used when a weaponskill is used with that level of aftermath with the correct weapon
 	--They Augment any built weaponskill set - Same formatting as the OffenseModes

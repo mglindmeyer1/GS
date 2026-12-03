@@ -142,7 +142,7 @@ function get_sets()
 	sets.Precast.FastCast = {main="Grioavolr",sub="Clerisy Strap",ammo="Incantor Stone",
         head="Amalric Coif",neck="Voltsurge Torque",left_ear="Loquacious Earring",right_ear="Malignance Earring",
         body="Shango Robe",hands="Gendewitha Gages",left_ring="Weatherspoon Ring",right_ring="Kishar Ring",
-        back="Swith Cape",waist="Witful Belt",legs="Psycloth Lappas",feet="Amalric Nails"} and 25% Grimoire all in one
+        back="Swith Cape",waist="Witful Belt",legs="Psycloth Lappas",feet="Amalric Nails"} -- and 25% Grimoire all in one
 
 	sets.Precast.Enhancing = set_combine(sets.Precast.FastCast, {})
 

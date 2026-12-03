@@ -1,0 +1,17 @@
+sets.exported = {
+    main={ name="Solstice", augments={'Mag. Acc.+20','Pet: Damage taken -4%','"Fast Cast"+5',}},
+    sub="Culminus",
+    range="Dunna",
+    head="Azimuth Hood +2",
+    body="Agwu's Robe",
+    hands="Nyame Gauntlets",
+    legs="Assid. Pants +1",
+    feet="Nyame Sollerets",
+    neck={ name="Bagua Charm +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Handler's Earring +1",
+    right_ear={ name="Azimuth Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+6',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Shneddick Ring",
+    back={ name="Nantosuelta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+5','"Dbl.Atk."+10','Pet: "Regen"+3',}},
+}

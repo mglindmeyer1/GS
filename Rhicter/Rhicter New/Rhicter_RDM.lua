@@ -137,13 +137,13 @@ function get_sets()
 	sets.Idle.DT = {main="Terra's Staff",sub="Umbra Strap",range=empty,ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",left_ring="Defending Ring",right_ring="Dark Ring",
-		back="Moonlight Cape",waist="Flume Belt +1",legs="Malignance Tights",feet="Malignance Boots"}sets.Idle
+		back="Moonlight Cape",waist="Flume Belt +1",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.Idle.PDL = sets.Idle
 	sets.Idle.SB = sets.Idle
 	sets.Idle.MEVA = {main="Daybreak",sub="Sacro Bulwark",range=empty,ammo="Staunch Tathlum +1",
 		head="Malignance Chapeau",neck="Warder's Charm +1",left_ear="Etiolation Earring",right_ear="Sanare Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",left_ring="Defending Ring",right_ring="Shadow Ring",
-		back="Moonlight Cape",waist="Carrier's Sash",legs="Malignance Tights",feet="Malignance Boots"}sets.Idle
+		back="Moonlight Cape",waist="Carrier's Sash",legs="Malignance Tights",feet="Malignance Boots"}
 	sets.Idle.CRIT = sets.Idle
 	sets.Idle.Enspell = sets.Idle
 	sets.Idle.Resting = sets.Idle
@@ -304,7 +304,7 @@ function get_sets()
 	sets.Midcast.Cure = {main="Daybreak",sub="Sors Shield",range=empty,ammo="Hasty Pinion +1",
         head="Gende. Caubeen +1",neck="Incanter's Torque",left_ear="Meili Earring",right_ear="Mendi. Earring",
         body="Viti. Tabard +3",hands="Kaykaus Cuffs",left_ring="Janniston Ring",right_ring="Menelaus's Ring",
-        back="Tempered Cape +1",waist="Luminary Sash",legs="Carmine Cuisses +1",feet="Kaykaus Boots"} 16% Cure II
+        back="Tempered Cape +1",waist="Luminary Sash",legs="Carmine Cuisses +1",feet="Kaykaus Boots"} -- 16% Cure II
 
 	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {})
 

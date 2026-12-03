@@ -120,7 +120,7 @@ function get_sets()
 	sets.Idle = {main="Mpaca's Staff",sub="Umbra Strap",ammo="Staunch Tathlum +1",
 		head=empty,neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
 		body="Respite Cloak",hands=gear.chironic_refresh_hands,left_ring="Stikini Ring +1",right_ring="Stikini Ring +1",
-		back="Umbra Cape",waist="Flume Belt +1",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet} MDT 56%
+		back="Umbra Cape",waist="Flume Belt +1",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet} -- MDT 56%
 
 	sets.Idle.Resting = set_combine(sets.Idle, {})
 

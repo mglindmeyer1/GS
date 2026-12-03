@@ -125,7 +125,7 @@ function get_sets()
 
 	sets.OffenseMode = {ammo="Hasty Pinion +1",
 		head="Befouled Crown",neck="Asperity Necklace",left_ear="Cessance Earring",right_ear="Brutal Earring",
-		body="Jhakri Robe +2",hands="Gazu Bracelet +1",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
+		body="Jhakri Robe +2",hands="Gazu Bracelets +1",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
 		back="Moonlight Cape",waist="Witful Belt",legs="Assid. Pants +1",feet="Battlecast Gaiters"}
 
 	sets.OffenseMode.TP = set_combine(sets.OffenseMode,{})

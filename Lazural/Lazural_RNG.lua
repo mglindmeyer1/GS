@@ -1,7 +1,8 @@
 -- Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Uses Items Automatically
@@ -25,12 +26,21 @@ Food = "Sublime Sushi"
 Ammo_Warning_Limit = 99
 
 -- Add CRIT the base modes to allow AM3 Critical Builds
-state.OffenseMode:options('TP','ACC','DT','PDL','CRIT','SB','True Shot')
+state.OffenseMode:options('TP','ACC','DT','CRIT','SB','True Shot')
 state.OffenseMode:set('TP')
 
 --Modes for specific to Ranger
 state.WeaponMode:options('Fomalhaut','Annihilator','Gastraphetes','Fail-Not','Yoichinoyumi','Naegling', 'Tauret', 'Dolichenus')
 state.WeaponMode:set('Fomalhaut')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked','Locked+R')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 --Enable JobMode for UI.
 UI_Name = 'TP Mode'
@@ -184,12 +194,11 @@ function get_sets()
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.CRIT = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {
 		sub={ name="Gleti's Knife", augments={'Path: A',}},
 	})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle['True Shot'] = set_combine(sets.Idle, {})
 
 	sets.Movement = {
@@ -217,14 +226,6 @@ function get_sets()
 		head="Malignance Chapeau",neck="Loricate Torque +1",left_ear="Cessance Earring",right_ear="Brutal Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",left_ring="Defending Ring",right_ring="Dark Ring",
 		back=gear.tp_ranger_jse_back,waist="Windbuffet Belt +1",legs="Malignance Tights",feet="Malignance Boots"}
-	--This set is used when OffenseMode is set to PDL and enaged
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode, {
-		head="Malignance Chapeau",
-		body="Amini Caban +3",
-		hands="Malignance Gloves",
-		legs="Malignance Tights",
-		feet="Malignance Boots",
-	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
 	sets.OffenseMode.ACC = {
@@ -298,7 +299,7 @@ function get_sets()
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = {
         head="Carmine Mask +1",neck="Baetyl Pendant",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",
-        body="Dread Jupon",hands="Leyline Gloves",left_ring="Kishar Ring",right_ring="Lebeche Ring",
+        body="Dread Jupon",hands="Leyline Gloves",right_ring="Lebeche Ring",
         back="Moonlight Cape",waist="Flume Belt +1",legs="Rawhide Trousers",feet="Carmine Greaves +1"}
 	-- Ranged Attack Gear (Normal Midshot)
     sets.Midcast.RA = set_combine(sets.Midcast, {
@@ -322,15 +323,6 @@ function get_sets()
 		ammo=Ammo.ACC,
     })
 
-	-- Ranged Attack Gear (Physical Damage Limit)
-    sets.Midcast.RA.PDL = set_combine(sets.Midcast.RA, {
-		head={ name="Ikenga's Hat", augments={'Path: A',}},
-		body={ name="Ikenga's Vest", augments={'Path: A',}},
-		hands={ name="Ikenga's Gloves", augments={'Path: A',}},
-		legs={ name="Ikenga's Trousers", augments={'Path: A',}},
-		feet={ name="Ikenga's Clogs", augments={'Path: A',}},
-		left_ring="Sroda Ring",
-    })
 
 	-- Ranged Attack Gear (Critical Build)
     sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
@@ -418,10 +410,10 @@ function get_sets()
 	sets.Samba = set_combine(sets.Idle.DT, {})
 
 	sets.Waltz = set_combine(sets.OffenseMode.DT, {
-		ammo="Yamarang", -- 5
+-- 5
 		--body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- 10
 		hands="Slither Gloves +1", -- 5
-		legs="Dashing Subligar", -- 10
+-- 10
 	}) -- 30% Potency
 
 	sets.PhantomRoll = {}
@@ -435,7 +427,7 @@ function get_sets()
 	sets.WS.SB = set_combine(sets.WS, { })
 
 	-- Physical Damage Limit set used in OffenseMode.PDL
-	sets.WS.PDL = set_combine(sets.WS, { })
+	sets.WS.HighBuff = { }
 
 	-- Accuracy set used in OffenseMode.ACC
 	sets.WS.ACC = {
@@ -443,7 +435,7 @@ function get_sets()
         body="Meg. Cuirie +2",hands="Meg. Gloves +2",left_ring="Regal Ring",right_ring="Dingir Ring",
         back=gear.wsd_ranger_jse_back,waist="Fotia Belt",legs="Meg. Chausses +2",feet="Meg. Jam. +2"}
 	-- Critical Hit set used in OffenseMode.SB
-	sets.WS.CRIT = set_combine(sets.WS, { })
+	sets.WS.CRIT = { }
 
 	-- Weapon Skill Damage (Melee)
 	sets.WS.WSD = set_combine(sets.WS, {
@@ -483,7 +475,7 @@ function get_sets()
 		back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Damage taken-5%',}},
 	})
 
-	sets.WS.RA.PDL = set_combine(sets.WS.RA, { 
+	sets.WS.RA.HighBuff = { 
 		head={ name="Ikenga's Hat", augments={'Path: A',}},
 		body="Amini Caban +3",
 		hands={ name="Ikenga's Gloves", augments={'Path: A',}},
@@ -496,7 +488,7 @@ function get_sets()
 		left_ring="Sroda Ring",
 		right_ring="Dingir Ring",
 		back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','AGI+10','Weapon skill damage +10%','Damage taken-5%',}},
-	})
+	}
 
 	sets.WS.RA.ACC = set_combine(sets.WS.RA, {
 		ammo=Ammo.ACC, -- Smart_Ammo() will select from your XXXX.RA type
@@ -697,26 +689,7 @@ function user_file_unload()
 
 end
 
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
-	if player.sub_job == 'WAR' then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 function Smart_Ammo()
 	for i = 1, #Ranged_Weapons do

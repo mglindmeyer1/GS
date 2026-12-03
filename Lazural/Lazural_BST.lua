@@ -3,7 +3,8 @@
 -- Maedhros
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -18,7 +19,7 @@ AutoItem = false
 Food = "Sublime Sushi"
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA') -- ACC effects WS and TP modes
 
 --Upon Job change will use a random lockstyleset
 Random_Lockstyle = false
@@ -35,6 +36,15 @@ state.OffenseMode:set('DT')
 --Modes for specific to Ninja
 state.WeaponMode:options('Decimation','Pangu','Unlocked', 'Locked')
 state.WeaponMode:set('Decimation')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 --Enable JobMode for UI.
 UI_Name = 'Pet'
@@ -86,21 +96,20 @@ function get_sets()
 		body="Jumalik Mail",hands="Macabre Gaunt. +1",left_ring="Defending Ring",right_ring="C. Palug Ring",
 		back="Solemnity Cape",waist="Flume Belt +1",legs="Tali'ah Sera. +2",feet="Skd. Jambeaux +1"}
 
-	sets.Idle.Pet = set_combine(sets.Idle,{
+	sets.Idle.Pet = {
 		hands={ name="Gleti's Gauntlets", augments={'Path: A',}},
 		feet={ name="Gleti's Boots", augments={'Path: A',}},
 	    right_ear="Nukumi Earring +1",
 		right_ring="C. Palug Ring",
 		back={ name="Artio's Mantle", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20','Eva.+20 /Mag. Eva.+20','Pet: Mag. Acc.+10','Pet: "Regen"+10','Pet: Damage taken -5%',}},
-	})
+	}
 
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	--Used to swap into movement gear when the player is detected movement when not engaged
 	sets.Movement = {
@@ -132,12 +141,11 @@ function get_sets()
 	})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
-	sets.OffenseMode.ACC = {ammo="Falcon Eye",
+	sets.OffenseMode.ACC = {
 		head="Malignance Chapeau",neck="Combatant's Torque",left_ear="Mache Earring +1",right_ear="Telos Earring",
 		body="Malignance Tabard",hands="Malignance Gloves",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
 		back="Ground. Mantle +1",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
 
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode,{})
 
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, {
 		neck="Warder's Charm +1",
@@ -157,9 +165,9 @@ function get_sets()
 	-- Used for Magic Spells
 	sets.Precast.FastCast = {ammo="Impatiens",
 		neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",
-		body="Jumalik Mail",hands="Leyline Gloves",left_ring="Kishar Ring",right_ring="Prolix Ring"}
+		body="Jumalik Mail",hands="Leyline Gloves",right_ring="Prolix Ring"}
 
-	sets.Precast.Enmity = {}
+	sets.Enmity = {}
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = {
@@ -261,9 +269,9 @@ function get_sets()
 	sets.WS.ACC = {ammo="Voluspa Tathlum",
 		head=gear.valorous_pet_head,neck="Combatant's Torque",left_ear="Mache Earring +1",right_ear="Telos Earring",
 		body="Malignance Tabard",hands="Leyline Gloves",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
-		back="Ground. Mantle +1",waist="Olseni Belt",legs="Flamma Dirs +2",feet="Nukumi Ocreae +1"}
+		back="Ground. Mantle +1",waist="Olseni Belt",feet="Nukumi Ocreae +1"}
 
-	sets.WS.PDL = set_combine(sets.WS,{})
+	sets.WS.HighBuff = {}
 
 	--WS Sets
 	sets.WS["Ragin Axe"] = set_combine(sets.WS,{})
@@ -390,29 +398,7 @@ function choose_gear()
 	return equipSet
 end
 
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
 
-	-- Sub job has least priority
-	if player.sub_job == 'WAR' then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-
-	return buff
-end
-
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 -- This function is called when the job file is unloaded
 function user_file_unload()

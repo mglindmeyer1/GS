@@ -109,7 +109,7 @@ function get_sets()
 	-- MNK gets 35 Native Subtle Blow
 	-- Cap is 75% - 50% caps either I or II
 	sets.OffenseMode.SB = {ammo="Coiste Bodhar",
-		head="Bhikku Crown +2",neck="Mnk. Nodowa +1",left_ear = "Sherida Earring",right_ear = "Bhikku  Earring +1",
+		head="Bhikku Crown +2",neck="Mnk. Nodowa +1",left_ear = "Sherida Earring",right_ear = "Bhikku Earring +1",
 		body="Ken. Samue +1",hands="Adhemar Wrist. +1",left_ring = "Petrov Ring",right_ring = "Niqmaddu Ring",
 		back=gear.jsecape_TP,waist="Moonbow Belt",legs="Bhikku Hose +2",feet="Anch. Gaiters +2"} -- 35 + 16% SB I + %25 SB II = 76 one under
 
@@ -167,7 +167,7 @@ function get_sets()
 	sets.Precast = {}
 	sets.Precast.FastCast = {ammo="Impatiens",
 	head=gear.herculean_fc_head,neck="Voltsurge Torque",left_ear = "Enchntr. Earring +1",right_ear = "Loquac. Earring",
-	body="Dread Jupon",hands="Leyline Gloves",right_ring = "Lebeche Ring",right_ring = "Kishar Ring",
+	body="Dread Jupon",hands="Leyline Gloves",left_ring = "Lebeche Ring",right_ring = "Kishar Ring",
 	legs="Rawhide Trousers"} -- FC 66
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
@@ -199,7 +199,7 @@ function get_sets()
 
 	--Default WS set base
 	sets.WS = {ammo="Coiste Bodhar",
-		head="Adhemaer Bonnet +1",neck="Monks Nodowa +1",left_ear = "Sherida Earring",right_ear = "Shere Earring",
+		head="Adhemar Bonnet +1",neck="Mnk. Nodowa +1",left_ear = "Sherida Earring",right_ear = "Sherida Earring",
 		body="Adhemar Jacket +1",hands="Adhemar Wrist. +1",left_ring = "Sroda Ring",right_ring = "Niqmaddu Ring",
 		back=gear.jsecape_WS,waist="Moonbow Belt",legs="Mpaca's Hose",feet=gear.herc_feet_TA}
 
@@ -256,7 +256,7 @@ function get_sets()
 	sets.WS["Asuran Fists"] = set_combine(sets.precast.WS, {waist="Grunfeld Rope"})
 	sets.WS["Tornado Kick"] = set_combine(sets.precast.WS, {head="Mpaca's Cap",right_ear = "Moonshade Earring",feet="Anch. Gaiters +2"})
 	sets.WS["Victory Smite"] = set_combine(sets.precast.WS, {ammo="Coiste Bodhar",left_ear = "Sherida Earring",right_ear = "Odr Earring",neck="Light Gorget",body="Ken. Samue +1",hands="Ryuo Tekko"})
-	sets.WS["Shijin Spiral"] = set_combine(sets.precast.WS, {head="Malignance Chapeau",right_ear = "Mache Earring",left_ring = "Ramuah Ring +1",back=gear.jsecape_TP})
+	sets.WS["Shijin Spiral"] = set_combine(sets.precast.WS, {head="Malignance Chapeau",right_ear = "Mache Earring",left_ring = "Ramuh Ring +1",back=gear.jsecape_TP})
 
 	sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 

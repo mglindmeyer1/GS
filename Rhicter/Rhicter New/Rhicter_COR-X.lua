@@ -8,7 +8,7 @@ function get_sets()
 
     -- Fast Cast
     sets.precast.FC = {
-        head="Haruspex Hat", neck="Voltsuge Torque", ear1="Loquasious Earring", ear2="",
+        head="Haruspex Hat", neck="Voltsurge Torque", ear1="Loquac. Earring", ear2="",
         body="", hands="", ring1="Lebeche Ring", ring2="Prolix Ring",
         back="", waist="", legs="", feet=""
     }
@@ -40,7 +40,7 @@ function get_sets()
     -- Idle
     sets.idle = {main="Naegling", sub="Gleti's Knife", range="Holliday", ammo="Bronze Bullet",
         head="Lanun Tricorne +2", body="Meg. Cuirie +2", hands="Meg. Gloves +2", legs="Mummu Kecks +1", feet="Meg. Jam. +2",
-        neck="Loricate Torque +1", waist="Flume Belt", ear1="Eabani earring", ear2="Infused Earring", ring1="Shneddick Ring", ring2="Warp Ring", back="Moonbeam Cape"
+        neck="Loricate Torque +1", waist="Flume Belt", ear1="Eabani Earring", ear2="Infused Earring", ring1="Shneddick Ring", ring2="Warp Ring", back="Moonbeam Cape"
     }
 
     -- Engaged

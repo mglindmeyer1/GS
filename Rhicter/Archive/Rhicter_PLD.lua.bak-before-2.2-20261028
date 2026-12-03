@@ -1,0 +1,654 @@
+-- Rhicter PLD (RahvinGS version, ported from "Rhicter New\Rhicter_PLD.lua", the Mirdain version)
+-- Gear is owned gear plus planned pieces: Priwen, Aegis (lvl 99, Magic damage taken II -50%),
+-- Sakpata's Sword and the Souveran +1 set.
+
+-- Load and initialize the include file.
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
+
+-- Use "gs c food" to use the specified food item
+Food = "Miso Ramen"
+
+-- The offense modes this job cycles through. Each needs a sets.OffenseMode.<Mode> and a
+-- sets.Idle.<Mode> below. DT is the capped-DT set, MEVA the max magic evasion set (also capped DT)
+-- and MDT is the Priwen-friendly Magic Damage Taken set that used to be the Ongo set.
+state.OffenseMode:options('TP', 'ACC', 'DT', 'PDT', 'MEVA', 'MDT', 'AoE')
+state.OffenseMode:set('DT')
+
+-- No job-specific modes. (The Mirdain auto-tank and rune modes do not exist in RahvinGS.)
+UI_Name = ''
+UI_Name2 = ''
+
+-- Weapon modes. Each one needs a sets.Weapons['<Mode>'] of the same name below.
+state.WeaponMode:options('SakpataPriwen', 'SakpataAegis', 'MagPriwen', 'NaeglingBlurred', 'Shining One', 'None')
+state.WeaponMode:set('SakpataPriwen')
+
+-- Called once at load, below, to pick the macro set for the subjob.
+function Macro_Sub_Job()
+	local macro = 1
+	if player.sub_job == 'NIN' then
+		macro = 2
+	elseif player.sub_job == 'RUN' then
+		macro = 9
+	elseif player.sub_job == 'RDM' then
+		macro = 6
+	elseif player.sub_job == 'BLU' then
+		macro = 8
+		send_command('wait 2;aset set tanking')
+	elseif player.sub_job == 'DNC' then
+		macro = 4
+	else
+		macro = 1 --War/Etc
+	end
+	return macro
+end
+
+-- Blue magic lists for a BLU subjob. They replace the engine's lists of the same names.
+BlueNuke = S { 'Spectral Floe', 'Entomb', 'Magic Hammer', 'Tenebral Crush' }
+BlueHealing = S { 'Magic Fruit', 'Healing Breeze', 'Pollen', 'Wild Carrot' }
+BlueSkill = S { 'Occultation', 'Erratic Flutter', 'Nat. Meditation', 'Cocoon', 'Barrier Tusk', 'Metallic Body', 'Mighty Guard' }
+BlueTank = S { 'Jettatura', 'Blank Gaze', 'Sheep Song', 'Geist Wall' }
+
+-- The lockstyle set, macro book and macro set that jobsetup applies at load.
+LockStylePallet = "13"
+MacroBook = "10"
+MacroSet = Macro_Sub_Job()
+
+-- Apply the macro book, macro set and lockstyle, bind the mode keys, and print the key list.
+jobsetup(LockStylePallet, MacroBook, MacroSet)
+
+-- Ability hotkeys carried over from the old file (plain game commands, nothing engine specific).
+send_command('bind ^backspace input /ja "Shield Bash" <t>')
+send_command('bind @backspace input /ja "Cover" <stpt>')
+send_command('bind !backspace input /ja "Sentinel" <me>')
+send_command('bind @= input /ja "Chivalry" <me>')
+send_command('bind != input /ja "Palisade" <me>')
+send_command('bind ^delete input /ja "Provoke" <stnpc>')
+send_command('bind !delete input /ma "Cure IV" <stal>')
+send_command('bind @delete input /ma "Flash" <stnpc>')
+
+function get_sets()
+	-- Weapon sets, one per weapon mode above. Both hands live here, so no other set names main or sub.
+	sets.Weapons = {}
+	sets.Weapons['SakpataPriwen'] = { main = "Sakpata's Sword", sub = "Priwen" }
+	sets.Weapons['SakpataAegis'] = { main = "Sakpata's Sword", sub = "Aegis" }
+	sets.Weapons['MagPriwen'] = { main = "Malignance Sword", sub = "Priwen" }
+	sets.Weapons['NaeglingBlurred'] = { main = "Naegling", sub = "Blurred Shield +1" }
+	-- Two-handed polearm. Rhicter has no grip PLD can wear (Kaja Grip is not PLD), so there is no sub.
+	-- Alber Strap is the PLD grip if you pick one up: sub="Alber Strap"
+	sets.Weapons['Shining One'] = { main = "Shining One" }
+	sets.Weapons['None'] = {}
+
+	-- The shield is part of each weapon mode, so nothing extra goes in the offhand.
+	sets.Weapons.Shield = {}
+
+	-- Worn while idle. Every action's precast and midcast also start from this set.
+	sets.Idle = {
+		head = "Sakpata's Helm",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Sakpata's Cuisses",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- Worn over sets.Idle while idle in the matching offense mode.
+	sets.Idle.TP = set_combine(sets.Idle, {})
+	sets.Idle.ACC = set_combine(sets.Idle, {})
+
+	-- Caps DT: 61% with Priwen / 55% with Aegis (cap 50). Also PDT -5% from Souveran Schuhs +1.
+	sets.Idle.DT = set_combine(sets.Idle, {
+		right_ring = "K'ayres Ring",
+		feet = "Souveran Schuhs +1",
+	})
+
+	sets.Idle.PDT = set_combine(sets.Idle, {})
+
+	-- Magic Damage Taken set (best with Priwen): DT ~53% + MDT ~14% (Terminal Helm, Souv. Handsch. +1, Purity Ring)
+	sets.Idle.MDT = set_combine(sets.Idle, {
+		head = "Terminal Helm",
+		hands = "Souv. Handsch. +1",
+		right_ring = "K'ayres Ring",
+		feet = "Nyame Sollerets",
+	})
+
+	-- Max magic evasion with DT still capped: 63% with Priwen / 57% with Aegis.
+	sets.Idle.MEVA = set_combine(sets.Idle, {
+		right_ring = "K'ayres Ring",
+		back = "Rudianos's Mantle",
+		feet = "Nyame Sollerets",
+	})
+
+	-- In MEVA mode, midcast_custom below merges this over every action's midcast except Cure spells.
+	sets.MEVA = set_combine(sets.Idle.MEVA, {})
+
+	sets.Idle.AoE = set_combine(sets.Idle, {})
+
+	-- Worn over the idle set while resting.
+	sets.Idle.Resting = {
+		hands = "Souv. Handsch. +1",
+		feet = "Souveran Schuhs +1",
+	}
+
+	-- Worn over the idle set while moving and not engaged.
+	sets.Movement = { right_ring = "Shneddick Ring" }
+
+	-- Worn while another character on this machine, running this engine, casts on you.
+	sets.Cure_Received = { body = "Souveran Cuirass +1", legs = "Souv. Diechlings +1" }
+	sets.Cursna_Received = {
+		neck = "Loricate Torque +1",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		waist = "Flume Belt",
+	}
+	sets.Phalanx_Received = {
+		hands = "Souv. Handsch. +1",
+		back = "Moonbeam Cape",
+		legs = "Sakpata's Cuisses",
+		feet = "Souveran Schuhs +1",
+	}
+
+	-- Subtle Blow gear. The engine does not read this, it is a building block.
+	sets.Subtle_Blow = {
+		body = "Sakpata's Plate",
+		feet = "Sakpata's Leggings",
+		hands = "Sakpata's Gauntlets",
+		right_ring = "Chirich Ring",
+	}
+
+	-- Worn over the idle and engaged sets while Cover is up.
+	sets.Idle.Cover = {
+		body = "Sakpata's Plate",
+	}
+
+	-- The engaged base, merged first in every offense mode. The mode's own set goes over it.
+	sets.OffenseMode = set_combine(sets.Idle, {
+		ammo = "Coiste Bodhar",
+		head = "Flam. Zucchetto +2",
+		neck = "Asperity Necklace",
+		left_ear = "Mache Earring",
+		right_ear = "Ishvara Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Petrov Ring",
+		right_ring = "Flamma Ring",
+		back = "Rudianos's Mantle",
+		waist = "Sailfi Belt +1",
+		legs = "Flamma Dirs +2",
+		feet = "Flam. Gambieras +2",
+	})
+
+	sets.OffenseMode.TP = set_combine(sets.OffenseMode, {})
+
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {
+		feet = "Sulev. Leggings +2",
+	})
+
+	-- DT, MEVA and MDT engaged use their idle sets.
+	sets.OffenseMode.DT = set_combine(sets.Idle.DT, {})
+
+	sets.OffenseMode.PDT = set_combine(sets.OffenseMode, {
+		neck = "Loricate Torque +1",
+		legs = "Sakpata's Cuisses",
+		feet = "Sakpata's Leggings",
+	})
+
+	sets.OffenseMode.MEVA = set_combine(sets.Idle.MEVA, {})
+	sets.OffenseMode.MDT = set_combine(sets.Idle.MDT, {})
+	sets.OffenseMode.AoE = set_combine(sets.OffenseMode, {})
+
+	-- Cover works in every engaged mode.
+	sets.OffenseMode.Cover = sets.Idle.Cover
+
+	sets.DualWield = {}
+
+	-- The enmity base for the abilities and spells below. The engine does not read it.
+	sets.Enmity = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Souveran Cuirass +1",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Rudianos's Mantle",
+		waist = "Flume Belt",
+		legs = "Souv. Diechlings +1",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- Spell interruption friendly enmity base, used by Flash, Divine and blue magic below.
+	sets.Enmity.SIRD = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Rudianos's Mantle",
+		waist = "Flume Belt",
+		legs = "Sakpata's Cuisses",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- DT flavored enmity base, worn for abilities in DT and PDT mode (see precast_custom below).
+	sets.Enmity.DT = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Souveran Cuirass +1",
+		hands = "Souv. Handsch. +1",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Souv. Diechlings +1",
+		feet = "Souveran Schuhs +1",
+	}
+
+	-- Fast cast gear, worn at the start of every spell.
+	sets.Precast.FastCast = {
+		head = "Sakpata's Helm",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Souv. Diechlings +1",
+		feet = "Sakpata's Leggings",
+	}
+	sets.Precast.Cure = {}
+	sets.Precast.Enhancing = {
+		waist = "Flume Belt",
+	}
+
+	-- The base for every cast. sets.Idle is merged underneath it on every midcast.
+	sets.Midcast = set_combine(sets.Idle, {
+		back = "Rudianos's Mantle",
+	})
+
+	-- Spell interruption rate down. Merged under every midcast, so any specific set overwrites it.
+	sets.Midcast.SIRD = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Rudianos's Mantle",
+		waist = "Flume Belt",
+		legs = "Sakpata's Cuisses",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- Cure spells.
+	sets.Midcast.Cure = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Sakpata's Cuisses",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- Enhancing magic.
+	sets.Midcast.Enhancing = {
+		head = "Sakpata's Helm",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Souv. Handsch. +1",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Olympus Sash",
+		legs = "Sakpata's Cuisses",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- Divine magic. Flash has a set of its own below.
+	sets.Midcast.Divine = set_combine(sets.Idle, sets.Enmity, sets.Midcast.SIRD, {})
+
+	-- Enfeebling magic.
+	sets.Midcast.Enfeebling = {}
+
+	-- Sets named for one spell. Such a set takes the place of the spell's family set.
+	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, { waist = "Flume Belt" })
+	sets.Midcast["Protect"] = set_combine(sets.Midcast.Enhancing, { right_ring = "Chirich Ring" })
+	sets.Midcast["Shell"] = set_combine(sets.Midcast.Enhancing, { right_ring = "Chirich Ring" })
+
+	sets.Midcast["Phalanx"] = set_combine(sets.Midcast.Enhancing, {
+		hands = "Souv. Handsch. +1",
+		back = "Moonbeam Cape",
+		legs = "Sakpata's Cuisses",
+		feet = "Souveran Schuhs +1",
+	})
+
+	sets.Midcast["Reprisal"] = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Souveran Cuirass +1",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Souv. Diechlings +1",
+		feet = "Sakpata's Leggings",
+	}
+
+	sets.Midcast["Crusade"] = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Souveran Cuirass +1",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Souv. Diechlings +1",
+		feet = "Sakpata's Leggings",
+	}
+
+	sets.Midcast["Flash"] = set_combine(sets.Idle, sets.Enmity, sets.Midcast.SIRD, {})
+	sets.Midcast["Stun"] = set_combine(sets.Enmity, {})
+	sets.Midcast["Cocoon"] = set_combine(sets.Enmity.SIRD, {})
+	sets.Midcast.BlueMagic = sets.Midcast.BlueMagic or {}
+	sets.Midcast.BlueMagic.Enmity = set_combine(sets.Enmity, {})
+
+	-- Job abilities. sets.JA is worn for every ability, and a set named for the ability goes over it.
+	sets.JA = {}
+	sets.JA["Invincible"] = set_combine(sets.Enmity, { legs = "Sakpata's Cuisses" })
+	sets.JA["Holy Circle"] = set_combine(sets.Enmity, { feet = "Sakpata's Leggings" })
+	sets.JA["Sentinel"] = set_combine(sets.Enmity, { feet = "Sakpata's Leggings" })
+	sets.JA["Rampart"] = set_combine(sets.Enmity, {})
+	sets.JA["Fealty"] = set_combine(sets.Enmity, { body = "Sakpata's Plate" })
+	sets.JA["Divine Emblem"] = set_combine(sets.Enmity, { feet = "Sakpata's Leggings" })
+	sets.JA["Cover"] = set_combine(sets.Enmity, { body = "Sakpata's Plate" })
+	sets.JA["Shield Bash"] = set_combine(sets.Enmity, { hands = "Sakpata's Gauntlets" })
+	sets.JA["Provoke"] = set_combine(sets.Enmity, {})
+	sets.JA["Warcry"] = set_combine(sets.Enmity, {})
+	sets.JA["Palisade"] = set_combine(sets.Enmity, {})
+	sets.JA["Intervene"] = set_combine(sets.Enmity, {})
+	sets.JA["Defender"] = set_combine(sets.Enmity, {})
+	sets.JA["Berserk"] = set_combine(sets.Enmity, {})
+	sets.JA["Aggressor"] = set_combine(sets.Enmity, {})
+	sets.JA["Chivalry"] = {
+		head = "Nyame Helm",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Rudianos's Mantle",
+		waist = "Flume Belt",
+		legs = "Nyame Flanchard",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- DT versions of the ability sets. precast_custom below swaps them in while in DT or PDT mode.
+	sets.JA["Invincible_DT"] = set_combine(sets.Enmity.DT, { legs = "Sakpata's Cuisses" })
+	sets.JA["Holy Circle_DT"] = set_combine(sets.Enmity.DT, { feet = "Sakpata's Leggings" })
+	sets.JA["Sentinel_DT"] = set_combine(sets.Enmity.DT, { feet = "Sakpata's Leggings" })
+	sets.JA["Rampart_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Fealty_DT"] = set_combine(sets.Enmity.DT, { body = "Sakpata's Plate" })
+	sets.JA["Divine Emblem_DT"] = set_combine(sets.Enmity.DT, { feet = "Sakpata's Leggings" })
+	sets.JA["Cover_DT"] = set_combine(sets.Enmity.DT, { body = "Sakpata's Plate" })
+	sets.JA["Shield Bash_DT"] = set_combine(sets.Enmity.DT, { hands = "Sakpata's Gauntlets" })
+	sets.JA["Provoke_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Warcry_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Palisade_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Intervene_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Defender_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Berserk_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Aggressor_DT"] = set_combine(sets.Enmity.DT, {})
+	sets.JA["Chivalry_DT"] = {
+		head = "Nyame Helm",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Nyame Flanchard",
+		feet = "Sakpata's Leggings",
+	}
+
+	-- Worn on every weaponskill. The set named for the weaponskill goes over it, then the offense
+	-- mode's set (sets.WS.ACC, sets.WS.DT and so on).
+	sets.WS = {
+		ammo = "Coiste Bodhar",
+		head = "Flam. Zucchetto +2",
+		neck = "Asperity Necklace",
+		left_ear = "Mache Earring",
+		right_ear = "Ishvara Earring",
+		body = "Sakpata's Plate",
+		hands = "Sakpata's Gauntlets",
+		left_ring = "Petrov Ring",
+		right_ring = "Begrudging Ring",
+		back = "Rudianos's Mantle",
+		waist = "Sailfi Belt +1",
+		legs = "Sakpata's Cuisses",
+		feet = "Sulev. Leggings +2",
+	}
+
+	sets.WS.ACC = {
+		legs = "Flamma Dirs +2",
+	}
+
+	-- Worn on weaponskills in DT mode.
+	sets.WS.DT = {
+		head = "Souv. Schaller +1",
+		neck = "Loricate Torque +1",
+		left_ear = "Thureous Earring",
+		right_ear = "Eabani Earring",
+		body = "Sakpata's Plate",
+		hands = "Souv. Handsch. +1",
+		left_ring = "Purity Ring",
+		right_ring = "Chirich Ring",
+		back = "Moonbeam Cape",
+		waist = "Flume Belt",
+		legs = "Souv. Diechlings +1",
+		feet = "Souveran Schuhs +1",
+	}
+	sets.WS.PDT = sets.WS.DT
+
+	sets.WS.WSD = {}
+	sets.WS.CRIT = {}
+
+	-- Sword weaponskills.
+	sets.WS["Fast Blade"] = {}
+	sets.WS["Burning Blade"] = {}
+	sets.WS["Red Lotus Blade"] = {}
+	sets.WS["Shining Blade"] = {}
+	sets.WS["Seraph Blade"] = {}
+	sets.WS["Circle Blade"] = {}
+	sets.WS["Spirits Within"] = {}
+	sets.WS["Swift Blade"] = {}
+	sets.WS["Vorpal Blade"] = {}
+	sets.WS["Requiescat"] = {}
+	sets.WS["Chant du Cygne"] = {}
+	sets.WS["Savage Blade"] = {}
+
+	sets.WS["Flat Blade"] = {
+		head = "Flam. Zucchetto +2",
+		body = "Flamma Korazin +2",
+		hands = "Flam. Manopolas +2",
+		legs = "Flamma Dirs +2",
+		feet = "Flam. Gambieras +2",
+	}
+
+	sets.WS["Sanguine Blade"] = {
+		head = "Pixie Hairpin +1",
+		body = "Nyame Mail",
+		hands = "Nyame Gauntlets",
+		legs = "Nyame Flanchard",
+		feet = "Nyame Sollerets",
+	}
+
+	sets.WS["Atonement"] = {
+		head = "Souv. Schaller +1",
+		body = "Souveran Cuirass +1",
+		hands = "Sakpata's Gauntlets",
+		legs = "Souv. Diechlings +1",
+		feet = "Sulev. Leggings +2",
+	}
+
+	-- A place for sets of your own. The engine never reads sets.Custom.
+	sets.Custom = {}
+
+	-- Idle Block and Kiting sets from the old file. Nothing selects them in RahvinGS, call them from a hook.
+	sets.Custom.Block = set_combine(sets.Idle, {
+		hands = "Souv. Handsch. +1",
+		right_ring = "Chirich Ring",
+		back = "Rudianos's Mantle",
+	})
+	sets.Custom.Kiting = set_combine(sets.Idle, {})
+
+	-- Treasure Hunter gear. Rhicter has none, so the set is empty.
+	sets.TreasureHunter = {}
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- DO NOT EDIT BELOW THIS LINE UNLESS YOU NEED TO MAKE JOB SPECIFIC RULES
+-------------------------------------------------------------------------------------------------------------------
+
+-- Called when the subjob changes.
+function sub_job_change_custom(new, old)
+	-- Typically used to change the macro book or set.
+end
+
+-- Called before each action, after the engine's own checks. Call cancel_spell() here to stop the action.
+function pretarget_custom(spell, action)
+
+end
+
+-- Called as each action starts. The table it returns is merged over the engine's precast set.
+function precast_custom(spell)
+	local equipSet = {}
+	-- In DT and PDT mode an ability wears its DT enmity set when one exists.
+	if spell.type == 'JobAbility' then
+		if state.OffenseMode.value == 'DT' or state.OffenseMode.value == 'PDT' then
+			if sets.JA[spell.name .. "_DT"] then
+				equipSet = sets.JA[spell.name .. "_DT"]
+			end
+		end
+	end
+	return equipSet
+end
+
+-- Called while each action is in flight. The table it returns is merged over the engine's midcast set.
+function midcast_custom(spell)
+	local equipSet = {}
+	if state.OffenseMode.value == 'MEVA' and not spell.name:contains('Cure') then
+		equipSet = set_combine(equipSet, sets.MEVA)
+	end
+	return equipSet
+end
+
+-- Called when each action ends.
+function aftercast_custom(spell)
+	local equipSet = {}
+
+	return equipSet
+end
+
+-- Called when a buff is gained or lost.
+function buff_change_custom(name, gain)
+	local equipSet = {}
+
+	-- Tell the party when Rampart, Sentinel or Invincible wears off.
+	if name == "Rampart" and not gain then
+		send_command('input /p Rampart [OFF]')
+	elseif name == "Sentinel" and not gain then
+		send_command('input /p Sentinel [OFF]')
+	elseif name == "Invincible" and not gain then
+		send_command('input /p Invincible [OFF]')
+	end
+
+	return equipSet
+end
+
+-- Called whenever the engine rebuilds the idle or engaged set.
+function choose_set_custom()
+	local equipSet = {}
+
+	return equipSet
+end
+
+-- Called when the player's status changes, such as engaging, disengaging or resting.
+function status_change_custom(new, old)
+	local equipSet = {}
+
+	return equipSet
+end
+
+-- Called with each "gs c" command, in lowercase, that the engine's own commands leave unclaimed.
+function self_command_custom(command)
+
+end
+
+-- Called when the job file unloads, after the engine releases its keybinds and slot holds.
+function user_file_unload()
+	send_command('unbind ^backspace')
+	send_command('unbind @backspace')
+	send_command('unbind !backspace')
+	send_command('unbind @=')
+	send_command('unbind !=')
+	send_command('unbind ^delete')
+	send_command('unbind !delete')
+	send_command('unbind @delete')
+end
+
+-- Called when a pet is summoned or lost.
+function pet_change_custom(pet, gain)
+	local equipSet = {}
+
+	return equipSet
+end
+
+-- Called when a pet's action ends.
+function pet_aftercast_custom(spell)
+	local equipSet = {}
+
+	return equipSet
+end
+
+-- Called while a pet's action is in flight.
+function pet_midcast_custom(spell)
+	local equipSet = {}
+
+	return equipSet
+end

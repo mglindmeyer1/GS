@@ -1,5 +1,6 @@
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "4"
@@ -20,8 +21,8 @@ Random_Lockstyle = false
 --Lockstyle sets to randomly equip
 Lockstyle_List = {1,2,6,12}
 
--- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
+-- 'TP','ACC','DT' are standard Default modes.  You may add more and assign equipsets for them ( Idle.X and OffenseMode.X )
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA') -- ACC effects WS and TP modes
 
 --Set default mode (TP,ACC,DT)
 state.OffenseMode:set('DT')
@@ -30,8 +31,17 @@ state.OffenseMode:set('DT')
 Organizer = false
 
 --Weapons options
-state.WeaponMode:options('Unlocked','Solstice','Daybreak','Bunzi')
+state.WeaponMode:options('Unlocked','Idris','Bunzi','Kaja')
 state.WeaponMode:set('Unlocked')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -42,117 +52,113 @@ function get_sets()
 	-- Weapon setup
 	sets.Weapons = {}
 
-	sets.Weapons['Solstice'] = {
-		main="Solstice",
+	sets.Weapons['Idris'] = {
+		main="Idris",
 		sub="Culminus",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+	}
+
+	sets.Weapons['Kaja'] = {
+		main="Kaja Rod",
+		sub="Culminus",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 	}
 
 	sets.Weapons['Bunzi'] = {
 		main="Bunzi's Rod",
 		sub="Culminus",
-		range="Dunna",
-	}
-
-	sets.Weapons['Daybreak'] = {
-		main="Daybreak",
-		sub="Genmei Shield",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 	}
 
 	sets.Weapons['Unlocked'] = {
-		main="Solstice",
+		main="Idris",
 		sub="Culminus",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 	}
 
 	sets.Weapons.Sleep = {
-		main="Solstice",
+		main="Idris",
 	}
 
 	--Shield used when not dual wield.
 	sets.Weapons.Shield = {
-		sub="Genmei Shield",
+		sub="Culminus",
 	}
 
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
 	sets.Idle = {
-		main="Solstice",
+		main="Idris",
 		sub="Culminus",
-		range="Dunna",
-		head="Befouled Crown",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		head="Azimuth Hood +2",
 		body="Agwu's Robe",
-		hands="Bagua Mitaines +1",
+		hands="Nyame Gauntlets",
 		legs="Assid. Pants +1",
 		feet="Nyame Sollerets",
-		neck="Loricate Torque +1",
+		neck={ name="Bagua Charm +1", augments={'Path: A',}},
 		waist="Fucho-no-Obi",
-		left_ear="Handler's Earring +1",
-		right_ear="Antivenom Earring",
+		left_ear="Etiolation Earring",
+		right_ear="Alabaster Earring",
 		left_ring="Stikini Ring +1",
 		right_ring="Shneddick Ring",
-		back="Umbra Cape",
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Pet: "Regen"+10','Pet: Damage taken -5%',}},
 	}
 
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
-	-- Sets for Idle when player has a pet
-	sets.Idle.Pet =  {
-		main={ name="Solstice", augments={'Mag. Acc.+20','Pet: Damage taken -4%','"Fast Cast"+5',}},
+	-- Sets for Idle when player has a pet (Luopan DT capped -52% / Pet Regen +44 HP/t)
+	sets.Idle.Pet = {
+		main="Idris",
 		sub="Culminus",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head="Azimuth Hood +2",
 		body={ name="Telchine Chas.", augments={'Pet: "Regen"+3','Enh. Mag. eff. dur. +8',}},
-		hands="Geomancy Mitaines",
-		legs="Psycloth Lappas",
-		feet="Bagua Sandals +1",
+		hands="Geo. Mitaines +1",
+		legs="Nyame Flanchard",
+		feet="Bagua Sandals +3",
 		neck={ name="Bagua Charm +1", augments={'Path: A',}},
 		waist="Isa Belt",
-		left_ear="Handler's Earring +1",
-		right_ear="Hypaspist Earring",
+		left_ear="Etiolation Earring",
+		right_ear="Alabaster Earring",
 		left_ring="Stikini Ring +1",
 		right_ring="Murky Ring",
 		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Pet: "Regen"+10','Pet: Damage taken -5%',}},
-}
+	}
 
 	-- Used to swap into movement gear when the player is moving and not engaged
 	sets.Movement = {
 		right_ring="Shneddick Ring",
 	}
 
-	-- Set to be used if you get 
+	-- Set to be used if you get debuffed with Cursna
 	sets.Cursna_Received = {
-		neck="Nicander's Necklace",
-		left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
+		neck="Loricate Torque +1",
 		waist="Gishdubar Sash",
 	}
 
-	sets.TreasureHunter = {
-		ammo="Per. Lucky Egg",
-		waist="Chaac Belt",
-		hands={ name="Merlinic Dastanas", augments={'Accuracy+20','"Conserve MP"+4','"Treasure Hunter"+2','Accuracy+18 Attack+18','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
-	}
+	sets.TreasureHunter = {}
 
 	sets.OffenseMode = {
-		main="Daybreak",
-		sub="Genmei Shield",
-		head="Jhakri Coronal +1",
-		body="Jhakri Robe +1",
-		hands="Jhakri Cuffs +1",
-		legs="Jhakri Slops +1",
-		feet="Jhakri Pigaches +1",
-		neck="Combatant's Torque",
-		waist="Grunfeld Rope",
+		main="Bunzi's Rod",
+		sub="Culminus",
+		ammo="Coiste Bodhar",
+		head="Nyame Helm",
+		body="Nyame Mail",
+		hands="Nyame Gauntlets",
+		legs={ name="Telchine Braconi", augments={'Accuracy+15 Attack+15','"Dbl.Atk."+3','STR+7 DEX+7',}},
+		feet={ name="Telchine Pigaches", augments={'Accuracy+15 Attack+15','"Dbl.Atk."+3','STR+7 DEX+7',}},
+		neck="Asperity Necklace",
+		waist="Windbuffet Belt",
+		left_ear="Telos Earring",
+		right_ear="Schere Earring",
 		left_ring="Petrov Ring",
-		right_ring="Chirich Ring +1",
-		back="Moonbeam Cape",
+		right_ring="Chirich Ring",
+		back={ name="Nantosuelta's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+5','"Dbl.Atk."+10','Pet: "Regen"+3',}},
 	}
 
 	sets.OffenseMode.TP = set_combine(sets.OffenseMode,{})
@@ -168,23 +174,23 @@ function get_sets()
 	-- Precast Sets
 	sets.Precast = {}
 
-	-- Used for Magic Spells
+	-- Used for Magic Spells (Fast Cast 80% Cap)
 	sets.Precast.FastCast = {
-		main="Grioavolr",
+		main={ name="Grioavolr", augments={'Enh. Mag. eff. dur. +7','MP+72','Mag. Acc.+14',}},
 		sub="Clerisy Strap",
-		range="Dunna",
-		head="Vanya Hood",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
 		neck="Voltsurge Torque",
 		left_ear="Loquac. Earring",
 		right_ear="Etiolation Earring",
-		body="Shango Robe",
-		hands="Geomancy Mitaines +3",
-		left_ring="Prolix Ring",
-		right_ring="Lebeche Ring",
-		back="Lifestream Cape",
+		body="Agwu's Robe",
+		hands="Agwu's Gages",
+		left_ring="Rahab Ring",
+		right_ring="Prolix Ring",
+		back={ name="Lifestream Cape", augments={'Geomancy Skill +5','Indi. eff. dur. +19','Pet: Damage taken -5%','Damage taken-3%',}},
 		waist="Embla Sash",
-		legs="Geomancy Pants",
-		feet="Regal Pumps",
+		legs="Agwu's Slops",
+		feet="Regal Pumps +1",
 	}
 
 	sets.Precast.Cure = {}
@@ -196,58 +202,62 @@ function get_sets()
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = {
-		main="Solstice",
+		main={ name="Solstice", augments={'Mag. Acc.+20','Pet: Damage taken -4%','"Fast Cast"+5',}},
 		sub="Culminus",
-		range="Dunna",
-		head="Vanya Hood",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		head="Azimuth Hood +2",
 		neck="Voltsurge Torque",
 		left_ear="Loquac. Earring",
 		right_ear="Etiolation Earring",
 		body="Agwu's Robe",
 		hands="Agwu's Gages",
-		left_ring="Kishar Ring",
-		right_ring="Rahab Ring",
-		back="Lifestream Cape",
+		left_ring="Stikini Ring +1",
+		right_ring="Metamorph Ring",
+		back={ name="Lifestream Cape", augments={'Geomancy Skill +5','Indi. eff. dur. +19','Pet: Damage taken -5%','Damage taken-3%',}},
 		waist="Embla Sash",
-		legs="Geomancy Pants",
-		feet="Regal Pumps +1",
+		legs="Agwu's Slops",
+		feet="Azimuth Gaiters +2",
 	}
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
 	sets.Midcast.SIRD = {}
 
-	-- Cure Set
+	-- Cure Set (Cure Potency 50% Cap)
 	sets.Midcast.Cure = {
 		main="Bunzi's Rod",
 		sub="Sors Shield",
-		head="Vanya Hood",
-		body="Vanya Robe",
-		hands="Telchine Gloves",
+		head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+		body={ name="Vanya Robe", augments={'HP+50','MP+50','"Refresh"+2',}},
+		hands={ name="Telchine Gloves", augments={'Enh. Mag. eff. dur. +7',}},
 		legs="Geomancy Pants",
-		feet="Vanya Clogs",
-		neck="Voltsurge Torque",
+		feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+		neck={ name="Bagua Charm +1", augments={'Path: A',}},
 		left_ear="Mendi. Earring",
-		right_ear="Roundel Earring",
+		right_ear="Nourish. Earring +1",
 		left_ring="Stikini Ring +1",
 		right_ring="Lebeche Ring",
-		back="Tempered Cape +1",
-		waist="Austerity Belt",
+		back="Solemnity Cape",
+		waist="Gishdubar Sash",
 	}
 
 	-- CuragaSet
-	sets.Midcast.Curaga = set_combine( sets.Midcast.Cure, {})
+	sets.Midcast.Curaga = set_combine(sets.Midcast.Cure, {})
 
-	-- Enhancing Skill
+	-- Enhancing Skill & Duration
 	sets.Midcast.Enhancing = {
-		main="Solstice",
-		sub="Culminus",
-		range="Dunna",
-		body="Telchine Chas.",
-		hands="Telchine Gloves",
-		legs="Telchine Braconi",
+		main={ name="Grioavolr", augments={'Enh. Mag. eff. dur. +7','MP+72','Mag. Acc.+14',}},
+		sub="Clerisy Strap",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+		head="Azimuth Hood +2",
+		body={ name="Telchine Chas.", augments={'Pet: "Regen"+3','Enh. Mag. eff. dur. +8',}},
+		hands={ name="Telchine Gloves", augments={'Enh. Mag. eff. dur. +7',}},
+		legs={ name="Telchine Braconi", augments={'Pet: "Regen"+2','Enh. Mag. eff. dur. +7',}},
+		feet="Azimuth Gaiters +2",
 		neck="Loricate Torque +1",
 		waist="Embla Sash",
 		left_ear="Etiolation Earring",
+		right_ear={ name="Azimuth Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+6',}},
+		left_ring="Stikini Ring +1",
 		right_ring="Shneddick Ring",
 	}
 
@@ -264,21 +274,21 @@ function get_sets()
 
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {
-		main="Solstice",
+		main="Bunzi's Rod",
 		sub="Culminus",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head="Azimuth Hood +2",
-		body="Bagua Tunic",
-		hands="Geomancy Mitaines",
-		legs="Bagua Pants +3",
-		feet="Azimuth Gaiters +1",
-		neck="Deceiver's Torque",
-		waist="Austerity Belt",
-		left_ear="Mendi. Earring",
-		right_ear="Gifted Earring",
+		body="Agwu's Robe",
+		hands="Agwu's Gages",
+		legs="Agwu's Slops",
+		feet="Azimuth Gaiters +2",
+		neck={ name="Bagua Charm +1", augments={'Path: A',}},
+		waist="Acuity Belt +1",
+		left_ear="Digni. Earring",
+		right_ear={ name="Azimuth Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+6',}},
 		left_ring="Stikini Ring +1",
-		right_ring="Sangoma Ring",
-		back="Lifestream Cape",
+		right_ring="Metamorph Ring",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Magic Damage +10','"Mag.Atk.Bns."+10',}},
 	}
 
 	-- Free Nuke
@@ -292,41 +302,43 @@ function get_sets()
 		legs="Agwu's Slops",
 		feet="Agwu's Pigaches",
 		neck="Sanctity Necklace",
-		waist="Eschan Stone",
+		waist="Acuity Belt +1",
 		left_ear="Friomisi Earring",
-		right_ear="Azimuth Earring",
+		right_ear={ name="Azimuth Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+6',}},
 		left_ring="Stikini Ring +1",
-		right_ring="Acumen Ring",
+		right_ring="Metamorph Ring",
 		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Magic Damage +10','"Mag.Atk.Bns."+10',}},
 	}
 
 	-- Used for Burst Mode
-	sets.Midcast.Burst = set_combine( sets.Midcast.Nuke, {neck="Mizu. Kunikazari",left_ring="Locus Ring", right_ring="Jhakri Ring" })
+	sets.Midcast.Burst = set_combine(sets.Midcast.Nuke, {
+		neck="Mizu. Kubikazari",
+		left_ring="Beithir Ring",
+		right_ring="Metamorph Ring",
+	})
 
 	-- Cursna Set
-	sets.Midcast.Cursna = set_combine( sets.Midcast.Cure, {
-		left_ring="Menelaus's Ring",
-		right_ring="Haoma's Ring",
-	})
+	sets.Midcast.Cursna = set_combine(sets.Midcast.Cure, {})
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
-		waist="Siegel Sash",
+		waist="Embla Sash",
 	})
 
 	-- Aquaveil Set
 	sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, {
-		head={ name="Amalric Coif +1", augments={'MP+80','Mag. Acc.+20','"Mag.Atk.Bns."+20',}},
-		hands="Regal Cuffs",
+		head="Azimuth Hood +2",
+		hands="Agwu's Gages",
+		waist="Embla Sash",
 	})
 
 	-- Stun Set
-	sets.Midcast["Stun"] = set_combine( sets.Midcast.Nuke,{})
+	sets.Midcast["Stun"] = set_combine(sets.Midcast.Nuke,{})
 
-	sets.Midcast["Diaga"] = set_combine (sets.Midcast.Enfeebling, sets.TreasureHunter)
+	sets.Midcast["Diaga"] = set_combine(sets.Midcast.Enfeebling, sets.TreasureHunter)
 
-	sets.Midcast["Dispelga"] = set_combine (sets.Midcast.Enfeebling, sets.TreasureHunter,{
-		main="Daybreak"
+	sets.Midcast["Dispelga"] = set_combine(sets.Midcast.Enfeebling, sets.TreasureHunter, {
+		main="Bunzi's Rod"
 	})
 
 	sets.Midcast.Refresh = {}
@@ -339,68 +351,71 @@ function get_sets()
 
 	sets.Geomancy = {}
 
-	-- Indi Duration
+	-- Indi Duration & Skill
 	sets.Geomancy.Indi = {
-		main="Solstice",
+		main="Idris",
 		sub="Culminus",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head="Azimuth Hood +2",
-		body="Bagua Tunic",
-		hands="Geomancy Mitaines",
-		legs="Bagua Pants +3",
+		body={ name="Bagua Tunic", augments={'Enhances "Bolster" effect',}},
+		hands="Geo. Mitaines +1",
+		legs={ name="Bagua Pants +3", augments={'Enhances "Mending Halation" effect',}},
 		feet="Azimuth Gaiters +2",
-		neck="Deceiver's Torque",
-		waist="Austerity Belt",
+		neck={ name="Bagua Charm +1", augments={'Path: A',}},
+		waist="Embla Sash",
 		left_ear="Mendi. Earring",
-		right_ear="Gifted Earring",
+		right_ear={ name="Azimuth Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+6',}},
 		left_ring="Stikini Ring +1",
-		right_ring="Sangoma Ring",
-		back="Lifestream Cape",
+		right_ring="Metamorph Ring",
+		back={ name="Lifestream Cape", augments={'Geomancy Skill +5','Indi. eff. dur. +19','Pet: Damage taken -5%','Damage taken-3%',}},
 	}
 
 	sets.Geomancy.Indi.Entrust = set_combine(sets.Geomancy.Indi, {})
 
-	-- Geo Potency
+	-- Geo Potency & Skill
 	sets.Geomancy.Geo = {
-		main="Solstice",
+		main="Idris",
 		sub="Culminus",
-		range="Dunna",
+		range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
 		head="Azimuth Hood +2",
-		body="Bagua Tunic",
-		hands="Geomancy Mitaines",
-		legs="Bagua Pants +3",
-		feet="Azimuth Gaiters +1",
-		neck="Deceiver's Torque",
-		waist="Austerity Belt",
+		body={ name="Bagua Tunic", augments={'Enhances "Bolster" effect',}},
+		hands={ name="Bagua Mitaines +1", augments={'Enhances "Curative Recantation" effect',}},
+		legs={ name="Bagua Pants +3", augments={'Enhances "Mending Halation" effect',}},
+		feet="Azimuth Gaiters +2",
+		neck={ name="Bagua Charm +1", augments={'Path: A',}},
+		waist="Embla Sash",
 		left_ear="Mendi. Earring",
-		right_ear="Gifted Earring",
+		right_ear={ name="Azimuth Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+6',}},
 		left_ring="Stikini Ring +1",
-		right_ring="Sangoma Ring",
-		back="Lifestream Cape",
+		right_ring="Metamorph Ring",
+		back={ name="Lifestream Cape", augments={'Geomancy Skill +5','Indi. eff. dur. +19','Pet: Damage taken -5%','Damage taken-3%',}},
 	}
 
 	sets.Pet_Midcast = {}
 
 	-- Will be used to keep max HP of Luopan when casting spells but switches when below 70% to the Idle.Pet set.
+	-- Disabled 2026-10-09: Luopan HP only comes from Bagua Galero +2 or higher; this NQ one has none,
+	-- and it was holding Bagua on over Azimuth Hood +2 while the luopan stayed above 68%.
+	-- Put the head back here once it is upgraded to +2/+3.
 	sets.Luopan = {
-		head="Bagua Galero",
+		-- head={ name="Bagua Galero", augments={'Enhances "Primeval Zeal" effect',}},
 	}
 
 	-- Luopan Idle Modes
 	sets.luopan = {}
 	sets.luopan.Tank = sets.Idle.Pet
 	sets.luopan.Regen = set_combine(sets.luopan.Tank, {
-		body="Telchine Chas.",
-		hands="Telchine Gloves",
-		legs="Telchine Braconi",
-		feet="Telchine Pigaches"
+		body={ name="Telchine Chas.", augments={'Pet: "Regen"+3','Enh. Mag. eff. dur. +8',}},
+		hands="Geo. Mitaines +1",
+		legs={ name="Telchine Braconi", augments={'Pet: "Regen"+2','Enh. Mag. eff. dur. +7',}},
+		feet="Azimuth Gaiters +2"
 	})
 	sets.luopan.Damage = set_combine(sets.luopan.Tank, {
-		main="Solstice",
+		main="Idris",
 		sub="Culminus",
-		head="Mallquis Chapeau",
-		body="Bagua Tunic",
-		hands="Bagua Mitaines +1"
+		head="Azimuth Hood +2",
+		body={ name="Bagua Tunic", augments={'Enhances "Bolster" effect',}},
+		hands={ name="Bagua Mitaines +1", augments={'Enhances "Curative Recantation" effect',}}
 	})
 
 	-- Job Abilities
@@ -408,27 +423,28 @@ function get_sets()
 	sets.JA["Collimated Fervor"] = {}
 	sets.JA["Convert"] = {}
 	sets.JA["Bolster"] = {
-		body="Bagua Tunic", 
+		body={ name="Bagua Tunic", augments={'Enhances "Bolster" effect',}}, 
 	}
 	sets.JA["Full Circle"] = {
-		head="Bagua Galero",
+		head={ name="Bagua Galero", augments={'Enhances "Primeval Zeal" effect',}},
 	}
 	sets.JA["Lasting Emanation"] = {}
 	sets.JA["Ecliptic Attrition"] = {} 
 	sets.JA["Life Cycle"] = {
 		body="Geomancy Tunic",
+		back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','Pet: "Regen"+10','Pet: Damage taken -5%',}},
 	}
 	sets.JA["Blaze of Glory"] = {}
 	sets.JA["Dematerialzie"] = {}
 	sets.JA["Theurgic Focus"] = {}
 	sets.JA["Concentric Pulse"] = {
-		head="Bagua Galero",
+		head={ name="Bagua Galero", augments={'Enhances "Primeval Zeal" effect',}},
 	}
 	sets.JA["Mending Halation"] = {
-		legs="Bagua Pants +3",
+		legs={ name="Bagua Pants +3", augments={'Enhances "Mending Halation" effect',}},
 	}
 	sets.JA["Radial Arcana"] = {
-		feet="Bagua Sandals +1",
+		feet="Bagua Sandals +3",
 	}
 	sets.JA["Widened Compass"] = {}
 	sets.JA["Entrust"] = {}
@@ -440,12 +456,13 @@ function get_sets()
 		hands="Nyame Gauntlets",
 		legs="Nyame Flanchard",
 		feet="Nyame Sollerets",
-		neck="Combatant's Torque",
+		neck="Sanctity Necklace",
 		waist="Grunfeld Rope",
-		left_ear="Brutal Earring",
-		right_ear="Telos Earring",
-		left_ring="Petrov Ring",
-		right_ring="Chirich Ring +1",
+		left_ear="Thrud Earring",
+		right_ear="Ishvara Earring",
+		left_ring="Epaminondas's Ring",
+		right_ring="Metamorph Ring",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Magic Damage +10','"Mag.Atk.Bns."+10',}},
 	}
 
 	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
@@ -542,7 +559,14 @@ function self_command_custom(command)
 		end
 		windower.add_to_chat(200, 'Luopan Mode: '..luopan_mode)
 		if pet.isvalid and pet.name == 'Luopan' then
-			equip(sets.luopan[luopan_mode])
+			local lset = sets.luopan[luopan_mode]
+			if state.WeaponMode.value ~= 'Unlocked' then
+				lset = set_combine(lset, {})
+				lset.main = nil
+				lset.sub = nil
+				lset.range = nil
+			end
+			equip(lset)
 		end
 	end
 end
@@ -551,17 +575,7 @@ function user_file_unload()
 
 end
 
-function check_buff_JA()
-	local buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
-function check_buff_SP()
-	local buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 function Luopan() --  This maintains the extra 600hp during midcast of spells when Luopan is deployed
 	local equipSet = {}
@@ -574,6 +588,11 @@ function Luopan() --  This maintains the extra 600hp during midcast of spells wh
 		if head_item and head_item:contains("Bagua") then relic_equiped = true end
 		if relic_equiped and pet.hpp > 68 then
 			equipSet = set_combine(equipSet, sets.Luopan)
+		end
+		if state.WeaponMode.value ~= 'Unlocked' then
+			equipSet.main = nil
+			equipSet.sub = nil
+			equipSet.range = nil
 		end
 	end
 	return equipSet

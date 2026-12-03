@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Tauret",
+    ammo="Impatiens",
+    head="Viti. Chapeau +1",
+    body="Atrophy Tabard +1",
+    hands="Aya. Manopolas +2",
+    legs="Aya. Cosciales +2",
+    feet="Aya. Gambieras +2",
+    neck="Null Loop",
+    waist="Sailfi Belt",
+    left_ear="Eabani Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Warden's Ring",
+    right_ring="Shneddick Ring",
+    back="Bleating Mantle",
+}

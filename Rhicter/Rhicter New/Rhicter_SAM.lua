@@ -144,8 +144,8 @@ function get_sets()
         waist="Ioskeha Belt",
         left_ear="Mache Earring",
         right_ear={ name="Kasuga Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
-        left_ring="Petrov Ring",
-        right_ring="Rajas Ring",
+        left_ring="Chirich Ring",
+        right_ring="Flamma Ring",
         back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}},
 	}
 	--Base TP set to build off

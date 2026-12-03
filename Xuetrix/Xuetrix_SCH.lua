@@ -1,7 +1,8 @@
 -- Xuetrix
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "13"
@@ -31,6 +32,15 @@ jobsetup (LockStylePallet,MacroBook,MacroSet)
 state.WeaponMode:options('Musa','Mpaca','Unlocked','Locked')
 state.WeaponMode:set('Unlocked')
 
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
+
 send_command('bind ^` gs c cycle ElementalMode')
 send_command('bind !` gs c scholar power')
 send_command('bind @` gs c cycle MagicBurstMode')
@@ -55,7 +65,7 @@ function get_sets()
 	sets.Weapons = {}
 
 	sets.Weapons['Musa'] ={
-		main={ name="Musa", augments={'Path: C',}},
+		main="Mpaca's Staff",
 		sub="Enki Strap",
 	}
 
@@ -65,17 +75,17 @@ function get_sets()
 	}
 
 	sets.Weapons['Unlocked'] ={
-		main={ name="Musa", augments={'Path: C',}},
+		main="Mpaca's Staff",
 		sub="Enki Strap",
 	}
 	
 	sets.Weapons.Shield ={
 		main="Daybreak",
-		sub="Genmei Shield",
+		sub="Sors Shield",
 	}
 
 	sets.Weapons.Sleep ={
-		main="Opashoro",
+		main="Kaja Rod",
 	}
 
 	-- Standard idle set
@@ -83,11 +93,11 @@ function get_sets()
     main="Mpaca's Staff",
     sub="Enki Strap",
     ammo="Staunch Tathlum",
-    head="Acad. Mortar. +3",
+    head="Arbatel Bonnet +2",
     body="Arbatel Gown +3",
-    hands="Chironic Gloves",
+    hands="Arbatel Bracers +2",
     legs="Assiduity Pants",
-    feet="Acad. Loafers +2",
+    feet="Arbatel Loafers +2",
     neck="Loricate Torque +1",
     waist="Embla Sash",
     left_ear="Alabaster Earring",
@@ -99,50 +109,50 @@ function get_sets()
 	-- 'TP','PDL','ACC','DT','PDT','MEVA'
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
-	sets.Idle.DT = {main="Terra's Staff", sub="Oneiros Grip",ammo="Staunch Tathlum",
-        head="Gende. Caubeen +1",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
-        body="Vrikodara Jupon",hands="Gende. Gages +1",left_ring="Defending Ring",right_ring="Dark Ring",
-        back="Umbra Cape",waist="Flax Sash",legs="Hagondes Pants +1",feet=gear.chironic_refresh_feet}
+	sets.Idle.DT = {main="Mpaca's Staff", sub="Enki Strap",ammo="Staunch Tathlum",
+        head="Arbatel Bonnet +2",neck="Loricate Torque +1",left_ear="Alabaster Earring",right_ear="Mendi. Earring",
+        body="Arbatel Gown +3",hands="Arbatel Bracers +2",left_ring="Shneddick Ring",right_ring="Murky Ring",
+        back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},waist="Embla Sash",legs="Assiduity Pants",feet="Arbatel Loafers +2"}
 	sets.Idle.PDT = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle.MEVA = set_combine(sets.Idle, {
-		neck="Warder's Charm +1",
-		waist="Carrier's Sash",
+		neck="Loricate Torque +1",
+		waist="Slipor Sash",
 	})
 
 	-- Set is only applied when sublimation is charging
-	sets.Idle.Sublimation = set_combine(sets.Idle, {
+	sets.Idle.Sublimation = {
 		head="Acad. Mortar. +3", -- +4 Submlimation when active
 		right_ring="Defending Ring",
 	    waist="Embla Sash", -- +3 Submlimation when active
-	})
+	}
 
 	-- Set to swap into when player is moving
 	sets.Movement = {
-		feet="Herald's Gaiters"
+		-- feet="Herald's Gaiters" (not owned)
 	}
 
 	-- Set to be used if you get 
 	sets.Cursna_Received = {
 	    neck="Nicander's Necklace",
-	    left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
-		waist="Gishdubar Sash",
+	    left_ring="Menelaus's Ring",
+		right_ring="Murky Ring",
+		waist="Slipor Sash",
 	}
 
 	-- Sets are used for when player is engaged
-	sets.OffenseMode = {main="Bolelabunga",sub="Genmei Shield",ammo="Homiliary",
-        head="Befouled Crown",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
-        body="Jhakri Robe +2",hands=gear.merlinic_refresh_hands,left_ring="Defending Ring",right_ring="Sheltered Ring",
-        back="Umbra Cape",waist="Flax Sash",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
+	sets.OffenseMode = {main="Bolelabunga",sub="Sors Shield",ammo="Staunch Tathlum",
+        head="Arbatel Bonnet +2",neck="Loricate Torque +1",left_ear="Alabaster Earring",right_ear="Mendi. Earring",
+        body="Arbatel Gown +3",hands="Arbatel Bracers +2",left_ring="Defending Ring",right_ring="Murky Ring",
+        back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},waist="Embla Sash",legs="Assiduity Pants",feet="Arbatel Loafers +2"}
 
 	sets.OffenseMode.TP = set_combine(sets.OffenseMode, { })
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, { })
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, { })
-	sets.OffenseMode.PDT = {main="Terra's Staff", sub="Oneiros Grip",ammo="Staunch Tathlum",
-        head="Gende. Caubeen +1",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
-        body="Vrikodara Jupon",hands="Gende. Gages +1",left_ring="Defending Ring",right_ring="Dark Ring",
-        back="Umbra Cape",waist="Flax Sash",legs="Hagondes Pants +1",feet=gear.chironic_refresh_feet}
+	sets.OffenseMode.PDT = {main="Mpaca's Staff", sub="Enki Strap",ammo="Staunch Tathlum",
+        head="Arbatel Bonnet +2",neck="Loricate Torque +1",left_ear="Alabaster Earring",right_ear="Mendi. Earring",
+        body="Arbatel Gown +3",hands="Arbatel Bracers +2",left_ring="Defending Ring",right_ring="Murky Ring",
+        back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},waist="Embla Sash",legs="Assiduity Pants",feet="Arbatel Loafers +2"}
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, { })
 
 	-- Set to use when Dual Wielding
@@ -166,8 +176,8 @@ function get_sets()
     right_ear="Mendi. Earring",
     left_ring="Kishar Ring",
     right_ring="Prolix Ring",
-    back="Aurist's Cape +1",
-} and 25% Grimoire all in one
+    back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},
+} -- and 25% Grimoire all in one
 
 	sets.Precast.Enhancing = set_combine(sets.Precast.FastCast, {})
 
@@ -198,7 +208,7 @@ function get_sets()
 	sets.JA["Addendum: White"] = {}
 
 	sets.JA["Sublimation"] = {}
-	sets.JA["Tabula Rasa"] = {legs={ name="Peda. Pants +3", augments={'Enhances "Tabula Rasa" effect',}}}
+	sets.JA["Tabula Rasa"] = {legs="Acad. Pants +2"}
 	sets.JA["Modus Veritas"] = {}
 	sets.JA["Libra"] = {}
 	sets.JA["Caper Emissarius"] = {}
@@ -210,10 +220,10 @@ function get_sets()
 	-- ===================================================================================================================
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
-	sets.Midcast = {main=gear.grioavolr_fc_staff,sub="Clerisy Strap +1",ammo="Hasty Pinion +1",
-		head="Amalric Coif +1",neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquacious Earring",
-		body="Zendik Robe",hands="Gende. Gages +1",left_ring="Kishar Ring",right_ring="Prolix Ring",
-		back="Swith Cape +1",waist="Witful Belt",legs="Psycloth Lappas",feet="Regal Pumps +1"}
+	sets.Midcast = {main="Mpaca's Staff",sub="Mensch Strap",ammo="Incantor Stone",
+		head="Merlinic Hood",neck="Loricate Torque +1",left_ear="Loquac. Earring",right_ear="Mendi. Earring",
+		body="Jhakri Robe +2",hands="Chironic Gloves",left_ring="Kishar Ring",right_ring="Prolix Ring",
+		back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},waist="Witful Belt",legs="Vanya Slops",feet="Regal Pumps +1"}
 	-- Cure Set
 	sets.Midcast.Cure = {
     main="Daybreak",
@@ -224,123 +234,123 @@ function get_sets()
     hands={ name="Telchine Gloves", augments={'Mag. Acc.+15 "Mag.Atk.Bns."+15','"Cure" spellcasting time -4%','"Regen" potency+3',}},
     legs="Acad. Pants +2",
     feet={ name="Kaykaus Boots +1", augments={'MP+80','"Cure" spellcasting time -7%','Enmity-6',}},
-    neck="Mizu. Kubikazari",
+    neck={ name="Clr. Torque +1", augments={'Path: A',}},
     waist="Shinjutsu-no-Obi +1",
-    left_ear="Calamitous Earring",
+    left_ear="Nourish. Earring +1",
     right_ear="Mendi. Earring",
     left_ring="Gurebu's Ring",
     right_ring="Naji's Loop",
-    back="Aurist's Cape +1",
+    back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},
 }
 	-- Cursna Gear
 	sets.Midcast.Cursna = set_combine(sets.Midcast.Cure, {
-		body={ name="Peda. Gown +3", augments={'Enhances "Enlightenment" effect',}},
-		legs="Acad. Pants +3",
-		feet="Gende. Galosh. +1",
-		neck="Debilis Medallion",
+		body="Acad. Gown +3",
+		legs="Acad. Pants +2",
+		feet="Kaykaus Boots +1",
+		neck="Nicander's Necklace",
 	    left_ring="Menelaus's Ring",
-		right_ring="Haoma's Ring",
+		right_ring="Levia. Ring +1",
 	})
 
 	-- Enhancing Skill
 	sets.Midcast.Enhancing = {
-		main={ name="Musa", augments={'Path: C',}},
+		main="Mpaca's Staff",
 		sub="Enki Strap",
-		ammo="Psilomene",
-		head={ name="Telchine Cap", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
-		body={ name="Peda. Gown +3", augments={'Enhances "Enlightenment" effect',}},
-		hands={ name="Telchine Gloves", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
-		legs={ name="Telchine Braconi", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
-		feet={ name="Telchine Pigaches", augments={'Evasion+19','"Regen"+2','Enh. Mag. eff. dur. +10',}},
-		neck="Incanter's Torque",
+		ammo="Pemphredo Tathlum",
+		head={ name="Telchine Cap", augments={'Mag. Acc.+9 "Mag.Atk.Bns."+9','"Cure" spellcasting time -6%','Enh. Mag. eff. dur. +5',}},
+		body="Acad. Gown +3",
+		hands={ name="Telchine Gloves", augments={'Mag. Acc.+15 "Mag.Atk.Bns."+15','"Cure" spellcasting time -4%','"Regen" potency+3',}},
+		legs="Vanya Slops",
+		feet="Merlinic Crackows",
+		neck="Melic Torque",
 		waist="Embla Sash",
-		left_ear="Mimir Earring",
-		right_ear={ name="Etiolation Earring", priority=1},
-		left_ring={name="Stikini Ring +1", bag="wardrobe1"},
-		right_ring={name="Stikini Ring +1", bag="wardrobe3"},
-		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}},
+		left_ear="Hermetic Earring",
+		right_ear="Alabaster Earring",
+		left_ring="Gurebu's Ring",
+		right_ring="Sangoma Ring",
+		back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},
 	}
 
 	-- Spells that require SKILL
-	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.Enhancing.Skill = {}
 
-	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.Enhancing.Others = {}
 
 	--Used for elemental Bar Magic Spells
-	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing, {})
+	sets.Midcast.Enhancing.Elemental = {}
 
 	sets.Midcast.Phalanx = set_combine(sets.Midcast.Enhancing, {})
 
 	sets.Midcast.Regen = set_combine(sets.Midcast.Enhancing, {
-		body={ name="Telchine Chas.", augments={'"Regen"+2','Enh. Mag. eff. dur. +10',}},
-		back={ name="Bookworm's Cape", augments={'INT+1','MND+2','Helix eff. dur. +10','"Regen" potency+10',}},
-		head="Arbatel Bonnet +3",
+		body="Acad. Gown +3",
+		back="Lugh's Cape",
+		head="Arbatel Bonnet +2",
 	})
 
 	sets.Midcast.Refresh = set_combine(sets.Midcast.Enhancing, { })
 
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {
-		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+		ammo="Pemphredo Tathlum",
 		head="Acad. Mortar. +3",
 		body="Acad. Gown +3",
-		hands="Acad. Bracers +3",
-		legs="Arbatel Pants +3",
-		feet="Acad. Loafers +3",
-		neck={ name="Argute Stole +2", augments={'Path: A',}},
-		waist={ name="Obstin. Sash", augments={'Path: A',}},
-		left_ear="Regal Earring",
-		right_ear="Crep. Earring",
-		left_ring="Stikini Ring +1",
-		right_ring="Stikini Ring +1",
-		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+		hands="Acad. Bracers +2",
+		legs="Arbatel Pants +2",
+		feet="Acad. Loafers +2",
+		neck="Mizu. Kubikazari",
+		waist="Demonry Sash",
+		left_ear="Hermetic Earring",
+		right_ear="Calamitous Earring",
+		left_ring="Sangoma Ring",
+		right_ring="Levia. Ring +1",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Magic dmg. taken-10%',}},
 	}
 
-	sets.Midcast.Enfeebling.MACC = set_combine(sets.Midcast.Enfeebling, {})
-	sets.Midcast.Enfeebling.Potency = set_combine(sets.Midcast.Enfeebling, {})
+	sets.Midcast.Enfeebling.MACC = {}
+	sets.Midcast.Enfeebling.Potency = {}
 	sets.Midcast.Dark = set_combine(sets.Midcast.Enfeebling, {})
 	sets.Midcast.Dark.MACC = set_combine(sets.Midcast.Enfeebling.MACC, {})
 	sets.Midcast.Dark.Absorb = set_combine(sets.Midcast.Enfeebling, {})
 
 	sets.Midcast["Dispelga"] = set_combine(sets.Midcast.Enfeebling, {
 		main="Daybreak",
-		sub="Ammurapi Shield",
+		sub="Sors Shield",
 	})
 
 	 -- Used for Vagary (6k+ nuke no kill)
 	sets.Midcast.Vagary = {
-	    main="Chatoyant Staff",
-		ammo="Hasty Pinion +1",
-		head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
-		body="Zendik Robe",
-		hands="Gende. Gages +1",
-		legs="Pinga Pants +1",
-		feet={ name="Merlinic Crackows", augments={'"Mag.Atk.Bns."+29','"Fast Cast"+6','DEX+7','Mag. Acc.+14',}},
-		neck={ name="Unmoving Collar +1", augments={'Path: A',}},
+	    main="Mpaca's Staff",
+		ammo="Incantor Stone",
+		head="Merlinic Hood",
+		body="Jhakri Robe +2",
+		hands="Chironic Gloves",
+		legs="Chironic Hose",
+		feet="Merlinic Crackows",
+		neck="Loricate Torque +1",
 		waist="Embla Sash",
-		left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
-		right_ear="Etiolation Earring",
-		left_ring="Weather. Ring",
+		left_ear="Hermetic Earring",
+		right_ear="Alabaster Earring",
+		left_ring="Sangoma Ring",
 		right_ring="Kishar Ring",
-		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}},
+		back={ name="Alaunus's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','"Fast Cast"+10','Magic dmg. taken-10%',}},
 	}
 
 	sets.Midcast.Nuke = {
 		main={ name="Bunzi's Rod", augments={'Path: A',}},
-		sub="Ammurapi Shield",
-		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
-		head={ name="Peda. M.Board +3", augments={'Enh. "Altruism" and "Focalization"',}},
+		sub="Sors Shield",
+		ammo="Pemphredo Tathlum",
+		head="Bunzi's Hat",
 		body="Arbatel Gown +3",
-		hands={ name="Agwu's Gages", augments={'Path: A',}},
-		legs={ name="Agwu's Slops", augments={'Path: A',}},
-		feet="Arbatel Loafers +3",
-		neck={ name="Argute Stole +2", augments={'Path: A',}},
-		waist={ name="Acuity Belt +1", augments={'Path: A',}},
-		left_ear="Regal Earring",
-		right_ear="Malignance Earring",
-		left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
-		right_ring="Freke Ring",
-		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+		hands="Bunzi's Gloves",
+		legs="Bunzi's Pants",
+		feet="Bunzi's Sabots",
+		neck="Mizu. Kubikazari",
+		waist="Searing Sash",
+		left_ear="Hermetic Earring",
+		right_ear="Calamitous Earring",
+		left_ring="Sangoma Ring",
+		right_ring="Mephitas's Ring +1",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Magic dmg. taken-10%',}},
 	}
 
 	sets.Midcast.Nuke.Earth = set_combine(sets.Midcast.Nuke, { neck="Quanpur Necklace", })
@@ -348,87 +358,87 @@ function get_sets()
 	sets.Midcast.Burst = set_combine(sets.Midcast.Nuke, {})
 
 	sets.Helix = set_combine(sets.Midcast.Nuke, {
-		ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
-		head={ name="Agwu's Cap", augments={'Path: A',}},
-		body={ name="Agwu's Robe", augments={'Path: A',}},
-		hands={ name="Agwu's Gages", augments={'Path: A',}},
-		legs={ name="Agwu's Slops", augments={'Path: A',}},
-		feet="Arbatel Loafers +3",
-		neck={ name="Argute Stole +2", augments={'Path: A',}},
-		waist={ name="Acuity Belt +1", augments={'Path: A',}},
-		left_ear="Regal Earring",
-		right_ear="Malignance Earring",
-		left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
-		right_ring="Freke Ring",
-		back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+		ammo="Pemphredo Tathlum",
+		head="Bunzi's Hat",
+		body="Arbatel Gown +3",
+		hands="Bunzi's Gloves",
+		legs="Bunzi's Pants",
+		feet="Bunzi's Sabots",
+		neck="Mizu. Kubikazari",
+		waist="Searing Sash",
+		left_ear="Hermetic Earring",
+		right_ear="Calamitous Earring",
+		left_ring="Sangoma Ring",
+		right_ring="Mephitas's Ring +1",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Magic dmg. taken-10%',}},
 	})
 
 	sets.Helix.Dark = set_combine(sets.Helix, {
-        head="Pixie Hairpin +1",
-        left_ring="Archon Ring",
+        head="Bunzi's Hat",
+        left_ring="Evanescence Ring",
     })
 
     sets.Helix.Light = set_combine(sets.Helix, {
         main="Daybreak",
-        left_ring="Weather. Ring"
+        left_ring="Sangoma Ring"
     })
 
 	-- Specific gear for spells
 	sets.Midcast["Stoneskin"] = set_combine(sets.Midcast.Enhancing, {
-		ammo="Hasty Pinion +1",
-		head="Arbatel Bonnet +3",
+		ammo="Incantor Stone",
+		head="Arbatel Bonnet +2",
 		body="Arbatel Gown +3",
-		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-		legs="Arbatel Pants +3",
-		feet={ name="Nyame Sollerets", augments={'Path: B',}},
-		waist="Siegel Sash",
+		hands="Chironic Gloves",
+		legs="Arbatel Pants +2",
+		feet="Merlinic Crackows",
+		waist="Embla Sash",
 		left_ring="Defending Ring",
-		right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
-		neck="Nodens Gorget",
-		left_ear="Earthcry Earring",
+		right_ring="Gurebu's Ring",
+		neck="Loricate Torque +1",
+		left_ear="Alabaster Earring",
 	})
 
 	sets.Midcast["Aquaveil"] = set_combine(sets.Midcast.Enhancing, {
-		head="Amalric Coif +1"
+		head="Merlinic Hood"
 	})
 
 	sets.Midcast["Klimaform"] = set_combine(sets.Midcast.Enhancing, {})
 
 	sets.Midcast["Impact"] = set_combine(sets.Midcast.Enfeebling, {
-		body="Crepuscular Cloak",	
+		body="Acad. Gown +3",	
 	})
 
 	sets.Midcast["Embrava"] = set_combine(sets.Midcast.Enhancing, {})
 
 	sets.Midcast["Stun"] = set_combine(sets.Midcast.Enfeebling.MACC, {})
 
-	sets.Perpetuance = { hands="Arbatel Bracers +3", }
-	sets.Immanence = { hands="Arbatel Bracers +3", }
-	sets.Ebullience = { head="Arbatel Bonnet +3", }
-	sets.Rapture = { head="Arbatel Bonnet +3", }
-	sets.Penury = { legs="Arbatel Pants +3", } -- not swapped due to duration
-	sets.Parsimony = { legs="Arbatel Pants +3", }
-	sets.Klimaform = { feet="Arbatel Loafers +3", }
-	sets.Storms = { feet="Pedagogy Loafers +3", }
+	sets.Perpetuance = { hands="Arbatel Bracers +2", }
+	sets.Immanence = { hands="Arbatel Bracers +2", }
+	sets.Ebullience = { head="Arbatel Bonnet +2", }
+	sets.Rapture = { head="Arbatel Bonnet +2", }
+	sets.Penury = { legs="Arbatel Pants +2", } -- not swapped due to duration
+	sets.Parsimony = { legs="Arbatel Pants +2", }
+	sets.Klimaform = { feet="Arbatel Loafers +2", }
+	sets.Storms = { feet="Acad. Loafers +2", }
 
 	sets.WS = {
 		ammo="Oshasha's Treatise",
-		head={ name="Nyame Helm", augments={'Path: B',}},
-		body={ name="Nyame Mail", augments={'Path: B',}},
-		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-		legs={ name="Nyame Flanchard", augments={'Path: B',}},
-		feet={ name="Nyame Sollerets", augments={'Path: B',}},
-		neck="Sanctity Necklace",
+		head="Welkin Crown",
+		body="Arbatel Gown +3",
+		hands="Chironic Gloves",
+		legs="Chironic Hose",
+		feet="Merlinic Crackows",
+		neck="Sibyl Scarf",
 		waist="Eschan Stone",
-		left_ear="Crep. Earring",
-		right_ear="Telos Earring",
-		left_ring="Cornelia's Ring",
-		right_ring="Epaminondas's Ring",
-		back={ name="Lugh's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10','Damage taken-5%',}},
+		left_ear="Calamitous Earring",
+		right_ear="Hermetic Earring",
+		left_ring="Sangoma Ring",
+		right_ring="Mephitas's Ring +1",
+		back={ name="Nantosuelta's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Magic dmg. taken-10%',}},
 	}
 
 	-- Set used to tag treasure hunger
-	sets.TreasureHunter = set_combine(sets.TreasureHunter, {feet=gear.chironic_treasure_feet})
+	sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -553,17 +563,7 @@ function user_file_unload()
 
 end
 
---Function used to automate Job Ability use - Checked first
-function check_buff_JA()
-	local buff = 'None'
-	return buff
-end
 
---Function used to automate Spell use
-function check_buff_SP()
-	local buff = 'None'
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	local equipSet = {}

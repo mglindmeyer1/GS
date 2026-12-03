@@ -3,7 +3,8 @@
 --Luthien
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -18,11 +19,20 @@ Food = "Tropical Crepe"
 state.WeaponMode:options('Mordant Rime','Aeolian Edge','Shining Strike','Shining Blade','Savage Blade','Evisceration','Rudra\'s Storm','Staff')
 state.WeaponMode:set('Mordant Rime')
 
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
+
 --Default to DT Mode
 state.OffenseMode:set('TP')
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA','CRIT') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA','CRIT') -- ACC effects WS and TP modes
 
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -120,16 +130,15 @@ function get_sets()
 	sets.Idle = {main="Mpaca's Staff",sub="Umbra Strap",ammo="Staunch Tathlum +1",
 		head=empty,neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
 		body="Respite Cloak",hands=gear.chironic_refresh_hands,left_ring="Stikini Ring +1",right_ring="Stikini Ring +1",
-		back="Umbra Cape",waist="Flume Belt +1",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet} MDT 56%
+		back="Umbra Cape",waist="Flume Belt +1",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet} -- MDT 56%
 
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	-- These are used based off your OffenseMode
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {})
 	sets.Idle.CRIT = set_combine(sets.Idle, {})
 
@@ -182,10 +191,6 @@ function get_sets()
 		head="Aya. Zucchetto +2",neck="Combatant's Torque",left_ear="Digni. Earring",right_ear="Telos Earring",
 		body="Ayanmo Corazza +2",hands="Aya. Manopolas +2",left_ring="Ramuh Ring +1",right_ring="Ilabrat Ring",
 		back=gear.melee_jse_back,waist="Olseni Belt",legs="Aya. Cosciales +2",feet="Aya. Gambieras +2"}
-	--This set is used when OffenseMode is PDL and Enaged
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode.TP, {
-		left_ring="Sroda Ring",
-	})
 
 	--This set is used when OffenseMode is PDL and Enaged
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT, {
@@ -233,7 +238,7 @@ function get_sets()
 	sets.Midcast.Cure = {main="Serenity",sub="Curatio Grip",ammo="Pemphredo Tathlum",
         head="Gende. Caubeen +1",neck="Incanter's Torque",left_ear="Gifted Earring",right_ear="Mendi. Earring",
         body="Kaykaus Bliaut",hands="Kaykaus Cuffs",left_ring="Janniston Ring",right_ring="Menelaus's Ring",
-        back="Tempered Cape +1",waist="Luminary Sash",legs="Carmine Cuisses +1",feet="Kaykaus Boots"}
+        back="Tempered Cape +1",waist="Luminary Sash",feet="Kaykaus Boots"}
 
 	sets.Midcast.Regen = {}
 	sets.Midcast.Refresh = {}
@@ -357,9 +362,9 @@ function get_sets()
 		body="Ayanmo Corazza +2",hands="Aya. Manopolas +2",left_ring="Ramuh Ring +1",right_ring="Ilabrat Ring",
 		back=gear.melee_jse_back,waist="Grunfeld Rope",legs="Aya. Cosciales +2",feet="Aya. Gambieras +2"}
 	-- Equipment to augment the Melee WS for Physical Damage Limit (Capped Attack)
-	sets.WS.PDL = set_combine(sets.WS, {
+	sets.WS.HighBuff = {
 		right_ring="Sroda Ring",
-	})
+	}
 
 	--The following sets augment the WS base set
 	sets.WS.WSD = set_combine(sets.WS, {
@@ -381,19 +386,19 @@ function get_sets()
 		body="Ayanmo Corazza +2",hands="Aya. Manopolas +2",left_ring="Ramuh Ring +1",right_ring="Ilabrat Ring",
 		back=gear.melee_jse_back,waist="Olseni Belt",legs="Aya. Cosciales +2",feet="Aya. Gambieras +2"}
 
-	sets.WS.MEVA = set_combine(sets.WS, {
+	sets.WS.MEVA = {
 	    neck="Warder's Charm +1",
 		waist="Carrier's Sash",
-	})
+	}
 
-	sets.WS.CRIT = set_combine(sets.WS, {
+	sets.WS.CRIT = {
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
 		right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
 		left_ring="Hetairoi Ring",
 		right_ring="Ilabrat Ring",
 		back={ name="Intarabus's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
-	})
+	}
 
 	sets.WS.SB = {
 		left_ring={ name="Chirich Ring +1", bag="wardrobe1", priority=1},
@@ -486,17 +491,7 @@ function self_command_custom(command)
 
 end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
-function check_buff_JA()
-	buff = 'None'
-	--local ja_recasts = windower.ffxi.get_ability_recasts()
-	return buff
-end
 
 -- Function is called when the job lua is unloaded
 function user_file_unload()

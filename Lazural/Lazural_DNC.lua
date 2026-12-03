@@ -1,7 +1,8 @@
 -- Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -27,6 +28,15 @@ state.OffenseMode:set('DT')
 
 state.WeaponMode:options('Aeneas','Karambit')
 state.WeaponMode:set('Aeneas')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -197,7 +207,7 @@ function get_sets()
 		head=gear.herculean_fc_head,neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",
 		body="Dread Jupon",hands="Leyline Gloves",left_ring="Lebeche Ring",right_ring="Prolix Ring",
 		legs="Rawhide Trousers"}
-	sets.Enmity = {ammo="Paeapua",
+	sets.Enmity = {
         head="Nyame Helm",neck="Unmoving Collar +1",left_ear="Friomisi Earring",right_ear="Trux Earring",
         body="Emet Harness +1",hands="Malignance Gloves",left_ring="Petrov Ring",right_ring="Vengeful Ring",
         back="Solemnity Cape",waist="Goading Belt",legs="Nyame Flanchard",feet="Malignance Boots"}
@@ -416,37 +426,7 @@ function user_file_unload()
 
 end
 
---Function used to automate Job Ability use
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
 
-	if player.sub_job == 'SAM' and player.sub_job_level > 8 then
-		if not buffactive['Hasso'] and not buffactive['Seigan'] and ja_recasts[138] == 0 then
-			buff = "Hasso"
-		elseif not buffactive['Meditate'] and ja_recasts[134] == 0 then
-			buff = "Meditate"
-		end
-	end
-
-	if player.sub_job == 'WAR' and player.sub_job_level > 8 then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-
-	return buff
-end
-
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	equipSet = {}

@@ -64,7 +64,7 @@ function get_sets()
 	sets.Idle = {
         head="Nyame Helm",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Sanare Earring",
         body="Hiza. Haramaki +2",hands="Nyame Gauntlets",left_ring="Defending Ring",right_ring="Dark Ring",
-        back="Moonlight Cape",waist="Carrier Sash",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
+        back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
 
 	sets.Idle.Pet = {}
 	sets.Idle.TP = set_combine(sets.Idle, {})

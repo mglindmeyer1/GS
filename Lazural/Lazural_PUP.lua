@@ -3,7 +3,8 @@
 --Morwen
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -18,7 +19,7 @@ AutoItem = false
 Food = "Sublime Sushi"
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','PDL','SB','MEVA') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB','MEVA') -- ACC effects WS and TP modes
 
 --Upon Job change will use a random lockstyleset
 Random_Lockstyle = false
@@ -35,6 +36,15 @@ state.OffenseMode:set('DT')
 --Modes for specific to Ninja
 state.WeaponMode:options('God Hands','Pole','Club')
 state.WeaponMode:set('God Hands')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -64,14 +74,14 @@ function get_sets()
 	sets.Idle = {
         head="Nyame Helm",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Sanare Earring",
         body="Hiza. Haramaki +2",hands="Nyame Gauntlets",left_ring="Defending Ring",right_ring="Dark Ring",
-        back="Moonlight Cape",waist="Carrier Sash",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
+        back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Hippo. Socks +1"}
 
 	sets.Idle.Pet = {}
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
 	sets.Idle.PDT = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle.MEVA = set_combine(sets.Idle, {
 		neck="Warder's Charm +1",
 		waist="Carrier's Sash",
@@ -138,7 +148,7 @@ function get_sets()
 	body="Zendik Robe",hands="Malignance Gloves",left_ring="Lebeche Ring",right_ring="Prolix Ring",
 	back="Perimede Cape",waist="Isa Belt",legs="Rawhide Trousers",feet="Regal Pumps +1"}
 
-	sets.Precast.Enmity = {}
+	sets.Enmity = {}
 
 	--Base set for midcast - if not defined will notify and use your idle set for surviability
 	sets.Midcast = {
@@ -172,7 +182,7 @@ function get_sets()
 	sets.JA["Warcry"] = {}
 	sets.JA["Defender"] = {}
 	sets.JA["Aggressor"] = {}
-	sets.JA["Provoke"] = sets.Precast.Enmity
+	sets.JA["Provoke"] = sets.Enmity
 
 	--Default WS set base
 	sets.WS = {
@@ -190,7 +200,7 @@ function get_sets()
         body=gear.herculean_wsd_body,hands="Ryuo Tekko",left_ring="Ramuh Ring +1",right_ring="Ramuh Ring +1",
         back="Visucius's Mantle",waist="Olseni Belt",legs="Hiza. Hizayoroi +2",feet="Malignance Boots"}
 
-	sets.WS.PDL = set_combine(sets.WS,{})
+	sets.WS.HighBuff = {}
 
 	--WS Sets
 	sets.WS["Combo"] = set_combine(sets.WS,{})
@@ -300,29 +310,7 @@ function choose_gear()
 	return equipSet
 end
 
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
 
-	-- Sub job has least priority
-	if player.sub_job == 'WAR' then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-
-	return buff
-end
-
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 -- This function is called when the job file is unloaded
 function user_file_unload()

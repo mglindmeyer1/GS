@@ -90,17 +90,11 @@
     <aneybug>
         <Display_Box>
             <pos>
-                <y>1219</y>
+                <y>1217</y>
             </pos>
         </Display_Box>
     </aneybug>
     <lazural>
-
-    </lazural>
-    <rhicter>
-
-    </rhicter>
-    <rimirose>
         <Debug_Box>
             <text>
                 <fonts>
@@ -110,14 +104,29 @@
         </Debug_Box>
         <Display_Box>
             <pos>
-                <x>2145</x>
-                <y>1219</y>
+                <y>1203</y>
             </pos>
             <text>
                 <fonts>
 
                 </fonts>
             </text>
+        </Display_Box>
+    </lazural>
+    <rhicter>
+        <Display_Box>
+            <pos>
+                <x>2147</x>
+                <y>1218</y>
+            </pos>
+        </Display_Box>
+    </rhicter>
+    <rimirose>
+        <Display_Box>
+            <pos>
+                <x>2147</x>
+                <y>1214</y>
+            </pos>
         </Display_Box>
     </rimirose>
 </settings>

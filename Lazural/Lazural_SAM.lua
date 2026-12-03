@@ -3,7 +3,8 @@
 -- Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
@@ -24,7 +25,7 @@ Food = "Sublime Sushi"
 AutoItem = false
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','ACC','DT','SB','PDL') -- ACC effects WS and TP modes
+state.OffenseMode:options('TP','ACC','DT','SB') -- ACC effects WS and TP modes
 
 --Set default mode (TP,ACC,DT,PDL) etc
 state.OffenseMode:set('DT')
@@ -32,6 +33,15 @@ state.OffenseMode:set('DT')
 --Weapons specific to Samurai
 state.WeaponMode:options('Masamune', 'Dojikiri', 'Shining One', 'Yoichinoyumi', 'Soboro')
 state.WeaponMode:set('Masamune')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
@@ -84,15 +94,14 @@ function get_sets()
 	sets.Idle = {ammo="Staunch Tathlum +1",
         head="Wakido Kabuto +3",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Sanare Earring",
         body="Sacro Breastplate",hands="Nyame Gauntlets",left_ring="Defending Ring",right_ring="Dark Ring",
-        back="Moonlight Cape",waist="Flume Belt +1",legs="Nyame Flanchard",feet="Danzo Sune-ate"}
+        back="Moonlight Cape",waist="Flume Belt +1",legs="Nyame Flanchard",feet="Danzo Sune-Ate"}
 	-- 'TP','PDL','ACC','DT','PDT','MEVA'
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.PDT = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle.MEVA = set_combine(sets.Idle, {
 		neck="Warder's Charm +1",
 		waist="Carrier's Sash",
@@ -202,7 +211,7 @@ function get_sets()
 	-- Used for Magic Spells (Fast Cast)
 	sets.Precast.FastCast = {neck="Voltsurge Torque",left_ear="Enchntr. Earring +1",right_ear="Loquac. Earring",hands="Leyline Gloves",body="Sacro Breastplate",left_ring="Lebeche Ring",right_ring="Prolix Ring"}
 
-	sets.Precast.Enmity = set_combine (sets.Idle.DT, {
+	sets.Enmity = set_combine (sets.Idle.DT, {
 	    ammo="Sapience Orb", -- 2
 		neck="Warder's Charm +1", -- 1-8 
 	    left_ear="Cryptic Earring", -- 4
@@ -239,10 +248,6 @@ function get_sets()
 		ammo=Ammo.ACC,
     })
 
-	-- Ranged Attack Gear (Physical Damage Limit)
-    sets.Midcast.RA.PDL = set_combine(sets.Midcast.RA, {
-
-    })
 
 	-- Ranged Attack Gear (Critical Build)
     sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
@@ -256,7 +261,7 @@ function get_sets()
 	sets.JA["Warcry"] = {}
 	sets.JA["Defender"] = {}
 	sets.JA["Aggressor"] = {}
-	sets.JA["Provoke"] = sets.Precast.Enmity
+	sets.JA["Provoke"] = sets.Enmity
 	sets.JA["Third Eye"] = {}
 	sets.JA["Meditate"] = {
 	    head="Wakido Kabuto +3",
@@ -294,10 +299,10 @@ function get_sets()
 		-- back={ name="Smertrios's Mantle", augments={'STR+20','Mag. Acc+20 Mag. Dmg.+20','Mag. Acc.+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
 	})
 
-	sets.WS.CRIT = set_combine(sets.WS,{
+	sets.WS.CRIT = {
 		right_ear={ name="Schere Earring", augments={'Path: A',}},
 	    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-	})
+	}
 
 	--WS Sets
 	sets.WS["Tachi: Enpi"] = set_combine (sets.WS, {})
@@ -407,31 +412,7 @@ function choose_Seigan()
 	return equipSet
 end
 
---Function used to automate Job Ability use
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
-	if not buffactive['Hasso'] and not buffactive['Seigan'] and ja_recasts[138] == 0 then
-		buff = "Hasso"
-	end
-	if player.sub_job == 'WAR' and player.sub_job_level == 49 then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-	return buff
-end
 
---Function used to automate Spell use
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 -- This function is called when the job file is unloaded
 function user_file_unload()

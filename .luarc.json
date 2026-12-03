@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "Lua 5.1",
+  "diagnostics.globals": [
+    "Ammo", "DualWield", "TwoHand", "log", "equip_set_command", "windower", "res", "gearswap", "sets", "state", "gear", "player", "pet", "world", "spell", "buffactive", "buffs", "empty",
+    "S", "T", "M", "L", "set_combine", "send_command", "add_to_chat", "equip", "equip_set", "enable", "disable", "cancel_spell", "command_send",
+    "info", "notice", "warn", "error_log", "debug_log",
+    "include", "include_user", "get_sets", "init_gear_sets", "user_setup", "file_unload", "user_file_unload",
+    "precast", "midcast", "aftercast", "pet_midcast", "pet_aftercast", "status_change", "buff_change", "pet_change", "self_command",
+    "sub_job_change_custom", "pretarget_custom", "precast_custom", "midcast_custom", "aftercast_custom", "buff_change_custom",
+    "choose_set_custom", "status_change_custom", "self_command_custom", "pet_change_custom", "pet_aftercast_custom", "pet_midcast_custom",
+    "check_buff_JA", "check_buff_SP", "check_tank", "jobsetup", "Macro_Sub_Job",
+    "Food", "UI_Name", "UI_Name2", "LockStylePallet", "MacroBook", "MacroSet", "AutoItem", "Random_Lockstyle", "Lockstyle_List",
+    "Elemental_Bonus_Ring_Slot", "Buff_Delay", "Tank_Delay", "BlueNuke", "BlueHealing", "BlueSkill", "BlueTank", "Runes",
+    "equipSet", "buff", "buff_time", "tank_time", "JA_Delay",
+    "bit", "table", "string", "math", "os", "io", "coroutine", "unpack", "loadstring", "setfenv", "getfenv"
+  ],
+  "diagnostics.disable": ["lowercase-global", "unused-local"],
+  "workspace.checkThirdParty": false
+}

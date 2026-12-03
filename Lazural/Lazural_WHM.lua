@@ -3,11 +3,12 @@
 --Yavanna
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 include('Lazural-Items')
 
 --Set to ingame lockstyle and Macro Book/Set
-LockStylePallet = "2"
+LockStylePallet = "3"
 MacroBook = "6"
 MacroSet = "1"
 
@@ -34,26 +35,19 @@ Organizer = false
 state.WeaponMode:options('Seraph Strike','Black Halo','Asclepius','Unlocked')
 state.WeaponMode:set('Unlocked')
 
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
+
 --Command to Lock Style and Set the correct macros
 jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 -- Balance 2100 HP / 1500 MP
-send_command('bind ^` input /ma "Arise" <t>')
-send_command('bind !` input /ja "Penury" <me>')
-send_command('bind @` gs c cycle MagicBurstMode')
-send_command('bind ^@!` gs c toggle AutoCaress')
-send_command('bind ^backspace input /ja "Sacrosanctity" <me>')
-send_command('bind @backspace input /ma "Aurora Storm" <me>')
-send_command('bind !pause gs c toggle AutoSubMode')
-send_command('bind !backspace input /ja "Accession" <me>')
-send_command('bind != input /ja "Sublimation" <me>')
-send_command('bind ^delete input /ja "Dark Arts" <me>')
-send_command('bind !delete input /ja "Addendum: Black" <me>')
-send_command('bind @delete input /ja "Manifestation" <me>')
-send_command('bind ^\\\\ input /ma "Protectra V" <me>')
-send_command('bind @\\\\ input /ma "Shellra V" <me>')
-send_command('bind !\\\\ input /ma "Reraise IV" <me>')
-
 function get_sets()
 
 	-- Weapon setup
@@ -83,25 +77,28 @@ function get_sets()
 	sets.Weapons['Unlocked'] = {}
 
 	-- Standard Idle set with -DT,Refresh,Regen and movement gear
-	sets.Idle = {main="Mpaca's Staff",sub="Umbra Strap",ammo="Homiliary",
+	sets.Idle = {main="Mpaca's Staff",sub="Oneiros Grip",ammo="Homiliary",
 		head="Befouled Crown",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
-		body="Witching Robe",hands=gear.chironic_refresh_hands,left_ring="Stikini Ring +1",right_ring="Stikini Ring +1",
-		back="Moonlight Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
+		body="Ebers Bliaut +2",hands={ name="Chironic Gloves", augments={'Mag. Acc.+6','DEX+3','"Refresh"+1','Accuracy+1 Attack+1','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+		left_ring="Shneddick Ring",right_ring="Murky Ring",
+		back="Moonbeam Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet="Bunzi's Sabots"}
 	-- 'TP','PDL','ACC','DT','PDT','MEVA'
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
-	sets.Idle.DT = {main="Malignance Pole",sub="Umbra Strap",ammo="Homiliary",
-		head="Nyame Helm",neck="Loricate Torque +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
-		body="Witching Robe",hands=gear.chironic_refresh_hands,left_ring="Defending Ring",right_ring="Stikini Ring +1",
-		back="Moonlight Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
+	-- DT first (-48% DT, -4% PDT), then Refresh with the surplus
+	sets.Idle.DT = {main="Mpaca's Staff",sub="Mensch Strap",ammo="Homiliary",
+		head="Befouled Crown",neck="Loricate Torque +1",left_ear="Alabaster Earring",right_ear="Etiolation Earring",
+		body="Ebers Bliaut +2",hands={ name="Chironic Gloves", augments={'Mag. Acc.+6','DEX+3','"Refresh"+1','Accuracy+1 Attack+1','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+		left_ring="Murky Ring",right_ring="Shneddick Ring",
+		back="Moonbeam Cape",legs="Ebers Pant. +2",feet="Bunzi's Sabots"}
 	sets.Idle.PDT = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = {main="Daybreak",sub="Ammurapi Shield",ammo="Homiliary",
 		head="Nyame Helm",neck="Warder's Charm +1",left_ear="Etiolation Earring",right_ear="Ethereal Earring",
 		body="Nyame Mail",hands="Nyame Gauntlets",left_ring="Defending Ring",right_ring="Shadow Ring",
 		back="Moonlight Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}	-- Set is only applied when sublimation is charging
-	sets.Idle.Sublimation = set_combine(sets.Idle, {
+	sets.Idle.Sublimation = {
 	    waist="Embla Sash", -- +3 Submlimation when active
-	})
+	}
 	-- Set to swap out when MP is low
 	sets.Idle.Refresh = set_combine(sets.Idle, {
 		body="Ebers Bliaut +3",
@@ -109,11 +106,11 @@ function get_sets()
 		left_ring={name="Stikini Ring +1", bag="wardrobe1"}, -- +1 Refresh
 		right_ring={name="Stikini Ring +1", bag="wardrobe2"}, -- +1 Refresh
 	})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	-- Movement Gear
 	sets.Movement = {
-		feet="Herald's Gaiters",
+		ring1="Shneddick Ring",
 	}
 
 	-- Set to be used if you get 
@@ -213,11 +210,11 @@ function get_sets()
 		right_ring="Defending Ring",
 		back={ name="Alaunus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
-	sets.Midcast.Enhancing.Others = set_combine(sets.Midcast.Enhancing, {});
+	sets.Midcast.Enhancing.Others = {};
 
 	-- Caps at 500 for bar spells
 	--'Barsleepra','Barpoisonra','Barparalyzra','Barblindra','Barvira','Barpetra','Baramnesra','Barsilencera','Barsleep','Barpoison','Barparalyze','Barblind','Barvirus','Barpetrify','Baramnesia','Barsilence'
-	sets.Midcast.Enhancing.Status = set_combine(sets.Midcast.Enhancing, {
+	sets.Midcast.Enhancing.Status = {
 		ammo="Staunch Tathlum +1",
 		head="Ebers Cap +3",
 		body="Ebers Bliaut +3",
@@ -228,7 +225,7 @@ function get_sets()
 		right_ear="Ebers Earring +1",
 		left_ring="Lehko's Ring",
 
-	})
+	}
 
 	--'Barfire','Barblizzard','Baraero','Barstone','Barthunder','Barwater','Barfira','Barblizzara','Baraera','Barstonra','Barthundra','Barwatera'
 	sets.Midcast.Enhancing.Elemental = set_combine(sets.Midcast.Enhancing.Status, {
@@ -237,7 +234,7 @@ function get_sets()
 
 	-- This caps at 500 for Gain spells
 	--'Temper','Temper II','Enaero','Enstone','Enthunder','Enwater','Enfire','Enblizzard','Boost-STR','Boost-DEX','Boost-VIT','Boost-AGI','Boost-INT','Boost-MND','Boost-CHR'
-	sets.Midcast.Enhancing.Skill = set_combine(sets.Midcast.Enhancing, { })
+	sets.Midcast.Enhancing.Skill = { }
 
 	-- High MACC for landing spells
 	sets.Midcast.Enfeebling = {
@@ -259,17 +256,17 @@ function get_sets()
 	}
 
 	-- Skill Based ('Dispel','Aspir','Aspir II','Aspir III','Drain','Drain II','Drain III','Frazzle','Frazzle II','Stun','Poison','Poison II','Poisonga')
-	sets.Midcast.Enfeebling.MACC = set_combine(sets.Midcast.Enfeebling, {})
+	sets.Midcast.Enfeebling.MACC = {}
 
 	 -- Potency Basted ('Paralyze','Paralyze II','Slow','Slow II','Addle','Addle II','Distract','Distract II','Distract III','Frazzle III','Blind','Blind II')
-	sets.Midcast.Enfeebling.Potency = set_combine(sets.Midcast.Enfeebling, { })
+	sets.Midcast.Enfeebling.Potency = { }
 
 	-- Duration Based ('Sleep','Sleep II','Sleepga','Sleepga II','Diaga','Dia','Dia II','Dia III','Bio','Bio II','Bio III','Silence','Gravity','Gravity II','Inundation','Break','Breakaga', 'Bind', 'Bind II')
-	sets.Midcast.Enfeebling.Duration = set_combine(sets.Midcast.Enfeebling, { 
+	sets.Midcast.Enfeebling.Duration = { 
 		left_ring="Kishar Ring",
 		hands="Regal Cuffs",
 		waist={ name="Obstin. Sash", augments={'Path: A',}},
-	})
+	}
 
 	sets.Midcast.Phalanx = set_combine(sets.Midcast.Enhancing.Skill, { })
 	sets.Midcast.Dark = set_combine(sets.Midcast.Enfeebling, {})
@@ -467,7 +464,13 @@ end
 --This function is called when a update request the correct equipment set
 function choose_set_custom()
 	local equipSet = {}
-
+	-- Idle with WeaponMode 'Unlocked': keep the staff + grip on. In Unlocked mode the
+	-- include can't tell he holds a 2-handed staff (TwoHand stays false), so it adds
+	-- sets.Weapons.Shield to the idle set and the shield knocks the grip off.
+	-- Staff equips first (priority 2), then the grip (priority 1).
+	if player.status ~= 'Engaged' and state.WeaponMode.value == 'Unlocked' then
+		equipSet = {main={ name="Mpaca's Staff", priority=2 }, sub={ name="Umbra Strap", priority=1 }}
+	end
 	return equipSet
 end
 --Function is called when the player changes states
@@ -500,17 +503,7 @@ function user_file_unload()
 
 end
 
---Function used to automate Job Ability use - Checked first
-function check_buff_JA()
-	local buff = 'None'
-	return buff
-end
 
---Function used to automate Spell use
-function check_buff_SP()
-	local buff = 'None'
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	local equipSet = {}

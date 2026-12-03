@@ -237,7 +237,7 @@ function get_sets()
 	--This set is used when OffenseMode is ACC and a WS is used (Augments the WS base set)
 	sets.WS.ACC = {neck="Combatant's Torque",left_ear="Mache Earring +1",right_ear="Odr Earring",body="Meg. Cuirie +2",waist="Olseni Belt",legs="Meg. Chausses +2",feet="Malignance Boots"}
 
-	sets.WS.MAB = {ammo="Seeth. Bomblet",
+	sets.WS.MAB = {ammo="Seeth. Bomblet +1",
         head=gear.herculean_nuke_head,neck="Baetyl Pendant",left_ear="Friomisi Earring",right_ear="Crematio Earring",
         body="Nyame Mail",hands="Nyame Gauntlets",left_ring="Metamor. Ring +1",right_ring="Shiva Ring +1",
         back=gear.wsd_jse_back,waist="Chaac Belt",legs="Nyame Flanchard",feet=gear.herculean_nuke_feet}

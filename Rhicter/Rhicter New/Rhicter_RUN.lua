@@ -40,13 +40,6 @@ function Macro_Sub_Job()
 		macro = 1
 	end
 	return macro
-end_command('wait 2;aset set tanking')
-	else
-		state.OffenseMode:set('TP')
-		--Set you macro pallet for when you are NOT /BLU
-		macro = 1
-	end
-	return macro
 end
 
 Buff_Delay = 5 -- Used this to slow down auto buffing
@@ -212,7 +205,6 @@ function get_sets()
             back=gear.stp_jse_back,waist="Kentarch Belt",legs="Samnuha Tights",feet=gear.herc_feet_TA}
 	--DPS set for tanking
 	sets.OffenseMode.TP = {
-		head="Erilaz Galea +3",
 		head={ name="Adhemar Bonnet +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
 		hands={ name="Adhemar Wrist. +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
 		legs={ name="Samnuha Tights", augments={'STR+10','DEX+10','"Dbl.Atk."+3','"Triple Atk."+3',}},
@@ -242,7 +234,7 @@ function get_sets()
 	sets.OffenseMode.DT = {main="Aettir",sub="Utu Grip",ammo="Staunch Tathlum",
             head="Turms Cap +1",neck="Warder's Charm +1",left_ear="Odnowa Earring",right_ear="Tuisto Earring",
             body="Futhark Coat +3",hands="Turms Mittens",left_ring="Gelatinous Ring +1",right_ring="Shadow Ring",
-            back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Erilaz Leg Gaurds +1",feet="Turms Leggings"}
+            back=gear.enmity_jse_back,waist="Carrier's Sash",legs="Eri. Leg Guards +1",feet="Turms Leggings"}
 	-- Set used for hate generation on Job abilities
 	sets.Enmity = {main="Aettir",sub="Utu Grip",ammo="Staunch Tathlum",
 	     head="Halitus Helm",neck="Moonbeam Necklace",left_ear="Friomisi Earring",right_ear="Cryptic Earring",
@@ -256,7 +248,7 @@ function get_sets()
 		legs={ name="Carmine Cuisses +1", augments={'HP+80','STR+12','INT+12',}}, -- 20
 		neck="Moonlight Necklace", -- 15
 		waist="Audumbla Sash", -- 10
-		back={ name="Ogma's cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Spell interruption rate down-10%',}}, -- 10
+		back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','"Fast Cast"+10','Spell interruption rate down-10%',}}, -- 10
 	})	-- 104 With Merits
 
 	sets.Precast = {}

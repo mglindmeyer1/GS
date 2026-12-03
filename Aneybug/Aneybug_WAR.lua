@@ -1,7 +1,8 @@
 -- Turin
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "10"
@@ -21,14 +22,23 @@ Random_Lockstyle = false
 Lockstyle_List = {1,2,6,12}
 
 -- 'TP','ACC','DT' are standard Default modes.  You may add more and assigne equipsets for them ( Idle.X and OffenseMode.X )
-state.OffenseMode:options('TP','PDL','ACC','DT','PDT','MEVA','CRIT','SB')
+state.OffenseMode:options('TP','ACC','DT','PDT','MEVA','CRIT','SB')
 
 --Set default mode (TP,ACC,DT,PDL)
 state.OffenseMode:set('DT')
 
 --Weapons options
-state.WeaponMode:options('Savage Blade','Chango','Shining One','Decimation','Axe','Aeolian Edge', 'Ukonvasara','Labraunda','Unlocked')
+state.WeaponMode:options('Savage Blade','Unlocked') --'Chango','Shining One','Decimation','Axe','Aeolian Edge', 'Ukonvasara','Labraunda',
 state.WeaponMode:set('Savage Blade')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 -- Initialize Player
 jobsetup (LockStylePallet,MacroBook,MacroSet)
@@ -81,7 +91,7 @@ function get_sets()
 
 	-- Base set for when the player is not engaged or casting.  Other sets build off this set
 	sets.Idle = {
-		head="Sakpata's Helm",
+		head="Hjarrandi Helm", -- DT-10
 		body="Sakpata's Plate",
 		hands="Sakpata's Gauntlets",
 		legs="Sakpata's Cuisses",
@@ -99,13 +109,13 @@ function get_sets()
 	sets.Idle.TP = set_combine(sets.Idle, {})
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 	sets.Idle.PDT = set_combine(sets.Idle, {})
 	sets.Idle.CRIT = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {
-		neck="Warder's Charm +1",
+		head="Sakpata's Helm",
+		neck="Warder's Charm",
 		waist="Carrier's Sash",
 	})
 
@@ -116,69 +126,83 @@ function get_sets()
 
 	-- Set to be used if you get cursed
 	sets.Cursna_Received = {
-		neck="Nicander's Necklace",
-		left_ring={ name="Eshmun's Ring", bag="wardrobe1", priority=2},
-		right_ring={ name="Eshmun's Ring", bag="wardrobe2", priority=1},
 		waist="Gishdubar Sash",
 	}
 
-	-- 10 + 19 for Auspice
+	-- Worn when another character on this machine running this engine casts it on you (Spell Received mode ON).
+	sets.Cure_Received = {body="Sakpata's Plate", legs="Souv. Diechlings +1"}
+	sets.Phalanx_Received = {hands="Souv. Handsch. +1", legs="Sakpata's Cuisses", feet="Souveran Schuhs +1"}
+
+	-- Subtle Blow I only (no SB II gear owned): 17 + 8 + 3 + 5 + 7 + 7 = 47
 	sets.Subtle_Blow = {
-		body="Dagon Breast.", -- 10 SB II
-		feet="Sakpata's Leggings", -- 15 SB I
-		hands="Sakpata's Gauntlets", -- 8 SB I
-		left_ring="Niqmaddu Ring", -- 5 SB II
+		body="Flamma Korazin +2", -- 17
+		hands="Sakpata's Gauntlets", -- 8
+		left_ear="Schere Earring", -- 3
+		right_ear="Boii Earring", -- 5
+		left_ring="Chirich Ring", -- 7
+		right_ring="Chirich Ring", -- 7
 	}
 
 	-- Sets the base equipset for OffenseMode
+	-- Max offense (TP): Flamma Zucchetto +2 (TA+5 STP+6 Haste+4) caps gear haste at 25, Sakpata's DA/Haste, Pumm. Calligae +2 DA+6/STP+2
 	sets.OffenseMode = {
-		head="Flamma Zucchetto +2",
+		ammo="Coiste Bodhar",
+		head="Flam. Zucchetto +2",
 		body="Sakpata's Plate",
-		hands="Flamma Manopolas +2",
-		legs="Pumm. Cuisses +2",
-		feet="Flamma Gambieras +2",
-		neck="Warrior's Bead Necklace",
+		hands="Sakpata's Gauntlets",
+		legs="Sakpata's Cuisses",
+		feet="Pumm. Calligae +2",
+		neck="Asperity Necklace",
 		left_ear="Schere Earring",
 		right_ear="Boii Earring",
-		left_ring="Chirich Ring",
-		right_ring="Chirich Ring",
+		left_ring="Petrov Ring",
+		right_ring="Rajas Ring",
 		waist="Ioskeha Belt",
 		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}}
 	}
 
 	sets.OffenseMode.TP = set_combine( sets.OffenseMode, {})
 	--This set is used when OffenseMode is ACC and Enaged
-	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {})
-	--This set is used when OffenseMode is CRIT and Engaged
-	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {})
-
-	sets.OffenseMode.DT = set_combine( sets.OffenseMode, {
-		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-		hands="Sakpata's Gauntlets",
-		legs="Sakpata's Cuisses",
+	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {
 		feet="Sakpata's Leggings",
+		neck="Sanctity Necklace",
+		left_ring="Chirich Ring",
+		right_ring="Chirich Ring",
+	})
+	--This set is used when OffenseMode is CRIT and Engaged (Flamma Manopolas +2 Crit.hit rate +8%)
+	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {
+		hands="Flam. Manopolas +2",
 	})
 
-	sets.OffenseMode.PDL = set_combine( sets.OffenseMode, {
-		ammo="Crepuscular Pebble",
-		right_ring="Sroda Ring",
+	-- Hybrid: full Sakpata's feet, Hjarrandi head (DT-10), Murky Ring (DT-10), Alabaster (DT-5)
+	sets.OffenseMode.DT = set_combine( sets.OffenseMode, {
+		head="Hjarrandi Helm",
+		feet="Sakpata's Leggings",
+		neck="Loricate Torque +1",
+		left_ear="Alabaster Earring",
+		left_ring="Murky Ring",
+		right_ring="Gelatinous Ring",
 	})
+
+	-- Same as DT with Flume Belt and Moonbeam Cape for max physical DT
+	sets.OffenseMode.PDT = set_combine( sets.OffenseMode.DT, {
+		waist="Flume Belt",
+		back="Moonbeam Cape",
+	})
+
 
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode, {
-		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-		head={ name="Sakpata's Helm", augments={'Path: A',}},
-		neck={ name="Warder's Charm +1", augments={'Path: A',}},
+		head="Sakpata's Helm",
+		feet="Sakpata's Leggings",
+		neck="Warder's Charm",
 		waist="Carrier's Sash",
-		left_ring="Moonlight Ring",
-		right_ring="Lehko's Ring",
+		left_ear="Alabaster Earring",
+		left_ring="Murky Ring",
+		right_ring="Petrov Ring",
 	})
 
-	-- Max SB set (SB 50 and SBII 15) Need auspice (29) to cap
-	sets.OffenseMode.SB = set_combine(sets.OffenseMode, { 
-		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-		legs="Sakpata's Cuisses",
+	-- Max SB set (SB I 47 from owned gear)
+	sets.OffenseMode.SB = set_combine(sets.OffenseMode, sets.Subtle_Blow, {
 		feet="Sakpata's Leggings",
 	})
 
@@ -200,7 +224,6 @@ function get_sets()
 	sets.OffenseMode.AM2['Laphria'] = {}
 
 	sets.DualWield = {
-		waist="Reiki Yotai",
 		right_ear="Eabani Earring",
 	}
 
@@ -214,8 +237,7 @@ function get_sets()
 
 	-- Used for Magic Spells
 	sets.Precast.FastCast = {
-		ammo="Impatiens",
-		head="Cizin Helm +1",
+		head="Sakpata's Helm", -- FC+8
 		neck="Voltsurge Torque",
 		left_ear="Loquac. Earring",
 		left_ring="Prolix Ring",
@@ -224,19 +246,14 @@ function get_sets()
 	-- For instant casts (Like Raises/Reraise)
 	sets.Precast.QuickMagic = {}
 
-	sets.Precast.Enmity = {
-		ammo="Sapience Orb", -- 2
-		head={ name="Souv. Schaller +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
-		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --20
-		hands={ name="Souv. Handsch. +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
-		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
-		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --9
-		neck="Moonlight Necklace", --15
-		left_ear="Cryptic Earring", --4
-		right_ear="Trux Earring", --5
-		left_ring="Petrov Ring", --4
-		right_ring="Eihwaz Ring", --5
-	} --91
+	sets.Enmity = {
+		head="Pumm. Mask +1", -- 6
+		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 9+
+		hands="Pumm. Mufflers +1", -- 5
+		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, -- 9+
+		waist="Sulla Belt", -- 3
+		left_ring="Petrov Ring", -- 4
+	}
 
 	sets.Precast['Utsusemi: Ichi'] = {}
 	sets.Precast['Utsusemi: Ni'] = {}
@@ -251,12 +268,7 @@ function get_sets()
 	sets.Midcast = set_combine(sets.Idle, {})
 
 	--This set is used as base as is overwrote by specific gear changes (Spell Interruption Rate Down)
-	sets.Midcast.SIRD = {
-		ammo="Staunch Tathlum +1", --11
-		neck="Moonlight Necklace", --15
-		left_ear="Magnetic Earring", --8
-		waist="Audumbla Sash", --10
-	}
+	sets.Midcast.SIRD = {}
 
 	-- Enhancing
 	sets.Midcast.Enhancing = {}
@@ -274,7 +286,6 @@ function get_sets()
 	-- Ranged Attack Gear (Normal Melee/Ranged Hybrid or Pure Ranged)
 	sets.Midcast.RA = {}
 	sets.Midcast.RA.ACC = {}
-	sets.Midcast.RA.PDL = {}
 	sets.Midcast.RA.CRIT = {}
 	sets.Midcast.RA.AM3 = {}
 
@@ -298,32 +309,33 @@ function get_sets()
 
 	-- Job Abilities
 	sets.JA = {}
-	sets.JA["Mighty Strikes"] = {hands="Agoge Mufflers +3"}
-	sets.JA["Berserk"] = {body="Pumm. Lorica +3", feet="Agoge Calligae +3", back="Cichol's Mantle"}
-	sets.JA["Warcry"] = {head="Agoge Mask +3"}
-	sets.JA["Defender"] = {hands="Agoge Mufflers +3"}
-	sets.JA["Aggressor"] = {body="Agoge Lorica +3", head="Pummeler's Mask +3"}
-	sets.JA["Provoke"] = sets.Precast.Enmity
-	sets.JA["Tomahawk"] = {ammo="Thr. Tomahawk"}
-	sets.JA["Retaliation"] = {}
+	sets.JA["Mighty Strikes"] = {}
+	sets.JA["Berserk"] = {back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}}} -- Berserk duration +15
+	sets.JA["Warcry"] = {}
+	sets.JA["Defender"] = {}
+	sets.JA["Aggressor"] = {head="Pumm. Mask +1"} -- Aggressor duration +14
+	sets.JA["Provoke"] = sets.Enmity
+	sets.JA["Tomahawk"] = {}
+	sets.JA["Retaliation"] = {hands="Pumm. Mufflers +1"} -- Retaliation +15
 	sets.JA["Restraint"] = {}
 	sets.JA["Blood Rage"] = {}
 	sets.JA["Brazen Rush"] = {}
-	sets.JA["Warrior's Charge"] = {legs="Agoge Cuisses +3"}
+	sets.JA["Warrior's Charge"] = {}
 
 	--Default WS set base
 	sets.WS = {
-		head="Sakpata's Helm",
+		ammo="Coiste Bodhar",
+		head="Hjarrandi Helm", -- STR+32 Atk+45
 		body="Sakpata's Plate",
-		hands="Sulev. Gauntlets +2",
-		legs="Sulev. Cuisses +2",
-		feet="Sulev. Leggings +2",
-		neck="Warrior's Bead Necklace",
-		waist="Windbuffet Belt",
-		left_ear="Schere Earring",
-		right_ear="Thrud Earring",
-		left_ring="Petrov Ring",
-		right_ring="Rajas Ring",
+		hands="Sakpata's Gauntlets",
+		legs="Sakpata's Cuisses",
+		feet="Sulev. Leggings +2", -- WSD+7
+		neck="Sanctity Necklace",
+		waist="Grunfeld Rope",
+		left_ear="Thrud Earring", -- WSD+3
+		right_ear="Ishvara Earring", -- WSD+2
+		left_ring="Epaminondas's Ring", -- WSD+5
+		right_ring="Beithir Ring", -- WSD+2
 		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}}
 	}
 	sets.WS.RA = {}
@@ -331,24 +343,30 @@ function get_sets()
 	sets.WS.WSD = {}
 	sets.WS.WSD.RA = {}
 
-	sets.WS.MEVA = set_combine(sets.WS, {
+	sets.WS.MEVA = {
 		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-	})
+		neck="Warder's Charm",
+		left_ring="Murky Ring",
+	}
 
 	-- Modes
-	sets.WS.CRIT = set_combine(sets.WS, {})
+	sets.WS.CRIT = {}
 	sets.WS.CRIT.RA = {}
 
-	sets.WS.ACC = set_combine(sets.WS, {})
+	sets.WS.ACC = {
+		waist="Ioskeha Belt",
+		left_ring="Chirich Ring",
+	}
 	sets.WS.ACC.RA = {}
 
-	sets.WS.SB = sets.Subtle_Blow
+	sets.WS.SB = set_combine(sets.WS, sets.Subtle_Blow)
 
 	sets.WS.SB.RA = {}
 
-	sets.WS.PDL = set_combine(sets.WS, {})
-	sets.WS.PDL.RA = {}
+	-- Sakpata's head for PDL+5
+	sets.WS.HighBuff = {
+		head="Sakpata's Helm",
+	}
 
 	--These set are used when a weaponskill is used with that level of aftermath with the correct weapon
 	--They Augment any built weaponskill set - Same formatting as the OffenseModes
@@ -395,7 +413,6 @@ function get_sets()
 	sets.WS["Spirits Within"] = set_combine(sets.WS, {})
 	sets.WS["Vorpal Blade"] = set_combine(sets.WS, {})
 	sets.WS["Savage Blade"] = set_combine(sets.WS, {})
-	sets.WS["Savage Blade"]['PDL'] = set_combine(sets.WS, {})
 
 	sets.WS["Sanguine Blade"] = set_combine(sets.WS, {})
 	sets.WS["Requiescat"] = set_combine(sets.WS, {})
@@ -405,9 +422,7 @@ function get_sets()
 	sets.WS["Leg Sweep"] = set_combine(sets.WS, {})
 
 	sets.TreasureHunter = {
-		ammo="Per. Lucky Egg",
 		waist="Chaac Belt",
-		body="Volte Jupon",
 	}
 
 end
@@ -470,29 +485,7 @@ function user_file_unload()
 	
 end
 
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
-	if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-		buff = "Berserk"
-	elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-		buff = "Aggressor"
-	elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-		buff = "Warcry"
-	end
-	if player.sub_job == 'SAM' then
-		if not buffactive['Hasso'] and not buffactive['Seigan'] and ja_recasts[138] == 0 then
-			buff = "Hasso"
-		end
-	end
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	--local sp_recasts = windower.ffxi.get_spell_recasts()
-	return buff
-end
 
 function pet_change_custom(pet,gain)
 	equipSet = {}

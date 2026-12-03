@@ -1,7 +1,8 @@
 -- Maedhros
 
 -- Load and initialize the include file.
-include('Mirdain-Include')
+include('RahvinGS/GearSets-Include')
+include('RahvinGS/Rahvin-Engine')
 
 --Set to ingame lockstyle and Macro Book/Set
 LockStylePallet = "8"
@@ -21,12 +22,21 @@ Random_Lockstyle = false
 Lockstyle_List = {1,2,6,12}
 
 -- Add CRIT the base modes to allow AM3 Critical Builds
-state.OffenseMode:options('TP','ACC','DT','PDL','CRIT','MEVA','SB')
+state.OffenseMode:options('TP','ACC','DT','CRIT','MEVA','SB')
 state.OffenseMode:set('TP')
 
 --Modes for specific to Corsair
-state.WeaponMode:options('Savage Blade','Fomalhaut','Death Penalty','Aeolian Edge','Evisceration')
+state.WeaponMode:options('Savage Blade','Fomalhaut','Death Penalty','Aeolian Edge','Evisceration','Trial')
 state.WeaponMode:set('Savage Blade')
+
+-- The weapon lock (F10), and the one to start in. Locked keeps the weapons your weapon mode names
+-- through every action.
+state.WeaponLock:options('Unlocked','Locked','Locked+R')
+state.WeaponLock:set('Unlocked')
+
+-- The buff level (Alt+F12). Only weaponskills read it: at HighBuff they wear their HighBuff sets.
+state.BuffLevel:options('MidBuff','HighBuff')
+state.BuffLevel:set('MidBuff')
 
 --Enable JobMode for UI.
 UI_Name = 'TP Mode'
@@ -40,6 +50,12 @@ jobsetup (LockStylePallet,MacroBook,MacroSet)
 
 -- Threshold for Ammunition Warning
 Ammo_Warning_Limit = 99
+
+-- Pouches used by the auto-pouch logic when out of / low on ammo (in-game item names)
+Ammo_Pouches = {
+	['Eminent Bullet'] = {pouches = {'Em. Bul. Pouch'}},
+	['Bronze Bullet'] = {pouches = {'Brz. Bull. Pouch'}},
+}
 
 function get_sets()
 
@@ -79,6 +95,13 @@ function get_sets()
 		range="Holliday",
 	}
 
+	sets.Weapons['Trial'] = {
+		ammo=Ammo.Bullet.Trial,
+		main="Extinction",
+		sub="Nihility",
+		range="Anarchy",
+	}
+
 	sets.Weapons.Melee = {
 		sub="Gleti's Knife",
 	}
@@ -108,18 +131,20 @@ function get_sets()
 	Ammo.Bullet.MAB = "Eminent Bullet"		-- Magical Weaponskills
 	Ammo.Bullet.MACC = "Eminent Bullet"		-- Magic Accuracy
 	Ammo.Bullet.QD = "Eminent Bullet"		-- Quick Draw
+	
 	Ammo.Bullet.MAG_WS = "Eminent Bullet"	-- Magic Weapon Skills
+	Ammo.Bullet.Trial = "Bronze Bullet"	-- Trial Weapon Ammo
 
 	-- Standard Idle set with -DT,Refresh,Regen with NO movement gear
-	sets.Idle = {
+	sets.Idle = {ammo = Ammo.Bullet.RA, 
 		head="Nyame Helm",
 		body="Nyame Mail",
 		hands="Nyame Gauntlets",
 		legs="Nyame Flanchard",
 		feet="Nyame Sollerets",
 		neck="Loricate Torque +1",
-		waist="flume belt",
-		left_ear="Eabani earring",
+		waist="Flume Belt",
+		left_ear="Eabani Earring",
 		right_ear="Alabaster Earring",
 		left_ring="Murky Ring",
 		right_ring="Shneddick Ring",
@@ -129,10 +154,9 @@ function get_sets()
 	sets.Idle.ACC = set_combine(sets.Idle, {})
 	sets.Idle.DT = set_combine(sets.Idle, {})
 	sets.Idle.SB = set_combine(sets.Idle, {})
-	sets.Idle.PDL = set_combine(sets.Idle, {})
 	sets.Idle.CRIT = set_combine(sets.Idle, {})
 	sets.Idle.MEVA = set_combine(sets.Idle, {})
-	sets.Idle.Resting = set_combine(sets.Idle, {})
+	sets.Idle.Resting = {}
 
 	sets.Movement = {
 		right_ring="Shneddick Ring",
@@ -157,18 +181,18 @@ function get_sets()
 		right_ear="Eabani Earring",
 	}
 
-	sets.OffenseMode = {
-		head="Adhemar Bonnet",
-		body="Adhemar Jacket",
-		hands="Adhemar Wristbands",
-		legs="Samnuha Tights",
-		feet="Herculean Boots",
+	sets.OffenseMode = {ammo = Ammo.Bullet.RA, 
+		head={ name="Adhemar Bonnet", augments={'DEX+10','AGI+10','Accuracy+15',}},
+		body="Adhemar Jacket +1",
+		hands="Adhemar Wristbands +1",
+		legs={ name="Samnuha Tights", augments={'STR+10','DEX+10','"Dbl.Atk."+3','"Triple Atk."+3',}},
+		feet={ name="Herculean Boots", augments={'Accuracy+25 Attack+25','"Triple Atk."+2','STR+4','Accuracy+1','Attack+3',}},
 		neck="Asperity Necklace",
 		waist="Windbuffet Belt",
-		left_ear="Eabani Earring",
-		right_ear="Digni. Earring",
-		left_ring="petrov ring",
-		right_ring="Epona's ring",
+		left_ear="Telos Earring",
+		right_ear="Eabani Earring",
+		left_ring="Epona's Ring",
+		right_ring="Petrov Ring",
 		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dual Wield"+10',}},
 	}
 
@@ -177,24 +201,26 @@ function get_sets()
 
 	--This set is used when OffenseMode is DT and Enaged
 	sets.OffenseMode.DT = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.RA,
 		head="Nyame Helm",
-		body="Nyame Mail",
 		hands="Nyame Gauntlets",
-		legs="Nyame Flanchard",
 		feet="Nyame Sollerets",
+		neck="Loricate Torque +1",
+		right_ring="Gelatinous Ring",
 	})
 
-	--This set is used when OffenseMode is PDL and Enaged
-	sets.OffenseMode.PDL = set_combine(sets.OffenseMode, {})
+
 
 	--This set is used when OffenseMode is CRIT and Enaged
-	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {})
+	sets.OffenseMode.CRIT = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.CRIT,})
 
 	--This set is used when OffenseMode is ACC and Enaged (Augments the TP base set)
 	sets.OffenseMode.ACC = set_combine(sets.OffenseMode, {})
 
 	-- Subtle Blow Set
-	sets.OffenseMode.SB = set_combine(sets.OffenseMode, {})
+	sets.OffenseMode.SB = set_combine(sets.OffenseMode, {
+		ammo = Ammo.Bullet.SB,})
 
 	--This set is used when OffenseMode is MEVA and Enaged
 	sets.OffenseMode.MEVA = set_combine(sets.OffenseMode.DT, {})
@@ -232,8 +258,8 @@ function get_sets()
 	-- Fast Cast for Magic
 	sets.Precast.FastCast = {
 		head="Haruspex Hat",
-		neck="Voltsuge Torque",
-		left_ear="Loquasious Earring",
+		neck="Voltsurge Torque",
+		left_ear="Loquac. Earring",
 		right_ear="",
 		body="",
 		hands="",
@@ -249,31 +275,34 @@ function get_sets()
 	sets.Midcast = set_combine(sets.Idle, {})
 
 	-- Ranged Attack Gear (Normal Midshot)
+	-- Ranged Attack Gear (Normal Midshot)
 	sets.Midcast.RA = {
-		range="Holliday",
+		ammo = Ammo.Bullet.RA,
 		head="Ikenga's Hat",
-		neck="Ocachi Gorget",
 		body="Ikenga's Vest",
 		hands="Ikenga's Gloves",
 		legs="Ikenga's Trousers",
 		feet="Ikenga's Clogs",
+		neck="Ocachi Gorget",
+		waist="Eschan Stone",
+		left_ear="Neritic Earring",
+		right_ear="Digni. Earring",
 		left_ring="Cacoethic Ring",
 		right_ring="Petrov Ring",
-		left_ear="Neritic Earring",
-		right_ear="Dignitary's Earring",
-		waist="Eschan Stone",
+		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%',}},
 	}
+
 
 	sets.Midcast.RA.ACC = set_combine(sets.Midcast.RA, {})
 
-	-- Ranged PDL
-	sets.Midcast.RA.PDL = set_combine(sets.Midcast.RA, {})
 
 	-- Ranged Attack Gear (Critical Build)
-	sets.Midcast.RA.SB = set_combine(sets.Midcast.RA, {})
+	sets.Midcast.RA.SB = set_combine(sets.Midcast.RA, {
+		ammo = Ammo.Bullet.SB,})
 
 	-- Ranged CRIT
-	sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {})
+	sets.Midcast.RA.CRIT = set_combine(sets.Midcast.RA, {
+		ammo = Ammo.Bullet.CRIT,})
 
 	-- Ranged Attack Gear (Triple Shot Midshot)
 	sets.Midcast.RA.TripleShot = set_combine(sets.Midcast.RA, {})
@@ -283,11 +312,14 @@ function get_sets()
 	-- Quick Draw Gear Sets
 	sets.QuickDraw = {}
 
-	sets.QuickDraw.ACC = {}
+	sets.QuickDraw.ACC = {
+		ammo = Ammo.Bullet.QD,}
 
-	sets.QuickDraw.DMG = {}
+	sets.QuickDraw.DMG = {
+		ammo = Ammo.Bullet.QD,}
 
-	sets.QuickDraw.STP = {}
+	sets.QuickDraw.STP = {
+		ammo = Ammo.Bullet.QD,}
 
 	-- Quick Draw 
 	sets.QuickDraw["Fire Shot"] = set_combine( sets.QuickDraw.DMG, {})
@@ -304,12 +336,25 @@ function get_sets()
 	sets.JA["Wild Card"] = {
 		body=""
 	}
-	sets.JA["Phantom Roll"] = {	
-		main="Lanun Knife",
-		range="Compenstor",
+	sets.JA["Phantom Roll"] = {
+		main={ name="Lanun Knife", augments={'Path: C',}},
+		range="Compensator",
 		head="Lanun Tricorne",
+		body="Nyame Mail",
 		hands="Chasseur's Gants +2",
-		back="Camulus's Mantle"}
+		legs="Nyame Flanchard",
+		feet="Nyame Sollerets",
+		neck="Commodore Charm",
+		waist="Flume Belt",
+		left_ear="Alabaster Earring",
+		right_ear="Eabani Earring",
+		left_ring="Murky Ring",
+		right_ring="Luzaf's Ring",
+		back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dual Wield"+10',}},
+	}
+
+
+
 
 	sets.JA["Random Deal"] = {
 		body=""
@@ -364,9 +409,9 @@ function get_sets()
     sets.PhantomRoll["Blitzer's Roll"] = set_combine(sets.JA["Phantom Roll"], {head="Chass. Tricorne +3"})
 	
 	-- Melee Base set
-	sets.WS = {
+	sets.WS = {ammo = Ammo.Bullet.WS, 
 		head="Adhemar Bonnet",
-		body="Adhemar Jacket",
+		body="Adhemar Jacket +1",
 		hands="Meg. Gloves +2",
 		legs="Meg. Chausses +2",
 		feet="Herculean Boots",
@@ -380,17 +425,20 @@ function get_sets()
 	}
 
 	-- Critical Hit set used in OffenseMode.CRIT
-	sets.WS.CRIT = set_combine(sets.WS, {})
+	sets.WS.CRIT = { ammo = Ammo.Bullet.CRIT,}
 
 	-- Accuracy sets used in OffenseMode.ACC
-	sets.WS.ACC = set_combine(sets.WS, {})
+	sets.WS.ACC = { ammo = Ammo.Bullet.WS,}
 
 	-- Equipment to augment WS for Physical Damage Limit (Capped Attack)
-	sets.WS.PDL = set_combine(sets.WS, {})
+	sets.WS.HighBuff = {
+		ammo = Ammo.Bullet.PDL,}
 
 	sets.WS.SB = sets.Subtle_Blow
 
 	sets.WS.MAB = {
+		ammo = Ammo.Bullet.MAB,
+
 		head="Nyame Helm",
 		body="Nyame Mail",
 		hands="Nyame Gauntlets",
@@ -398,22 +446,24 @@ function get_sets()
 		feet="Nyame Sollerets",
 		neck="Baetyl Pendant",
 		waist="Eschan Stone",
-		left_ear="Hectate's Earring",
+		left_ear="Hecate's Earring",
 		right_ear="Friomisi Earring",
 		left_ring="Epaminondas's Ring",
 		right_ring="Acumen Ring",
 		back="Izdubar Mantle",
 	}
 
-	sets.WS.MEVA = set_combine(sets.WS, {
+	sets.WS.MEVA = {
 		neck="Warder's Charm +1",
 		waist="Carrier's Sash",
-	})
+	}
 
 	-- Ranged Base Set (Augments the sets.WS)
 	sets.WS.RA = {
+		ammo = Ammo.Bullet.RA,
+
 		head="Meghanada Visor +2",
-		body="meg. Cuirie +2",
+		body="Meg. Cuirie +2",
 		hands="Meg. Gloves +2",
 		legs="Meg. Chausses +2",
 		feet="Meg. Jam. +2",
@@ -428,9 +478,11 @@ function get_sets()
 
 	sets.WS.RA.ACC = set_combine(sets.WS.RA, {})
 
-	sets.WS.RA.PDL = set_combine(sets.WS.RA, {})
+	sets.WS.RA.HighBuff = {
+		ammo = Ammo.Bullet.PDL,}
 
-	sets.WS.RA.CRIT = set_combine(sets.WS.RA, {})
+	sets.WS.RA.CRIT = set_combine(sets.WS.RA, {
+		ammo = Ammo.Bullet.CRIT,})
 
 	--These set are used when a weaponskill is used with that level of aftermath with the correct weapon
 	--They Augment any built weaponskill set - Same formatting as the OffenseModes
@@ -451,7 +503,7 @@ function get_sets()
 
 	sets.WS["Savage Blade"] = {
 		head="Adhemar Bonnet",
-		body="Adhemar Jacket",
+		body="Adhemar Jacket +1",
 		hands="Meg. Gloves +2",
 		legs="Meg. Chausses +2",
 		feet="Herculean Boots",
@@ -459,8 +511,8 @@ function get_sets()
 		waist="Sailfi Belt",
 		left_ear="Ishvara Earring",
 		right_ear="Brutal Earring",
-		left_ring="Petrov Ring",
-		right_ring="Epona's Ring",
+		right_ring="Epaminondas's Ring",
+		left_ring="Epona's Ring",
 		back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+5','Weapon skill damage +10%',}},
 	}
 
@@ -555,27 +607,12 @@ function user_file_unload()
 	--send_command('lua u autocor')
 end
 
-function check_buff_JA()
-	buff = 'None'
-	local ja_recasts = windower.ffxi.get_ability_recasts()
-	if player.sub_job == 'WAR' then
-		if not buffactive['Berserk'] and ja_recasts[1] == 0 then
-			buff = "Berserk"
-		elseif not buffactive['Aggressor'] and ja_recasts[4] == 0 then
-			buff = "Aggressor"
-		elseif not buffactive['Warcry'] and ja_recasts[2] == 0 then
-			buff = "Warcry"
-		end
-	end
-	return buff
-end
 
-function check_buff_SP()
-	buff = 'None'
-	return buff
-end
 
 function Job_Mode_Check(equipSet)
+	if state.WeaponMode.value == 'Trial' then
+		equipSet = set_combine(equipSet, { ammo = Ammo.Bullet.Trial })
+	end
 	if state.JobMode.value == 'Melee' then
 		equipSet = set_combine(equipSet, sets.Weapons.Melee)
 	elseif state.JobMode.value == 'Ranged' then
